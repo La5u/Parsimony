@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #ffffff;
   --ink: #1d2125;
   --muted: #646b72;
@@ -166,6 +166,23 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   /* Small dots keep a finger-sized target: the transparent stroke takes taps. */
   #graph circle { stroke: transparent; stroke-width: 14px; }
   #board td.left, #board th.left { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --ink: #e6eaf0;
+    --muted: #9aa3b2;
+    --rule: #282e38;
+    --link: #7ca7ff;
+    --good: #4cc38a;
+    --bad: #f07167;
+  }
+  #nav .board { border-color: #363e4d; }
+  #nav .board.current { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  #nav .board:focus-visible, #graph .bar-row:focus-visible .bar-name, #graph circle:focus-visible { outline-color: var(--ink); }
+  #graph text, #graph .tick { fill: var(--ink); }
+  #graph-legend, #graph .point-label, #graph .bars, #graph-tooltip { color: var(--ink); }
+  #graph-tooltip { border: 1px solid var(--rule); }
 }
 </style>
 <!-- BODY -->
@@ -433,11 +450,16 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   const selfRunCounts = selfRun.map(m => m.tasks).filter(Number.isFinite);
   const selfRunTasks = selfRunCounts.length ? (Math.min(...selfRunCounts) === Math.max(...selfRunCounts) ? `${Math.min(...selfRunCounts)}` : `${Math.min(...selfRunCounts)}–${Math.max(...selfRunCounts)}`) : 'a few';
   const selfRunTaskTotal = merged ? languages.find(l => l.key === 'python')?.tasks : taskCount;
+  // Same-task comparison (task difficulty): code relative to the other models or human fix on solved tasks.
+  const hasSameTaskField = data.models.some(m => 'same_task_net' in m);
+  const sameTask = data.models.some(m => Number.isFinite(m.same_task_net));
+  const humanFix = data.models.some(m => Number.isFinite(m.human_task_net));
+  const rankTasks = m => (humanFix ? m.human_task_net_tasks : m.same_task_net_tasks) ?? 0;
   // Models missing from some language boards (all-languages page): shown faded by coverage, never ranked.
   const partialNote = m => `On ${Object.keys(m.languages || {}).length} of ${languages.length} languages, so not ranked`;
   const partialOpacity = m => m.partial ? (0.25 + 0.5 * Object.keys(m.languages || {}).length / languages.length).toFixed(2) : m.few_tasks ? '0.5' : null;
-  // Too few shared solved tasks to rank: listed after the ranked models, faded.
-  const fewTasksNote = m => `Only ${m.same_task_net_tasks} shared solved task${m.same_task_net_tasks === 1 ? '' : 's'} (ranking needs ${data.min_rank_tasks}), so not ranked`;
+  // Too few comparable solved tasks to rank: listed after the ranked models, faded.
+  const fewTasksNote = m => `Only ${rankTasks(m)} ${humanFix ? 'comparable' : 'shared'} solved task${rankTasks(m) === 1 ? '' : 's'} (ranking needs ${data.min_rank_tasks}), so not ranked`;
   const unranked = m => !!(m.partial || m.few_tasks);
   const unrankedNote = m => m.partial ? partialNote(m) : fewTasksNote(m);
   // Contributed runs follow the same plan, measurement and grading as mine; they are named after who ran them.
@@ -457,10 +479,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     $('external-note').innerHTML = `The <a href="${esc(external.attribution)}">Artificial Analysis</a> Intelligence Index${esc(intelVersion)} is from ${esc(external.fetched_at.slice(0, 10))}.`
       + (externalLatest ? ` The newer index${esc(externalLatest.index_versions?.aa_intelligence ? ' v' + externalLatest.index_versions.aa_intelligence : '')} from ${esc(externalLatest.fetched_at.slice(0, 10))} is a separate axis; ${data.models.filter(m => Number.isFinite(m.aa_intelligence_latest)).length} of ${data.models.length} models here have a score in it so far. The two versions use different tests, so their numbers are not comparable.` : '');
   }
-  // Same-task comparison (task difficulty): code relative to the other models on the tasks a model solved.
-  const sameTask = data.models.some(m => Number.isFinite(m.same_task_net));
-  const humanFix = data.models.some(m => Number.isFinite(m.human_task_net));
-  const rankValue = m => unranked(m) ? null : humanFix ? m.human_task_net : sameTask ? m.same_task_net : netMean(m);
+  // Never fail open to the plain solved mean on same-task boards when no peer ratios exist (e.g. Live Python).
+  const rankValue = m => (unranked(m) || (hasSameTaskField && !humanFix && !Number.isFinite(m.same_task_net)))
+    ? null : humanFix ? m.human_task_net : sameTask ? m.same_task_net : netMean(m);
   const rankOf = m => Number.isFinite(rankValue(m)) ? 1 + data.models.filter(other =>
     Number.isFinite(rankValue(other)) && rankValue(other) < rankValue(m)).length : null;
   // One sentence above the chart whenever an axis is a same-task ratio, so 0.8× reads without opening help.
@@ -609,7 +630,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     // Harness comparison boards color by harness (color_group) instead of the model's company.
     'Claude Code': '#d97757', 'Codex': '#000000', 'Qwen Code': '#e6b800', 'Kimi Code': '#00a6b2',
     'pi': '#34a853', 'oh-my-pi': '#93c47d', 'OpenCode': '#2756bd', 'Hermes': '#8b5cf6', 'mini-SWE-agent': '#dc2626', 'OpenClaw': '#7c4a1e',
-    'DeepSeek Harness': '#0ea5e9', 'Grok Build': '#737373', 'fx': '#db2777'
+    'DeepSeek Harness': '#0ea5e9', 'Grok Build': '#737373', 'fx': '#db2777',
+    'Antigravity': '#16a34a', 'Mistral Vibe': '#f97316', 'Reasonix': '#4f46e5', 'ZCode': '#c94eaf'
   };
   const companyColor = company => companyColors[company] || companyColors.Other;
   const groupOf = m => m.color_group || m.company || 'Other';
@@ -668,9 +690,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       solved_net: `${net} Mean over solved attempts. ${units}`,
       churn: `Churn: units added + units removed, i.e. how much code the patch touched in either direction. Rewriting 10 units in place is 0 net but 20 changed. ${units}`,
       cx: cx, solved_cx: `${cx} Mean over solved attempts.`,
-      same_net: merged ? `Each language board's net-units ratio vs. the other models, averaged and weighted by the model's shared tasks there. ${units}` : `Net syntax units ${vsOthers} Sets the rank. ${units}`,
+      same_net: merged ? `Each language board's net-units ratio vs. the other models, averaged and weighted by the model's shared tasks there.${humanFix ? '' : ' Sets the rank.'} ${units}` : `Net syntax units ${vsOthers}${humanFix ? '' : ' Sets the rank.'} ${units}`,
       same_cx: `Decision points ${vsOthers} ${cx}`,
-      human_net: merged ? `Each language's ratio of net syntax units to the human reference fix on the tasks this model solved, averaged and weighted by the model's shared tasks there. 1× = the same as the human. Does not affect rank. ${units}` : `Net syntax units on the tasks this model solved, divided by what the human reference fix added on those same tasks. Totals are compared, so a human fix that adds almost nothing cannot blow it up. 1× = the same as the human. Does not affect rank. ${units}`,
+      human_net: merged ? `Each language's ratio of net syntax units to the human reference fix on the tasks this model solved, averaged and weighted by the model's shared tasks there. 1× = the same as the human. Sets the rank. ${units}` : `Net syntax units on the tasks this model solved, divided by what the human reference fix added on those same tasks. Totals are compared, so a human fix that adds almost nothing cannot blow it up. 1× = the same as the human. Sets the rank. ${units}`,
       resolve_rate: table ? '' : `Share of attempts the benchmark reports as solved. From ${bench.results}; tests aren't rerun.`,
       coverage: 'Share of solved attempts whose patch could be measured (fetched, applied to the task\'s base commit and parsed). Data coverage, not quality.',
       aa_intelligence: table ? '' : 'Outside capability score from Artificial Analysis, matched by model and reasoning effort. Does not affect rank.',

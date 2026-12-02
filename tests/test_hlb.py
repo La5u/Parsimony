@@ -68,8 +68,8 @@ class HarnessLeaderboardTests(unittest.TestCase):
 
     def test_frozen_trials_have_three_scored_attempts_and_a_patch_each(self):
         trials = json.loads((ROOT / 'examples/hlb-deepswe/trials.json').read_text())
-        self.assertEqual(len(trials['setups']), 65)
-        self.assertEqual(trials['release'], '0.1.11')
+        self.assertEqual(len(trials['setups']), 102)
+        self.assertEqual(trials['release'], '0.1.13')
         for name, setup in trials['setups'].items():
             self.assertEqual(name, hlb.setup_id(setup['model'], setup['reasoning_effort'], setup['harness']))
             self.assertIn(setup['harness'], hlb.HARNESSES)

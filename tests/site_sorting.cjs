@@ -9,7 +9,7 @@ delete data.self_run_models; // Likewise for self-run points.
 delete data.merged; // The all-languages DeepSWE page is checked on its own fixture at the end.
 delete data.icons; // Logos (tests/test_hlb.py) would prefix every name cell.
 // Same-task fields are tested on their own fixture below; the base fixture is the plain-mean board.
-const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['latest', 'line', 'color_group', 'short_name'].includes(key)));
+const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['latest', 'line', 'color_group', 'short_name', 'few_tasks', 'partial'].includes(key)));
 data.models = [
   {...base, agent: 'alpha', footprint_population_count: 4, measured_churn_mean: 4, name: 'Alpha', score: 10, lower: 4, upper: 16, ci: [1, 90], resolve_rate: .8,
     company: 'Anthropic', latest: true, measured_net_mean: -2, measured_solved_net_mean: 7, measured_attempts: 4, measured_solved_attempts: 2, upstream_solved_attempts: 4, rank_range: [1, 2]},
@@ -162,8 +162,8 @@ assert.doesNotMatch(html, /paint-order|box-shadow|text-shadow/);
 const tooltipCSS = html.match(/#graph-tooltip \{([\s\S]*?)\}/)[1];
 assert.match(tooltipCSS, /color: #000/);
 assert.doesNotMatch(tooltipCSS, /(?:^|;)\s*(?:border(?:-[\w-]+)?|[\w-]*shadow)\s*:/);
-assert.match(html, /color-scheme: light/);
-assert.doesNotMatch(html, /prefers-color-scheme|color-scheme: dark/);
+assert.match(html, /color-scheme: light dark/);
+assert.match(html, /@media \(prefers-color-scheme: dark\)/);
 const rows = () => [...element('#board tbody').innerHTML.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => m[1]);
 const names = () => rows().map(row => row.match(/<td class="left">(.*?)<\/td>/)?.[1]);
 const graph = () => {
@@ -1112,5 +1112,25 @@ assert.equal(element('task-picker').hidden, false);
   axis('x', 'net'); // Alpha now dominates Beta on both axes.
   assert.match(graph(), /data-model="Beta"[^>]*class="[^"]* dominated"/);
   assert.doesNotMatch(graph(), /data-model="Alpha"[^>]*class="[^"]* dominated"/);
+}
+// Same-task boards where no peer ratios exist (e.g. Live Python) must never fail open to plain-mean ranks.
+{
+  const unrankedPeer = structuredClone(data);
+  unrankedPeer.min_rank_tasks = 15;
+  for (const m of unrankedPeer.models) Object.assign(m, {same_task_net: null, same_task_net_tasks: 0});
+  load(unrankedPeer);
+  assert.ok(rows().every(row => row.startsWith('<td>—</td>')), 'rows without peer ratios stay unranked');
+}
+// Tooltip copy reflects whether human_net or same_net sets rank.
+{
+  const h = structuredClone(sameTask);
+  Object.assign(h.models[1], {human_task_net: 1.4, human_task_net_ci: [1.2, 1.7], human_task_net_tasks: 6});
+  load(h);
+  const infoBtn = key => ({dataset: {info: key}, classList: {contains: c => c === 'info'}, getBoundingClientRect: () => ({left: 10, width: 10, bottom: 20})});
+  browser.listeners.mouseover({target: {closest: () => infoBtn('human_net')}});
+  assert.match(element('graph-tooltip').textContent, /Sets the rank\./);
+  assert.doesNotMatch(element('graph-tooltip').textContent, /Does not affect rank\./);
+  browser.listeners.mouseover({target: {closest: () => infoBtn('same_net')}});
+  assert.doesNotMatch(element('graph-tooltip').textContent, /Sets the rank\./);
 }
 console.log('Release date, legend visibility, table collapse and Pareto checks passed');

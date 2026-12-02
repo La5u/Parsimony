@@ -12,8 +12,8 @@ from unittest import mock
 
 from parsimony.scoring import freeze
 from parsimony.benchmark import read_jsonl
-from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation_ranks, label, main, merged_ratio, min_rank_tasks,
-                            newest_generation, open_weight, published_sources, render)
+from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation, generation_ranks, human_task, label, main, merged_ratio, min_rank_tasks,
+                            newest_generation, open_weight, published_sources, render, same_task)
 from tests.test_scoring import record
 
 
@@ -192,7 +192,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('<noscript>', page)
             self.assertIn('The charts and leaderboard need JavaScript', page)
             for fragment_tag in ('rel="canonical" href="https://parsimony.lasu.dev/"', 'property="og:site_name" content="Parsimony"',
-                                 'name="twitter:card" content="summary_large_image"', 'property="og:image" content="https://parsimony.lasu.dev/og.png?v=2026-10-16"', 'property="og:url" content="https://parsimony.lasu.dev/"'):
+                                 'name="twitter:card" content="summary_large_image"', 'property="og:image" content="https://parsimony.lasu.dev/og.png?v=2026-12-02"', 'property="og:url" content="https://parsimony.lasu.dev/"'):
                 self.assertIn(fragment_tag, page)
             fragment = render(data, standalone=False)
             self.assertNotIn('<head>', fragment)
@@ -377,12 +377,28 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((d['same_task_net'], d['same_task_net_tasks'], d['same_task_net_ci']), (0.5, 2, None))
 
     def test_newest_generation_per_model_line(self):
-        names = ['Claude Opus 5 (max)', 'Claude Opus 4.8 (max)', 'Claude Sonnet 4.6 (high)', 'GPT-5.6 Sol (max)',
-                 'GPT-5.6 Luna (max)', 'GPT-5.5 (xhigh)', 'GPT-5 mini', 'Kimi K3 (max)', 'Kimi K2.7 Code',
-                 'gpt-oss-120b', 'o3', 'o4-mini', 'Claude Opus 4', 'other-agent']
+        names = ['Claude Opus 5 (max)', 'Claude Opus 4.8 (max)', 'Claude Sonnet 4.6 (high)',
+                 'Gemini 3.1 Pro Preview (high)', 'Gemini 3 Pro (preview)', 'Gemini 3.7 Flash (medium)', 'Gemini 3.5 Flash',
+                 'GPT-6 Astra (xhigh)', 'GPT-5.6 Terra (max)', 'GPT-5.6 Sol (max)', 'GPT-5.6 Luna (max)',
+                 'GPT-5.5 (xhigh)', 'GPT-5.4 (xhigh)', 'GPT-5.3 Codex · Codex', 'GPT-5.2 Codex · Codex', 'GPT-5.2 · Codex',
+                 'DeepSeek V4 Pro (xhigh)', 'DeepSeek V4.1 Flash (xhigh)', 'DeepSeek V4 Flash (max)',
+                 'Qwen3.8 Max (xhigh)', 'Qwen3.8 Flash (xhigh)', 'Qwen3-Coder 480B', 'Qwen2.5-Coder 32B',
+                 'GLM-5.3 (max)', 'GLM-5.3 Flash (max)', 'GLM-5.2 (max)',
+                 'Kimi K3 (max)', 'Kimi K2.7 Code', 'gpt-oss-120b', 'o3', 'o4-mini', 'Claude Opus 4', 'other-agent']
         self.assertEqual(newest_generation(names), {
-            'Claude Opus 5 (max)', 'Claude Sonnet 4.6 (high)', 'GPT-5.6 Sol (max)', 'GPT-5.6 Luna (max)',
+            'Claude Opus 5 (max)', 'Claude Sonnet 4.6 (high)',
+            'Gemini 3.1 Pro Preview (high)', 'Gemini 3.7 Flash (medium)',
+            'GPT-6 Astra (xhigh)', 'GPT-5.6 Terra (max)', 'GPT-5.6 Sol (max)', 'GPT-5.6 Luna (max)',
+            'GPT-5.5 (xhigh)', 'GPT-5.3 Codex · Codex',
+            'DeepSeek V4 Pro (xhigh)', 'DeepSeek V4.1 Flash (xhigh)',
+            'Qwen3.8 Max (xhigh)', 'Qwen3.8 Flash (xhigh)', 'Qwen3-Coder 480B',
+            'GLM-5.3 (max)', 'GLM-5.3 Flash (max)',
             'Kimi K3 (max)', 'gpt-oss-120b', 'o4-mini', 'other-agent'})
+        # Harness suffix after '·' must not leak into the model line ('GPT-5.2 · Codex' is base 'gpt-', not 'gpt- codex').
+        self.assertEqual(generation('GPT-5.2 · Codex'), ('gpt-', (5, 2)))
+        self.assertEqual(generation('GPT-5.2 Codex · Codex'), ('gpt- codex', (5, 2)))
+        self.assertEqual(generation('Gemini 3.1 Pro Preview (high)'), ('gemini pro', (3, 1)))
+        self.assertEqual(generation('Gemini 3.7 Flash (medium)'), ('gemini flash', (3, 7)))
         records = [record('20260217_mini-v2.0.0_claude-4-6-opus', 't1', net=5, churn=9),
                    record('20251124_mini-v1.16.0_claude-opus-4-5-20251101', 't1', net=7, churn=9)]
         data = build(freeze(records, 'generations'), records, draws=20)
@@ -390,8 +406,8 @@ class SiteTests(unittest.TestCase):
                          {label(records[0]['agent']): True, label(records[1]['agent']): False})
         self.assertEqual({m['name']: (m['line'], m['generation_rank']) for m in data['models']},
                          {label(records[0]['agent']): ('claude opus', 0), label(records[1]['agent']): ('claude opus', 1)})
-        self.assertEqual(generation_ranks(['GPT-5.6 Sol (max)', 'GPT-5.6 Luna (max)', 'GPT-5.5 (xhigh)', 'GPT-5 mini', 'o3']),
-                         {'GPT-5.6 Sol (max)': 0, 'GPT-5.6 Luna (max)': 0, 'GPT-5.5 (xhigh)': 1, 'GPT-5 mini': 2, 'o3': 0})
+        self.assertEqual(generation_ranks(['GPT-5.6 Sol (max)', 'GPT-6 Sol (high)', 'GPT-5.5 (xhigh)', 'GPT-5 mini', 'o3']),
+                         {'GPT-6 Sol (high)': 0, 'GPT-5.6 Sol (max)': 1, 'GPT-5.5 (xhigh)': 0, 'GPT-5 mini': 1, 'o3': 0})
 
     @unittest.skipUnless(shutil.which('node'), 'JavaScript interaction test requires Node.js')
     def test_column_sorting(self):
@@ -587,9 +603,123 @@ class MergedDeepSWETests(unittest.TestCase):
             for language, values in m['languages'].items():
                 self.assertEqual(values['net'], expected[language][m['agent']], (m['name'], language))
             self.assertNotIn('measured_solved_net_mean', m)  # raw units are never pooled across languages
-        ranked = [m['same_task_net'] for m in data['models']
-                  if not m.get('few_tasks') and not m.get('partial') and m['same_task_net'] is not None]
+        ranked = [m['human_task_net'] for m in data['models']
+                  if not m.get('few_tasks') and not m.get('partial') and m.get('human_task_net') is not None]
         self.assertEqual(ranked, sorted(ranked))
         # Models below the minimum follow the ranked ones.
-        flags = [bool(m.get('few_tasks') or m.get('partial') or m['same_task_net'] is None) for m in data['models']]
+        flags = [bool(m.get('few_tasks') or m.get('partial') or m.get('human_task_net') is None) for m in data['models']]
         self.assertEqual(flags, sorted(flags))
+
+    def test_merged_ratio_excludes_nonpositive_languages_from_count_rank_and_bootstrap(self):
+        # Language A: 2 tasks with positive peer denominator (ratio 1.0).
+        # Language B: 4 tasks whose peer denominator sums to -1 (1 positive + 3 negative), so B is dropped.
+        # Total page tasks = 6 -> min_rank_tasks(6) = 3. Usable count is 2 (< 3), so models must stay few_tasks
+        # and CI must be None (not computed from 6 tasks or re-including B on positive bootstrap draws).
+        lang_a = [record(a, f'a{i}', net=10, churn=10) for a in 'pqrs' for i in range(2)]
+        b_nets = [5, -2, -2, -2]  # sum = -1 <= 0, but one task is positive (+5)
+        lang_b = [record(a, f'b{i}', net=b_nets[i], churn=abs(b_nets[i])) for a in 'pqrs' for i in range(4)]
+        data = build_merged([('python', freeze(lang_a, 'a'), lang_a), ('go', freeze(lang_b, 'b'), lang_b)], draws=10)
+        self.assertEqual(data['min_rank_tasks'], 3)
+        for m in data['models']:
+            self.assertEqual(m['same_task_net'], 1.0)
+            self.assertEqual(m['same_task_net_tasks'], 2)
+            self.assertIsNone(m['same_task_net_ci'])
+            self.assertTrue(m.get('few_tasks'))
+
+        # With 5 usable tasks in A (all ratio 1.0) and dropped B (ratio would be 100x on its positive task),
+        # bootstrap must resample only usable language A and stay tightly [1.0, 1.0].
+        lang_a5 = [record(a, f'a{i}', net=10, churn=10) for a in 'pqrs' for i in range(5)]
+        lang_b_mixed = []
+        for a in 'pqrs':
+            for i, (net, peer_shift) in enumerate([(1000 if a == 'p' else 1, 0), (-10, 0), (-10, 0)]):
+                lang_b_mixed.append(record(a, f'bm{i}', net=net, churn=abs(net)))
+        data5 = build_merged([('python', freeze(lang_a5, 'a5'), lang_a5),
+                              ('go', freeze(lang_b_mixed, 'bm'), lang_b_mixed)], draws=10)
+        p = next(m for m in data5['models'] if m['agent'] == 'p')
+        self.assertEqual(p['same_task_net'], 1.0)
+        self.assertEqual(p['same_task_net_tasks'], 5)
+        self.assertEqual(p['same_task_net_ci'], [1.0, 1.0])
+
+    def test_rank_eligibility_excludes_unranked_peers_and_never_fails_open(self):
+        # 1. Peer-only board with 3 models (like Live Python): every model must be marked few_tasks.
+        live3 = [record(a, f't{i}', net=10 * (idx + 1), churn=10 * (idx + 1)) for idx, a in enumerate('abc') for i in range(4)]
+        live_data = build(freeze(live3, 'live3'), live3, draws=10)
+        for m in live_data['models']:
+            self.assertIsNone(m['same_task_net'])
+            self.assertEqual(m['same_task_net_tasks'], 0)
+            self.assertTrue(m.get('few_tasks'))
+
+        # 2. Unranked (few_tasks) setup must not shift ranked peers' baseline or ratios.
+        base = [record(a, f't{i}', net=10, churn=10) for a in 'pqrs' for i in range(6)]
+        without_unranked = build(freeze(base, 'base'), base, draws=10)
+        outlier = [record('outlier', 't0', net=10000, churn=10000)]  # only 1 task < min_rank_tasks(6)=3
+        with_unranked = build(freeze(base + outlier, 'with-outlier'), base + outlier, draws=10)
+        for agent in 'pqrs':
+            m0 = next(m for m in without_unranked['models'] if m['agent'] == agent)
+            m1 = next(m for m in with_unranked['models'] if m['agent'] == agent)
+            self.assertEqual(m1['same_task_net'], m0['same_task_net'])
+            self.assertEqual(m1['same_task_net_tasks'], m0['same_task_net_tasks'])
+        self.assertEqual(with_unranked['task_typical']['t0'], [10.0, None, 4])
+        out_row = next(m for m in with_unranked['models'] if m['agent'] == 'outlier')
+        self.assertTrue(out_row.get('few_tasks'))
+        self.assertEqual(out_row['same_task_net'], 1000.0)  # compared against the 4 ranked peers (leave_out=False)
+
+        # 3. Human-fix board aligns few_tasks with human_task_net_tasks (no gate-bypass and no false unranking).
+        def with_human(a, t, net, hnet=10):
+            r = record(a, t, net=net, churn=abs(net))
+            r['human_metrics'] = dict(mode='full_file', net_units=hnet, churn=abs(hnet),
+                                      touched_files=['a.py'], excluded_files=[])
+            return r
+        # 6 tasks -> min_rank_tasks(6) = 3.
+        # 'solo' solves 3 tasks with human_metrics, only 2 of which have >=3 peers -> must be ranked on human-fix board.
+        # 'tiny' solves 1 task with human_metrics and 0 peer tasks -> must be unranked (few_tasks=True), no gate bypass!
+        h_rows = ([with_human(a, f't{i}', 10) for a in 'pqrs' for i in range(4)]
+                  + [with_human('solo', t, 8) for t in ('t0', 't1', 't4')]
+                  + [with_human('tiny', 't5', 1)])
+        h_data = build(freeze(h_rows, 'human-gate'), h_rows, draws=10)
+        by_agent = {m['agent']: m for m in h_data['models']}
+        self.assertEqual(by_agent['solo']['human_task_net_tasks'], 3)
+        self.assertEqual(by_agent['solo']['same_task_net_tasks'], 2)
+        self.assertFalse(by_agent['solo'].get('few_tasks', False))
+        self.assertEqual(by_agent['tiny']['human_task_net_tasks'], 1)
+        self.assertIsNone(by_agent['tiny']['same_task_net'])
+        self.assertTrue(by_agent['tiny'].get('few_tasks'))
+
+    def test_merged_self_run_includes_human_language_fields(self):
+        rows = [record(a, f't{i}', net=10, churn=10) for a in 'pqrs' for i in range(4)]
+        for r in rows:
+            r['human_metrics'] = dict(mode='full_file', net_units=20, churn=20, touched_files=['a.py'], excluded_files=[])
+        sr = dict(agent='self-run-v1_codex_gpt_6_sol_high', task_id='t0', self_run=True, benchmark_tasks=4,
+                  evaluation_result='resolved', resolved=True, analysis_status='ok',
+                  metrics=dict(mode='full_file', net_units=10, churn=10, touched_files=['a.py'], excluded_files=[]),
+                  human_metrics=dict(mode='full_file', net_units=20, churn=20, touched_files=['a.py'], excluded_files=[]),
+                  provenance=dict(model='gpt-6-sol', reasoning_effort='high', harness='codex'))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            pydir = tmp / 'py'
+            pydir.mkdir()
+            (pydir / 'score-panel.json').write_text(json.dumps(freeze(rows, 'py')))
+            (pydir / 'rows.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+            sr_path = tmp / 'sr.jsonl'
+            sr_path.write_text(json.dumps(sr) + '\n')
+            argv = ['site', '--merge', f'python={pydir}', '--benchmark', 'deepswe',
+                    '--self-run', str(sr_path), '--output', str(tmp / 'index.html'), '--data', str(tmp / 'data.json')]
+            with mock.patch.object(sys, 'argv', argv), redirect_stdout(StringIO()):
+                main()
+            data = json.loads((tmp / 'data.json').read_text())
+            py_lang = data['self_run_models'][0]['languages']['python']
+            self.assertEqual(py_lang['human'], 0.5)
+            self.assertEqual(py_lang['human_tasks'], 1)
+
+    def test_bootstrap_empty_positive_draws_returns_none_ci(self):
+        own = {f't{i}': (10.0, None) for i in range(5)}
+        human = {f't{i}': (100.0 if i == 0 else -20.0) for i in range(5)}  # sum = 20 > 0
+        # Force rng.choices to pick only negative-denominator tasks so draws is empty
+        with mock.patch('random.Random.choices', return_value=[(10.0, -20.0)] * 5):
+            res = human_task(own, human, 'seed')
+            self.assertEqual(res['human_task_net'], 2.5)
+            self.assertIsNone(res['human_task_net_ci'])
+            typical = {f't{i}': (300.0 if i == 0 else -60.0, None, 3) for i in range(5)}
+            sres = same_task(own, typical, 'seed', leave_out=False)
+            self.assertEqual(sres['same_task_net'], 2.5)
+            self.assertIsNone(sres['same_task_net_ci'])

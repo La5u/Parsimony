@@ -4,6 +4,8 @@ How much code do AI coding models add? Parsimony measures published patches from
 
 **[Explore the leaderboard](https://parsimony.lasu.dev)**
 
+[![Parsimony leaderboard: net syntax units added vs. other models on DeepSWE](site/og.png)](https://parsimony.lasu.dev)
+
 ## How to read it
 
 Tasks vary in size, and models solve different tasks. The ranking compares each model's net units added on solved tasks with what other models added on those same tasks. A ratio of 0.8× means 20% less code; smaller ratios rank first, and only tasks solved by at least 3 other models count.

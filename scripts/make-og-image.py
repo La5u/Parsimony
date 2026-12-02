@@ -9,11 +9,12 @@ from playwright.sync_api import sync_playwright
 
 page_path, out, subtitle = sys.argv[1:4]
 CSS = """
-main { max-width: 860px !important; padding: 14px 0 0 !important; }
+main { max-width: 780px !important; padding: 10px 0 0 !important; }
 main > *:not(section[aria-labelledby="complexity"]) { display: none !important; }
 section[aria-labelledby="complexity"] > *:not(#graph):not(#company-legend):not(#og-title) { display: none !important; }
-#og-title { font-size: 30px; margin: 0 0 6px; }
+#og-title { font-size: 26px; margin: 0 0 4px; }
 #og-title span { font-weight: 400; color: #666; }
+#company-legend { margin: 0 0 4px !important; gap: 3px 8px !important; font-size: 0.72rem !important; }
 """
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True)

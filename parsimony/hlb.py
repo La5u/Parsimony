@@ -30,10 +30,12 @@ SPACE = 'https://huggingface.co/spaces/joelniklaus/harness-leaderboard'
 ATTEMPTS = 3
 PREFIX = 'hlb-deepswe_'
 MODELS = {'zai-org/GLM-5.3-Flash': 'GLM-5.3 Flash', 'deepseek-ai/DeepSeek-V4.1-Flash': 'DeepSeek V4.1 Flash',
-          'ricursiveAI/Ripple-65B-Preview': 'Ripple-65B Preview'}
+          'ricursiveAI/Ripple-65B-Preview': 'Ripple-65B Preview',
+          'thinkingmachines/Inkling-2-Mini': 'Inkling 2 Mini'}
 HARNESSES = {'claude-code': 'Claude Code', 'codex': 'Codex', 'pi': 'pi', 'opencode': 'OpenCode', 'hermes': 'Hermes',
              'mini-swe-agent': 'mini-SWE-agent', 'kimi-code': 'Kimi Code', 'qwen-code': 'Qwen Code', 'openclaw': 'OpenClaw',
-             'oh-my-pi': 'oh-my-pi', 'deepseek-harness': 'DeepSeek Harness', 'grok-build': 'Grok Build', 'fx': 'fx'}
+             'oh-my-pi': 'oh-my-pi', 'deepseek-harness': 'DeepSeek Harness', 'grok-build': 'Grok Build', 'fx': 'fx',
+             'antigravity': 'Antigravity', 'mistral-vibe': 'Mistral Vibe', 'reasonix': 'Reasonix', 'zcode': 'ZCode'}
 
 
 def display_name(agent, setups=None):

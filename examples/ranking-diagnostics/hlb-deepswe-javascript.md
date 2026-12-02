@@ -1,6 +1,6 @@
 # Same-task net ratio diagnostics
 
-Panel: `hlb-deepswe-v1.1-javascript-65-pooled-80-20` · `same-task-net-diagnostics-v1`
+Panel: `hlb-deepswe-v1.1-javascript-102-pooled-80-20` · `same-task-net-diagnostics-v1`
 
 These diagnostics do not change the website ranking. Lower footprint is not better coding quality.
 
@@ -8,71 +8,108 @@ These diagnostics do not change the website ranking. Lower footprint is not bett
 
 | Configuration | Ratio | Shared tasks | Measured / published successes | Largest task share | Task-drop rank range | Repo-drop rank range |
 |---|---:|---:|---:|---:|---:|---:|
-| GLM-5.3 Flash (low) · OpenClaw | 0.763 | 3 | 5/5 | 0.423 | 1–3 | 1–5 |
-| GLM-5.3 Flash (low) · OpenCode | 0.783 | 3 | 7/7 | 0.423 | 2–7 | 2–7 |
-| GLM-5.3 Flash (high) · Codex | 0.795 | 4 | 6/6 | 0.303 | 1–15 | 1–15 |
-| GLM-5.3 Flash (low) · Kimi Code | 0.801 | 3 | 7/7 | 0.424 | 1–24 | 1–24 |
-| GLM-5.3 Flash (low) · Grok Build | 0.805 | 2 | 6/6 | 0.588 | 1–32 | 3–32 |
-| GLM-5.3 Flash (low) · Hermes | 0.826 | 3 | 7/7 | 0.378 | 3–22 | 2–22 |
-| GLM-5.3 Flash (low) · pi | 0.830 | 4 | 7/7 | 0.302 | 3–9 | 3–9 |
-| GLM-5.3 Flash (low) · DeepSeek Harness | 0.850 | 4 | 7/7 | 0.302 | 4–14 | 4–14 |
-| GLM-5.3 Flash (low) · Qwen Code | 0.860 | 3 | 5/5 | 0.423 | 8–11 | 8–11 |
-| DeepSeek V4.1 Flash (low) · Hermes | 0.869 | 4 | 6/6 | 0.495 | 6–11 | 6–12 |
-| DeepSeek V4.1 Flash (low) · oh-my-pi | 0.892 | 4 | 9/9 | 0.495 | 10–14 | 10–14 |
-| DeepSeek V4.1 Flash (high) · DeepSeek Harness | 0.896 | 5 | 15/15 | 0.411 | 11–17 | 10–17 |
-| DeepSeek V4.1 Flash (high) · Codex | 0.902 | 5 | 11/11 | 0.412 | 12–16 | 13–16 |
-| DeepSeek V4.1 Flash (high) · Qwen Code | 0.908 | 4 | 8/8 | 0.494 | 9–23 | 9–23 |
-| DeepSeek V4.1 Flash (low) · Grok Build | 0.917 | 5 | 11/11 | 0.412 | 15–18 | 15–20 |
-| Ripple-65B Preview · Qwen Code | 0.918 | 2 | 3/3 | 0.588 | 10–34 | 11–34 |
-| DeepSeek V4.1 Flash (high) · Grok Build | 0.924 | 5 | 10/10 | 0.412 | 5–33 | 5–33 |
-| DeepSeek V4.1 Flash (low) · DeepSeek Harness | 0.930 | 5 | 11/11 | 0.412 | 14–28 | 15–28 |
-| GLM-5.3 Flash (low) · Claude Code | 0.932 | 4 | 7/7 | 0.302 | 11–30 | 11–30 |
-| DeepSeek V4.1 Flash (high) · Claude Code | 0.937 | 5 | 10/10 | 0.413 | 10–47 | 10–47 |
-| DeepSeek V4.1 Flash (high) · fx | 0.938 | 5 | 11/11 | 0.411 | 13–27 | 13–27 |
-| DeepSeek V4.1 Flash (high) · Hermes | 0.945 | 4 | 10/10 | 0.495 | 21–26 | 21–26 |
-| GLM-5.3 Flash (low) · Codex | 0.945 | 3 | 4/4 | 0.425 | 3–55 | 3–55 |
-| GLM-5.3 Flash (low) · fx | 0.947 | 4 | 7/7 | 0.301 | 9–38 | 9–38 |
-| DeepSeek V4.1 Flash (low) · fx | 0.951 | 4 | 11/11 | 0.495 | 19–35 | 19–35 |
-| GLM-5.3 Flash (high) · fx | 0.955 | 3 | 6/6 | 0.377 | 20–33 | 15–33 |
-| DeepSeek V4.1 Flash (high) · OpenClaw | 0.956 | 5 | 12/12 | 0.411 | 23–30 | 23–30 |
-| DeepSeek V4.1 Flash (low) · pi | 0.958 | 4 | 9/9 | 0.495 | 16–42 | 16–42 |
-| DeepSeek V4.1 Flash (low) · Claude Code | 0.962 | 5 | 10/10 | 0.413 | 19–45 | 19–45 |
-| DeepSeek V4.1 Flash (high) · OpenCode | 0.972 | 5 | 11/11 | 0.412 | 24–38 | 23–38 |
-| DeepSeek V4.1 Flash (high) · pi | 0.972 | 5 | 11/11 | 0.412 | 25–39 | 25–39 |
-| GLM-5.3 Flash (low) · oh-my-pi | 0.973 | 2 | 3/3 | 0.588 | 24–39 | 22–39 |
-| DeepSeek V4.1 Flash (high) · Kimi Code | 0.974 | 4 | 7/7 | 0.301 | 11–38 | 11–46 |
-| DeepSeek V4.1 Flash (low) · Codex | 0.980 | 4 | 9/9 | 0.495 | 23–41 | 23–41 |
-| GLM-5.3 Flash (high) · oh-my-pi | 0.994 | 2 | 6/6 | 0.587 | 35–37 | 35–37 |
-| DeepSeek V4.1 Flash (high) · oh-my-pi | 0.998 | 4 | 9/9 | 0.301 | 24–47 | 24–53 |
-| DeepSeek V4.1 Flash (low) · Kimi Code | 0.998 | 5 | 8/8 | 0.411 | 25–41 | 25–41 |
-| DeepSeek V4.1 Flash (low) · mini-SWE-agent | 1.009 | 5 | 12/12 | 0.413 | 30–52 | 30–52 |
-| GLM-5.3 Flash (high) · Qwen Code | 1.011 | 4 | 8/8 | 0.465 | 26–46 | 26–46 |
-| DeepSeek V4.1 Flash (low) · OpenClaw | 1.012 | 5 | 10/10 | 0.412 | 28–46 | 28–46 |
-| DeepSeek V4.1 Flash (low) · OpenCode | 1.024 | 5 | 13/13 | 0.412 | 34–45 | 34–45 |
-| Ripple-65B Preview · Codex | 1.025 | 4 | 7/7 | 0.498 | 7–63 | 7–63 |
-| GLM-5.3 Flash (high) · OpenClaw | 1.027 | 3 | 8/8 | 0.423 | 31–46 | 31–46 |
-| GLM-5.3 Flash (high) · OpenCode | 1.029 | 4 | 9/9 | 0.493 | 15–49 | 15–49 |
-| DeepSeek V4.1 Flash (low) · Qwen Code | 1.031 | 4 | 12/12 | 0.495 | 38–47 | 38–47 |
-| GLM-5.3 Flash (high) · Grok Build | 1.032 | 5 | 11/11 | 0.410 | 23–49 | 23–49 |
-| GLM-5.3 Flash (high) · Claude Code | 1.035 | 4 | 10/10 | 0.494 | 20–48 | 20–48 |
-| GLM-5.3 Flash (high) · Hermes | 1.087 | 4 | 8/8 | 0.494 | 43–52 | 43–52 |
-| Ripple-65B Preview · DeepSeek Harness | 1.089 | 3 | 4/4 | 0.577 | 47–55 | 47–55 |
-| GLM-5.3 Flash (low) · mini-SWE-agent | 1.100 | 4 | 9/9 | 0.302 | 43–59 | 43–59 |
-| Ripple-65B Preview · Kimi Code | 1.101 | 4 | 8/8 | 0.497 | 35–61 | 35–61 |
-| GLM-5.3 Flash (high) · mini-SWE-agent | 1.102 | 4 | 11/11 | 0.302 | 48–55 | 39–55 |
-| GLM-5.3 Flash (high) · Kimi Code | 1.131 | 4 | 8/8 | 0.494 | 48–57 | 48–57 |
-| GLM-5.3 Flash (high) · pi | 1.136 | 4 | 9/9 | 0.492 | 21–60 | 21–60 |
-| DeepSeek V4.1 Flash (high) · mini-SWE-agent | 1.138 | 5 | 13/13 | 0.413 | 50–58 | 48–58 |
-| GLM-5.3 Flash (high) · DeepSeek Harness | 1.139 | 5 | 10/10 | 0.410 | 49–58 | 49–58 |
-| Ripple-65B Preview · OpenCode | 1.142 | 3 | 6/6 | 0.423 | 52–56 | 52–56 |
-| Ripple-65B Preview · Grok Build | 1.151 | 4 | 9/9 | 0.494 | 53–58 | 53–58 |
-| Ripple-65B Preview · oh-my-pi | 1.188 | 4 | 8/8 | 0.495 | 51–59 | 51–59 |
-| Ripple-65B Preview · OpenClaw | 1.256 | 1 | 2/2 | 1.000 | 57–61 | 57–61 |
-| Ripple-65B Preview · Claude Code | 1.276 | 2 | 4/4 | 0.602 | 59–62 | 59–62 |
-| Ripple-65B Preview · Hermes | 1.282 | 3 | 6/6 | 0.421 | 50–64 | 50–64 |
-| Ripple-65B Preview · fx | 1.337 | 1 | 3/3 | 1.000 | 62–63 | 62–63 |
-| Ripple-65B Preview · pi | 1.368 | 3 | 6/6 | 0.423 | 60–64 | 60–64 |
-| Ripple-65B Preview · mini-SWE-agent | 1.795 | 2 | 3/3 | 0.602 | 63–65 | 63–65 |
+| GLM-5.3 Flash (low) · OpenClaw | 0.759 | 3 | 5/5 | 0.418 | 1–2 | 1–1 |
+| GLM-5.3 Flash (low) · OpenCode | 0.779 | 3 | 7/7 | 0.418 | 2–4 | 2–2 |
+| GLM-5.3 Flash (high) · Codex | 0.795 | 4 | 6/6 | 0.301 | 1–16 | 1–16 |
+| GLM-5.3 Flash (low) · Kimi Code | 0.797 | 3 | 7/7 | 0.419 | 4–6 | 4–4 |
+| GLM-5.3 Flash (low) · Hermes | 0.827 | 3 | 7/7 | 0.376 | 2–6 | 2–6 |
+| GLM-5.3 Flash (low) · pi | 0.830 | 4 | 7/7 | 0.300 | 2–7 | 2–7 |
+| DeepSeek V4.1 Flash (low) · Reasonix | 0.836 | 5 | 9/9 | 0.419 | 2–9 | 1–9 |
+| GLM-5.3 Flash (low) · DeepSeek Harness | 0.849 | 4 | 7/7 | 0.300 | 4–12 | 6–12 |
+| DeepSeek V4.1 Flash (low) · Hermes | 0.854 | 4 | 6/6 | 0.501 | 4–8 | 3–5 |
+| GLM-5.3 Flash (low) · Qwen Code | 0.855 | 3 | 5/5 | 0.418 | 8–12 | 12–12 |
+| GLM-5.3 Flash (low) · Antigravity | 0.858 | 3 | 6/6 | 0.419 | 10–13 | 13–13 |
+| DeepSeek V4.1 Flash (high) · Claude Code | 0.876 | 4 | 8/8 | 0.502 | 1–45 | 1–45 |
+| DeepSeek V4.1 Flash (low) · oh-my-pi | 0.876 | 4 | 9/9 | 0.501 | 4–18 | 4–18 |
+| DeepSeek V4.1 Flash (high) · DeepSeek Harness | 0.884 | 5 | 15/15 | 0.419 | 8–15 | 2–15 |
+| DeepSeek V4.1 Flash (high) · Codex | 0.890 | 5 | 11/11 | 0.419 | 9–20 | 5–20 |
+| DeepSeek V4.1 Flash (high) · Qwen Code | 0.892 | 4 | 8/8 | 0.501 | 7–19 | 7–19 |
+| DeepSeek V4.1 Flash (low) · Mistral Vibe | 0.892 | 5 | 9/9 | 0.418 | 8–20 | 8–20 |
+| DeepSeek V4.1 Flash (low) · Antigravity | 0.903 | 5 | 13/13 | 0.419 | 12–21 | 8–21 |
+| DeepSeek V4.1 Flash (low) · Grok Build | 0.905 | 5 | 11/11 | 0.419 | 10–21 | 10–21 |
+| DeepSeek V4.1 Flash (high) · Grok Build | 0.912 | 5 | 10/10 | 0.419 | 4–36 | 4–36 |
+| DeepSeek V4.1 Flash (low) · DeepSeek Harness | 0.918 | 5 | 11/11 | 0.419 | 15–31 | 7–31 |
+| DeepSeek V4.1 Flash (low) · ZCode | 0.919 | 4 | 11/11 | 0.502 | 8–37 | 8–37 |
+| DeepSeek V4.1 Flash (high) · fx | 0.925 | 5 | 11/11 | 0.418 | 17–24 | 14–24 |
+| DeepSeek V4.1 Flash (high) · Hermes | 0.928 | 4 | 10/10 | 0.501 | 19–27 | 15–27 |
+| GLM-5.3 Flash (low) · Claude Code | 0.931 | 4 | 7/7 | 0.299 | 12–29 | 12–29 |
+| DeepSeek V4.1 Flash (low) · fx | 0.933 | 4 | 11/11 | 0.501 | 16–31 | 16–31 |
+| DeepSeek V4.1 Flash (low) · pi | 0.936 | 5 | 10/10 | 0.419 | 11–37 | 11–37 |
+| GLM-5.3 Flash (low) · Codex | 0.939 | 3 | 4/4 | 0.419 | 29–32 | 32–32 |
+| DeepSeek V4.1 Flash (high) · OpenClaw | 0.943 | 5 | 12/12 | 0.419 | 23–27 | 15–27 |
+| GLM-5.3 Flash (low) · fx | 0.946 | 4 | 7/7 | 0.299 | 11–41 | 11–41 |
+| GLM-5.3 Flash (high) · fx | 0.955 | 3 | 6/6 | 0.375 | 28–35 | 28–35 |
+| DeepSeek V4.1 Flash (high) · OpenCode | 0.959 | 5 | 11/11 | 0.419 | 23–44 | 13–44 |
+| DeepSeek V4.1 Flash (low) · Codex | 0.962 | 4 | 9/9 | 0.502 | 22–48 | 22–48 |
+| GLM-5.3 Flash (high) · Mistral Vibe | 0.963 | 4 | 8/8 | 0.500 | 14–35 | 14–35 |
+| DeepSeek V4.1 Flash (high) · Kimi Code | 0.973 | 4 | 7/7 | 0.299 | 12–44 | 12–39 |
+| GLM-5.3 Flash (low) · ZCode | 0.975 | 3 | 6/6 | 0.418 | 34–40 | 40–40 |
+| DeepSeek V4.1 Flash (high) · Mistral Vibe | 0.977 | 5 | 10/10 | 0.418 | 25–48 | 25–34 |
+| DeepSeek V4.1 Flash (high) · ZCode | 0.977 | 4 | 9/9 | 0.501 | 27–42 | 23–42 |
+| GLM-5.3 Flash (high) · Reasonix | 0.979 | 3 | 6/6 | 0.418 | 36–41 | 41–41 |
+| DeepSeek V4.1 Flash (low) · Claude Code | 0.983 | 5 | 9/9 | 0.419 | 17–63 | 17–63 |
+| DeepSeek V4.1 Flash (low) · Kimi Code | 0.984 | 5 | 8/8 | 0.418 | 27–38 | 26–37 |
+| GLM-5.3 Flash (high) · Qwen Code | 0.984 | 4 | 8/8 | 0.474 | 23–41 | 23–41 |
+| DeepSeek V4.1 Flash (low) · mini-SWE-agent | 0.996 | 5 | 12/12 | 0.420 | 26–65 | 25–65 |
+| DeepSeek V4.1 Flash (high) · oh-my-pi | 0.997 | 4 | 9/9 | 0.299 | 23–52 | 23–43 |
+| DeepSeek V4.1 Flash (low) · OpenClaw | 0.997 | 5 | 10/10 | 0.419 | 24–54 | 24–54 |
+| Ripple-65B Preview · Codex | 1.007 | 4 | 7/7 | 0.503 | 6–81 | 6–81 |
+| DeepSeek V4.1 Flash (low) · OpenCode | 1.009 | 5 | 13/13 | 0.419 | 33–47 | 21–47 |
+| GLM-5.3 Flash (high) · OpenCode | 1.009 | 4 | 9/9 | 0.500 | 19–44 | 19–44 |
+| DeepSeek V4.1 Flash (low) · Qwen Code | 1.012 | 4 | 12/12 | 0.501 | 33–50 | 33–50 |
+| GLM-5.3 Flash (high) · Claude Code | 1.016 | 4 | 10/10 | 0.500 | 24–47 | 24–47 |
+| GLM-5.3 Flash (high) · Grok Build | 1.017 | 5 | 11/11 | 0.418 | 27–51 | 27–44 |
+| GLM-5.3 Flash (high) · OpenClaw | 1.021 | 3 | 8/8 | 0.418 | 49–52 | 52–52 |
+| DeepSeek V4.1 Flash (high) · Antigravity | 1.038 | 5 | 10/10 | 0.418 | 34–63 | 34–56 |
+| Inkling 2 Mini (max) · oh-my-pi | 1.049 | 4 | 9/9 | 0.500 | 25–55 | 25–54 |
+| Inkling 2 Mini (max) · DeepSeek Harness | 1.052 | 4 | 9/9 | 0.501 | 45–56 | 38–49 |
+| Inkling 2 Mini (max) · Grok Build | 1.054 | 3 | 7/7 | 0.417 | 57–57 | 57–57 |
+| Inkling 2 Mini (max) · Reasonix | 1.059 | 3 | 6/6 | 0.418 | 58–59 | 59–59 |
+| GLM-5.3 Flash (high) · Hermes | 1.066 | 4 | 8/8 | 0.501 | 46–60 | 40–51 |
+| Ripple-65B Preview · DeepSeek Harness | 1.067 | 3 | 4/4 | 0.583 | 48–61 | 48–48 |
+| Inkling 2 Mini (max) · Antigravity | 1.072 | 5 | 7/7 | 0.418 | 44–59 | 36–55 |
+| Ripple-65B Preview · Kimi Code | 1.081 | 4 | 8/8 | 0.503 | 32–80 | 32–80 |
+| Inkling 2 Mini (max) · mini-SWE-agent | 1.089 | 4 | 9/9 | 0.501 | 49–67 | 41–67 |
+| GLM-5.3 Flash (low) · mini-SWE-agent | 1.097 | 4 | 9/9 | 0.299 | 42–66 | 42–66 |
+| GLM-5.3 Flash (high) · mini-SWE-agent | 1.099 | 4 | 11/11 | 0.300 | 48–64 | 53–64 |
+| DeepSeek V4.1 Flash (high) · pi | 1.102 | 5 | 11/11 | 0.420 | 39–73 | 27–73 |
+| DeepSeek V4.1 Flash (high) · Reasonix | 1.103 | 4 | 7/7 | 0.502 | 39–74 | 39–74 |
+| GLM-5.3 Flash (high) · Kimi Code | 1.109 | 4 | 8/8 | 0.501 | 52–66 | 44–62 |
+| Inkling 2 Mini (max) · Kimi Code | 1.110 | 5 | 12/12 | 0.418 | 53–77 | 51–58 |
+| Ripple-65B Preview · Antigravity | 1.111 | 3 | 7/7 | 0.418 | 66–67 | 66–66 |
+| Inkling 2 Mini (max) · ZCode | 1.113 | 3 | 8/8 | 0.582 | 57–68 | 57–57 |
+| DeepSeek V4.1 Flash (high) · mini-SWE-agent | 1.121 | 5 | 13/13 | 0.420 | 47–76 | 35–76 |
+| GLM-5.3 Flash (high) · DeepSeek Harness | 1.122 | 5 | 10/10 | 0.418 | 49–76 | 49–64 |
+| Inkling 2 Mini (max) · Codex | 1.125 | 4 | 6/6 | 0.501 | 55–69 | 47–68 |
+| GLM-5.3 Flash (high) · Antigravity | 1.128 | 3 | 7/7 | 0.417 | 69–70 | 69–69 |
+| Ripple-65B Preview · Grok Build | 1.129 | 4 | 9/9 | 0.501 | 57–71 | 45–70 |
+| Inkling 2 Mini (max) · OpenCode | 1.135 | 4 | 7/7 | 0.502 | 50–79 | 46–79 |
+| Ripple-65B Preview · OpenCode | 1.135 | 3 | 6/6 | 0.418 | 71–72 | 71–71 |
+| Inkling 2 Mini (max) · OpenClaw | 1.139 | 4 | 8/8 | 0.500 | 60–74 | 48–63 |
+| Inkling 2 Mini (max) · Claude Code | 1.142 | 4 | 7/7 | 0.501 | 52–75 | 50–72 |
+| GLM-5.3 Flash (high) · pi | 1.154 | 4 | 9/9 | 0.500 | 46–78 | 46–67 |
+| Ripple-65B Preview · oh-my-pi | 1.164 | 4 | 8/8 | 0.501 | 59–79 | 53–75 |
+| Inkling 2 Mini (max) · pi | 1.208 | 4 | 7/7 | 0.501 | 58–80 | 54–77 |
+| Ripple-65B Preview · Hermes | 1.273 | 3 | 6/6 | 0.417 | 77–81 | 77–77 |
+| Ripple-65B Preview · pi | 1.357 | 3 | 6/6 | 0.418 | 82–82 | 82–82 |
+| GLM-5.3 Flash (high) · oh-my-pi | 0.990 | 2 | 6/6 | 0.582 | — | — |
+| GLM-5.3 Flash (high) · ZCode | 0.848 | 2 | 5/5 | 0.582 | — | — |
+| GLM-5.3 Flash (low) · Grok Build | 0.804 | 2 | 6/6 | 0.582 | — | — |
+| GLM-5.3 Flash (low) · Mistral Vibe | 0.916 | 2 | 3/3 | 0.582 | — | — |
+| GLM-5.3 Flash (low) · oh-my-pi | 0.970 | 2 | 3/3 | 0.582 | — | — |
+| GLM-5.3 Flash (low) · Reasonix | 0.876 | 2 | 6/6 | 0.582 | — | — |
+| Inkling 2 Mini (max) · fx | — | 0 | 0/0 | — | — | — |
+| Inkling 2 Mini (max) · Hermes | 1.085 | 2 | 4/4 | 0.582 | — | — |
+| Inkling 2 Mini (max) · Mistral Vibe | — | 0 | 0/0 | — | — | — |
+| Inkling 2 Mini (max) · Qwen Code | 1.210 | 1 | 1/1 | 1.000 | — | — |
+| Ripple-65B Preview · Claude Code | 1.179 | 2 | 4/4 | 0.598 | — | — |
+| Ripple-65B Preview · fx | 1.338 | 1 | 3/3 | 1.000 | — | — |
+| Ripple-65B Preview · mini-SWE-agent | 1.770 | 2 | 3/3 | 0.598 | — | — |
+| Ripple-65B Preview · Mistral Vibe | 0.914 | 2 | 2/2 | 0.598 | — | — |
+| Ripple-65B Preview · OpenClaw | 1.258 | 1 | 2/2 | 1.000 | — | — |
+| Ripple-65B Preview · Qwen Code | 0.916 | 2 | 3/3 | 0.582 | — | — |
+| Ripple-65B Preview · Reasonix | 1.123 | 2 | 4/4 | 0.582 | — | — |
+| Ripple-65B Preview · ZCode | — | 0 | 0/9 | — | — | — |
 
 Largest task share is the largest absolute per-task peer footprint divided by the total peer footprint; cancellation can make it exceed 1. Unavailable perturbations are counted separately in JSON, not included in rank ranges.
 

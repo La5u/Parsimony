@@ -155,7 +155,7 @@ BENCHMARKS = {
                 task_url='https://github.com/datacurve-ai/deep-swe/tree/main/tasks/{task}', task_link='Task on GitHub',
                 results="the Harness Leaderboard's published results", attempts=3,
                 task_name='DeepSWE', compare_heading='Compare harnesses', credit="Joel Niklaus's Harness Leaderboard",
-                og_image='og-harnesses.png?v=2026-11-21',
+                og_image='og-harnesses.png?v=2026-12-02',
                 og_alt='Scatterplot of three models in thirteen coding harnesses on DeepSWE tasks: net code added vs. the human fix, '
                        'versus solve rate, one logo per harness',
                 setups='65 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, and Ripple-65B Preview, '
@@ -313,6 +313,14 @@ def annotate_open_weight(models):
 
 
 GENERATION = re.compile(r'\d+(?:\.\d+)*')
+# Model families whose tier/sub-line follows the version number (unlike 'Claude Opus 4.8').
+POST_VERSION_TIERS = {
+    'gemini': re.compile(r'[\s-]+(pro|flash)\b', re.I),
+    'gpt-': re.compile(r'[\s-]+(astra|terra|luna|sol|codex)\b', re.I),
+    'deepseek v': re.compile(r'[\s-]+(pro|flash)\b', re.I),
+    'qwen': re.compile(r'[\s-]+(pro|flash|coder|max|plus)\b', re.I),
+    'glm-': re.compile(r'[\s-]+(flash)\b', re.I),
+}
 
 
 def generation(name):
@@ -320,7 +328,14 @@ def generation(name):
     match = GENERATION.search(name)
     if not match:
         return name.lower(), ()
-    return name[:match.start()].strip().lower(), tuple(int(part) for part in match.group().split('.'))
+    line = name[:match.start()].strip().lower()
+    version = tuple(int(part) for part in match.group().split('.'))
+    # Ignore any harness/release suffix ('· ...') so e.g. 'GPT-5.2 · Codex' stays in the base GPT line.
+    after = name[match.end():].split('·', 1)[0]
+    tier_re = POST_VERSION_TIERS.get(line)
+    if tier_re and (tier := tier_re.match(after)):
+        line = f'{line} {tier.group(1).lower()}'
+    return line, version
 
 
 def generation_ranks(names):
@@ -427,6 +442,25 @@ def same_task_pairs(own, typical, k, leave_out=True):
     return pairs
 
 
+def ranked_peers(per_model, minimum):
+    """Eligible peer models and their per-task baseline sums (fixed point, docs/method.md).
+
+    Only models with at least ``minimum`` shared tasks and a positive peer denominator stay in
+    the comparison baseline, so unranked/ineligible setups never shift ranked peers' ratios.
+    """
+    eligible = set(per_model)
+    while True:
+        typical = typical_by_task({a: per_model[a] for a in eligible})
+        next_eligible = set()
+        for agent in eligible:
+            pairs = same_task_pairs(per_model[agent], typical, 0, leave_out=True)
+            if len(pairs) >= minimum and sum(b for _, b in pairs) > 0:
+                next_eligible.add(agent)
+        if next_eligible == eligible:
+            return eligible, typical
+        eligible = next_eligible
+
+
 def same_task(own, typical, seed, leave_out=True):
     """Code a model wrote relative to the other models on the same solved tasks (1 = the same as them).
 
@@ -447,7 +481,8 @@ def same_task(own, typical, seed, leave_out=True):
                 d = sum(b for _, b in drawn)
                 if d > 0:
                     draws.append(sum(a for a, _ in drawn) / d)
-            interval = [round(quantile(draws, 0.025), 3), round(quantile(draws, 0.975), 3)]
+            if draws:
+                interval = [round(quantile(draws, 0.025), 3), round(quantile(draws, 0.975), 3)]
         out[f'same_task_{key}'] = None if ratio is None else round(ratio, 3)
         out[f'same_task_{key}_ci'] = interval
         out[f'same_task_{key}_tasks'] = len(pairs)
@@ -485,7 +520,8 @@ def human_task(own, human, seed):
             d = sum(b for _, b in drawn)
             if d > 0:
                 draws.append(sum(a for a, _ in drawn) / d)
-        interval = [round(quantile(draws, 0.025), 3), round(quantile(draws, 0.975), 3)]
+        if draws:
+            interval = [round(quantile(draws, 0.025), 3), round(quantile(draws, 0.975), 3)]
     return dict(human_task_net=None if ratio is None else round(ratio, 3), human_task_net_ci=interval,
                 human_task_net_tasks=len(pairs))
 
@@ -556,23 +592,28 @@ def build(panel, records, draws=2000, seed=42):
             churn=median(r['metrics']['churn'] for r in ok),
             token_churn=median(r['metrics'].get('token_churn') for r in ok),
             human_ratio=median(r.get('model_human_ratio') for r in ok)))
-    # Task difficulty: each model is compared with the other models on the tasks it solved.
+    # Task difficulty: each model is compared with the other ranked models on the tasks it solved.
+    minimum = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
     per_model = {m['agent']: solved_by_task(groups[m['agent']].values()) for m in models}
-    typical = typical_by_task(per_model)
+    eligible_peers, typical = ranked_peers(per_model, minimum)
     human_net = human_by_task(records)
     for m in models:
-        m.update(same_task(per_model[m['agent']], typical, f"{seed}:{m['agent']}"))
+        m.update(same_task(per_model[m['agent']], typical, f"{seed}:{m['agent']}",
+                           leave_out=m['agent'] in eligible_peers))
         if human_net:
             m.update(human_task(per_model[m['agent']], human_net, f"{seed}:{m['agent']}"))
-    # Too few shared tasks to rank: listed after the ranked models, like partial models on combined pages.
-    minimum = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
+    # Align the minimum-task gate with the active ranking metric (human-fix ratio when present, else peer ratio).
+    has_human = any(m.get('human_task_net') is not None for m in models)
+    rank_field = 'human_task_net' if has_human else 'same_task_net'
+    rank_tasks_field = f'{rank_field}_tasks'
+    # Too few comparable tasks to rank: listed after the ranked models, like partial models on combined pages.
     for m in models:
-        if m['same_task_net'] is not None and m['same_task_net_tasks'] < minimum:
+        if m['measured_solved_net_mean'] is not None and m.get(rank_tasks_field, 0) < minimum:
             m['few_tasks'] = True
-    # Rank order: code relative to other models on the same solved tasks, then the plain solved mean;
-    # unmeasured models last.
-    models.sort(key=lambda m: (m['measured_solved_net_mean'] is None, m.get('few_tasks', False), m['same_task_net'] is None,
-                               m['same_task_net'] or 0, m['measured_solved_net_mean'] or 0, m['name']))
+    # Rank order: active ratio (human-fix or peer), then plain solved mean; unranked/unmeasured models last.
+    models.sort(key=lambda m: (m['measured_solved_net_mean'] is None, m.get('few_tasks', False),
+                               m.get(rank_field) is None, m.get(rank_field) or 0,
+                               m['measured_solved_net_mean'] or 0, m['name']))
     # Chart emphasis only: older generations and their labels are slightly lighter; rank ignores this.
     newest = newest_generation([m['name'] for m in models])
     ranks = generation_ranks([m['name'] for m in models])
@@ -650,13 +691,18 @@ def build(panel, records, draws=2000, seed=42):
 LANGUAGE_NAMES = {'python': 'Python', 'javascript': 'JavaScript', 'typescript': 'TypeScript', 'go': 'Go', 'php': 'PHP'}
 
 
+def usable_language_pairs(pairs_by_language):
+    """Languages with at least one shared task pair and a positive comparison denominator."""
+    return {lang: p for lang, p in pairs_by_language.items() if p and sum(b for _, b in p) > 0}
+
+
 def merged_ratio(pairs_by_language):
     """Each language's ratio of sums, averaged with its shared-task count as the weight; None without a usable language.
 
     Units are counted differently per language, so totals are never added across languages; only the
     unitless ratios are. A plain weighted mean (not a geometric one) stays defined for negative ratios."""
-    ratios = [(sum(a for a, _ in p) / d, len(p)) for p in pairs_by_language.values()
-              if p and (d := sum(b for _, b in p)) > 0]
+    usable = usable_language_pairs(pairs_by_language)
+    ratios = [(sum(a for a, _ in p) / sum(b for _, b in p), len(p)) for p in usable.values()]
     weight = sum(n for _, n in ratios)
     return sum(r * n for r, n in ratios) / weight if weight else None
 
@@ -675,7 +721,8 @@ def build_merged(boards, draws=2000, seed=42):
         for r in records:
             groups.setdefault(r['agent'], []).append(r)
         per_model = {m['agent']: solved_by_task(groups[m['agent']]) for m in board['models']}
-        typical = typical_by_task(per_model)
+        lang_min = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
+        eligible_peers, typical = ranked_peers(per_model, lang_min)
         human = human_by_task(records)
         if language == 'python':
             self_run_typical = board['task_typical']
@@ -687,7 +734,8 @@ def build_merged(boards, draws=2000, seed=42):
                 agent=m['agent'], name=m['name'], company=m['company'], **color_group(m['agent']), languages={}, pairs=({}, {}, {}),
                 upstream_solved_attempts=0, measured_solved_attempts=0, footprint_population_count=0))
             for k in (0, 1):
-                entry['pairs'][k][language] = same_task_pairs(per_model[m['agent']], typical, k)
+                entry['pairs'][k][language] = same_task_pairs(per_model[m['agent']], typical, k,
+                                                              leave_out=m['agent'] in eligible_peers)
             if human:
                 entry['pairs'][2][language] = human_pairs(per_model[m['agent']], human)
             entry['languages'][language] = dict(net=m['same_task_net'], net_tasks=m['same_task_net_tasks'], human=m.get('human_task_net'),
@@ -703,24 +751,31 @@ def build_merged(boards, draws=2000, seed=42):
         for k, key in ((0, 'net'), (1, 'complexity'), (2, 'human')):
             if k == 2 and not pairs[2]:
                 continue
-            ratio, interval, count = merged_ratio(pairs[k]), None, sum(map(len, pairs[k].values()))
+            usable = usable_language_pairs(pairs[k])
+            ratio, interval, count = merged_ratio(usable), None, sum(map(len, usable.values()))
             if ratio is not None and count >= SAME_TASK_MIN_INTERVAL:
                 rng, values = random.Random(f"{seed}:{m['agent']}:{key}"), []
                 for _ in range(1000):
-                    value = merged_ratio({lang: rng.choices(p, k=len(p)) for lang, p in pairs[k].items() if p})
+                    value = merged_ratio({lang: rng.choices(p, k=len(p)) for lang, p in usable.items()})
                     if value is not None:
                         values.append(value)
-                interval = [round(quantile(values, 0.025), 3), round(quantile(values, 0.975), 3)]
+                if values:
+                    interval = [round(quantile(values, 0.025), 3), round(quantile(values, 0.975), 3)]
             field = 'human_task_net' if k == 2 else f'same_task_{key}'
             m[field] = None if ratio is None else round(ratio, 3)
             m[f'{field}_ci'] = interval
             m[f'{field}_tasks'] = count
+    has_human = any(m.get('human_task_net') is not None for m in models.values())
+    rank_field = 'human_task_net' if has_human else 'same_task_net'
+    rank_tasks_field = f'{rank_field}_tasks'
+    minimum = min_rank_tasks(sum(lang['tasks'] for lang in languages))
+    for m in models.values():
         if len(m['languages']) < len(languages):
             m['partial'] = True
-        elif m['same_task_net'] is not None and m['same_task_net_tasks'] < min_rank_tasks(sum(lang['tasks'] for lang in languages)):
+        elif m['measured_solved_attempts'] > 0 and m.get(rank_tasks_field, 0) < minimum:
             m['few_tasks'] = True
-    ordered = sorted(models.values(), key=lambda m: (m.get('partial', False), m.get('few_tasks', False), m['same_task_net'] is None,
-                                                     m['same_task_net'] or 0, m['name']))
+    ordered = sorted(models.values(), key=lambda m: (m.get('partial', False), m.get('few_tasks', False),
+                                                     m.get(rank_field) is None, m.get(rank_field) or 0, m['name']))
     newest = newest_generation([m['name'] for m in ordered])
     ranks = generation_ranks([m['name'] for m in ordered])
     for m in ordered:
@@ -844,7 +899,7 @@ def render(data, standalone=True, page_name=None):
     page = (TEMPLATE.read_text().replace('__CUSTOM_BENCHMARK_JS__', custom_js)
             .replace('__DOCUMENT_TITLE__', escape(title))
             .replace('__PAGE_URL__', escape(url))
-            .replace('__OG_IMAGE__', escape(f"{SITE_URL}/{bench.get('og_image', 'og.png?v=2026-10-16')}"))
+            .replace('__OG_IMAGE__', escape(f"{SITE_URL}/{bench.get('og_image', 'og.png?v=2026-12-02')}"))
             .replace('__OG_ALT__', escape(bench.get('og_alt', 'Scatterplot of AI models on DeepSWE Python tasks: net code units '
                                                    'added relative to other models on the same tasks, versus Artificial '
                                                    'Analysis Intelligence Index')))
@@ -924,6 +979,7 @@ def main():
             if args.merge:  # self-runs cover Python tasks only
                 for m in data['self_run_models']:
                     m['languages'] = {'python': dict(net=m['same_task_net'], net_tasks=m['same_task_net_tasks'],
+                                                     human=m.get('human_task_net'), human_tasks=m.get('human_task_net_tasks'),
                                                      complexity=m['same_task_complexity'])}
         if args.external:
             data['external'] = attach_external(data, json.loads(Path(args.external).read_text()))
