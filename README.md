@@ -1,6 +1,6 @@
 # Parsimony
 
-**Same models, 17 coding harnesses, very different amounts of code.** Run the same model in mini-SWE-agent and it adds about 10% more code than in other harnesses on the same DeepSWE tasks; in Mistral Vibe or Qwen Code, about 6% less. Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
+**Same models, 17 coding harnesses, different amounts of code.** On the DeepSWE tasks they solve, six model setups in mini-SWE-agent write as much code as the human fix (1.00× on average); in Mistral Vibe, 15% less (0.85×). Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
 
 **[See the harness comparison](https://parsimony.lasu.dev)** · [model leaderboards](https://parsimony.lasu.dev/models)
 

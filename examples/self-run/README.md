@@ -70,7 +70,7 @@ kombu attempts.
 python examples/self-run/grade.py $PWD/.scratch/self-run/deep-swe --scratch $PWD/.scratch/self-run --build
 python examples/self-run/grade.py $PWD/.scratch/self-run/deep-swe --scratch $PWD/.scratch/self-run --reference
 python examples/self-run/grade.py $PWD/.scratch/self-run/deep-swe --scratch $PWD/.scratch/self-run
-python examples/self-run/grade.py --apply   # copy outcomes into results/*.jsonl
+python examples/self-run/grade.py --apply   # copy outcomes into results/*.jsonl*
 ```
 
 | Configuration | Solved | Timeouts | Net units added, solved (mean) | Net units added (mean) |

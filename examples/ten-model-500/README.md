@@ -18,9 +18,9 @@ done
 # Newcomer, measured later from a worktree at the same analyzer commit (git worktree add ../p050 b2316a9):
 python -m parsimony analyze 20260217_mini-v2.0.0_claude-4-5-opus-high --dataset verified.jsonl \
   --ref 40f164d5b8f1d249bf95a6df8b74b577fd8e519d --include-failed --output claude-4-5-opus-high.jsonl
-python -m parsimony.scoring score examples/ten-model-500/score-panel.json *.jsonl --output scores.json
-python -m parsimony.stability examples/ten-model-500/score-panel.json *.jsonl --output sensitivity.json
-python -m parsimony.site examples/ten-model-500/score-panel.json *.jsonl --sensitivity sensitivity.json \
+python -m parsimony.scoring score examples/ten-model-500/score-panel.json *.jsonl* --output scores.json
+python -m parsimony.stability examples/ten-model-500/score-panel.json *.jsonl* --output sensitivity.json
+python -m parsimony.site examples/ten-model-500/score-panel.json *.jsonl* --sensitivity sensitivity.json \
   --output site/index.html
 ```
 

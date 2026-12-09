@@ -140,10 +140,10 @@ for lang in python javascript typescript go; do   # Go needs pip install '.[lang
   python -m parsimony.hlb dataset deep-swe --trials examples/hlb-deepswe/trials.json --language $lang --output deepswe-$lang.jsonl
   python -m parsimony.hlb analyze SETUP --trials examples/hlb-deepswe/trials.json --dataset deepswe-$lang.jsonl --output SETUP.jsonl  # per setup
   python -m parsimony.release freeze deepswe-$lang.jsonl --name hlb-deepswe-v1.1-$lang-N --analyzer-commit COMMIT --output population.json
-  python -m parsimony.deepswe panel *_*.jsonl --name hlb-deepswe-v1.1-$lang-102-pooled-80-20 --output score-panel.json
-  python -m parsimony.release audit population.json *_*.jsonl --dataset deepswe-$lang.jsonl --output coverage.json
-  python -m parsimony.scoring score score-panel.json *_*.jsonl --output scores.json
-  python -m parsimony.stability score-panel.json *_*.jsonl --output sensitivity.json --report sensitivity.md
+  python -m parsimony.deepswe panel *_*.jsonl* --name hlb-deepswe-v1.1-$lang-102-pooled-80-20 --output score-panel.json
+  python -m parsimony.release audit population.json *_*.jsonl* --dataset deepswe-$lang.jsonl --output coverage.json
+  python -m parsimony.scoring score score-panel.json *_*.jsonl* --output scores.json
+  python -m parsimony.stability score-panel.json *_*.jsonl* --output sensitivity.json --report sensitivity.md
 done
 ```
 

@@ -9,6 +9,7 @@ from pathlib import Path
 from .artifacts import Cache, load_manifest, load_submission
 from .benchmark import (ANALYZER_VERSION, FAILED_CATEGORIES, analyze_submission, analyzer_identity, fetch_dataset,
                         leaderboard, read_jsonl)
+from . import storage
 
 
 def main():
@@ -59,6 +60,7 @@ def main():
             measurement_track = track(next(iter(languages)))
             prior = []
             retry = []
+            storage.claim(args.output)  # fail before analysis, not after
             if args.resume:
                 if len(args.submissions) != 1 or args.manifest or args.limit or args.task or not metadata:
                     parser.error('--resume requires one submission and full metadata; no --limit, --task or manifest')
@@ -135,7 +137,7 @@ def main():
                 s, cache, metadata, args.limit, args.patch_only, task_ids=remaining,
                 include_failed=args.include_failed)
                     if not args.resume or r['task_id'] in wanted)
-        with Path(args.output).open('a' if args.command == 'analyze' and args.resume else 'w') as stream:
+        with storage.claim(args.output).open('a' if args.command == 'analyze' and args.resume else 'w') as stream:
             count = fetch_errors = 0
             for row in rows:
                 stream.write(json.dumps(row, sort_keys=True) + '\n')

@@ -64,7 +64,7 @@ references in the current three-configuration Python pool. Do not select that
 successful-reference subset as the default population.
 
 Static measurements
-are retained in external `/tmp/parsimony-priority-run/*.records.jsonl`; raw
+are retained in external `/tmp/parsimony-priority-run/*.records.jsonl*`; raw
 inventories/cache also remain external and are not authorized for redistribution
 by Parsimony. No blanket publication/output-reuse licence was established.
 

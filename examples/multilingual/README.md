@@ -14,8 +14,8 @@ Boards: [Go](../multilingual-go/README.md) · [JavaScript](../multilingual-javas
 python -m parsimony.multilingual dataset test-00000-of-00001.parquet --language $lang --output dataset.jsonl
 python -m parsimony.multilingual analyze ENTRY --dataset dataset.jsonl --output ENTRY.jsonl   # rusta-*: add --rusta-dir DIR --rusta-tarball TGZ
 python -m parsimony.release freeze dataset.jsonl --name swe-bench-multilingual-$lang-N --analyzer-commit COMMIT --output population.json
-python -m parsimony.scoring freeze *.jsonl --name swe-bench-multilingual-$lang-17 --population population.json --output score-panel.json
-python -m parsimony.release audit population.json *.jsonl --dataset dataset.jsonl --output coverage.json
-python -m parsimony.scoring score score-panel.json *.jsonl --output scores.json
-python -m parsimony.stability score-panel.json *.jsonl --output stability.json --report stability.md
+python -m parsimony.scoring freeze *.jsonl* --name swe-bench-multilingual-$lang-17 --population population.json --output score-panel.json
+python -m parsimony.release audit population.json *.jsonl* --dataset dataset.jsonl --output coverage.json
+python -m parsimony.scoring score score-panel.json *.jsonl* --output scores.json
+python -m parsimony.stability score-panel.json *.jsonl* --output stability.json --report stability.md
 ```

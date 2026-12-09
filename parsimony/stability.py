@@ -542,18 +542,18 @@ def main():
         result = analyze(json.loads(raw), records, args.draws, args.seed)
         result['panel_sha256'] = hashlib.sha256(raw).hexdigest()
         output = Path(args.output)
-        storage.write_text(output, json.dumps(result, indent=1, allow_nan=False) + '\n')
+        written = storage.write_text(output, json.dumps(result, indent=1, allow_nan=False) + '\n')
         folders = {str(Path(p).parent) for p in args.records}
         shown = args.records
         if len(folders) == 1:
             folder = Path(next(iter(folders)))
             if sorted(map(str, folder.glob('*.jsonl*'))) == sorted(map(str, map(Path, args.records))):
-                shown = [str(folder / '*.jsonl')]
+                shown = [str(folder / '*.jsonl*')]
         command = ' '.join(['python -m parsimony.stability', args.panel, *shown,
                             *(['--draws', str(args.draws)] if args.draws != 2000 else []),
                             *(['--seed', str(args.seed)] if args.seed != 42 else []), '--output', args.output])
         report = Path(args.report) if args.report else output.with_suffix('.md')
-        report.write_text(render(result, command, output.name))
+        report.write_text(render(result, command, written.name))
         print(f'Wrote {output} and {report} (offline; no patch analysis)')
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f'error: {exc}\n')

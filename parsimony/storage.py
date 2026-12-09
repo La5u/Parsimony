@@ -32,6 +32,15 @@ def exists(path):
     return resolve(path).exists()
 
 
+def claim(path):
+    """Refuse to write ``path`` plain when its gzipped copy exists: readers would then see both."""
+    path = Path(path)
+    packed = path.with_name(path.name + '.gz')
+    if not path.name.endswith(PACKED) and packed.exists():
+        raise FileExistsError(f'{packed} exists; write to another path or remove it first')
+    return path
+
+
 def compress(data):
     """Reproducible gzip: fixed mtime, so rewriting unchanged data leaves git clean."""
     return gzip.compress(data, compresslevel=9, mtime=0)

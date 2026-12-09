@@ -73,7 +73,7 @@ python -m parsimony.milestone analyze data --dataset population.jsonl --git git 
   --agent milestone-claude-code-opus-4.6 --language python --output milestone-claude-code-opus-4.6.jsonl
 E=examples/swe-milestone-python
 python -m parsimony.release freeze $E/population.jsonl --name swe-milestone-python-v1 --output population-manifest.json
-python -m parsimony.scoring freeze $E/milestone-*.jsonl --name swe-milestone-python-v1 --population $E/population-manifest.json --output score-panel.json
-python -m parsimony.release audit $E/population-manifest.json $E/milestone-*.jsonl --output coverage.json
-python -m parsimony.stability $E/score-panel.json $E/milestone-*.jsonl --output stability.json
+python -m parsimony.scoring freeze $E/milestone-*.jsonl* --name swe-milestone-python-v1 --population $E/population-manifest.json --output score-panel.json
+python -m parsimony.release audit $E/population-manifest.json $E/milestone-*.jsonl* --output coverage.json
+python -m parsimony.stability $E/score-panel.json $E/milestone-*.jsonl* --output stability.json
 ```

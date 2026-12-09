@@ -72,12 +72,13 @@ def main():
     versions = {n: importlib.metadata.version(n) for n in ('tree-sitter', 'tree-sitter-go')}
     assert versions == {'tree-sitter': '0.26.0', 'tree-sitter-go': '0.25.0'}, versions
     parser = Parser(Language(tree_sitter_go.language()))
+    from parsimony import storage
     population_path = Path('examples/deepswe-go/population.json')
     population = json.loads(population_path.read_bytes())
     records = []
     total = 0
-    for path in sorted(Path('examples/deepswe-go').glob('*.jsonl')):
-        for line_number, line in enumerate(path.read_bytes().splitlines(keepends=True), 1):
+    for path in sorted(Path('examples/deepswe-go').glob('*.jsonl*')):
+        for line_number, line in enumerate(storage.read_bytes(path).splitlines(keepends=True), 1):
             total += 1
             row = json.loads(line)
             if row['analysis_status'] != 'error':

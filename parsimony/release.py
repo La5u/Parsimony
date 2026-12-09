@@ -154,7 +154,7 @@ def main():
             result = audit(panel, records, args.dataset)
             result['manifest_sha256'] = sha(args.manifest)
             result['records_sha256'] = {p: sha(p) for p in args.records}
-        with Path(args.output).open('x' if args.command == 'freeze' else 'w') as stream:
+        with storage.claim(args.output).open('x' if args.command == 'freeze' else 'w') as stream:
             json.dump(result, stream, indent=2, sort_keys=True, allow_nan=False)
             stream.write('\n')
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:

@@ -263,7 +263,7 @@ def main():
             panel = json.loads(raw)
             result = dict(panel_sha256=hashlib.sha256(raw).hexdigest(), score_version=VERSION,
                           scope=panel['scope'], leaderboard=score_records(panel, records))
-        with Path(args.output).open('x' if args.command == 'freeze' else 'w') as stream:
+        with storage.claim(args.output).open('x' if args.command == 'freeze' else 'w') as stream:
             stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
         print(f'Wrote {args.output} (offline; no patch analysis)')
     except (OSError, ValueError, KeyError, TypeError) as exc:

@@ -15,11 +15,11 @@ python -m parsimony.deepswe dataset deep-swe --output deepswe-python.jsonl
 python -m parsimony.deepswe configs --output configs.json      # each model's best configuration with patches
 python -m parsimony.deepswe analyze CONFIG --dataset deepswe-python.jsonl --output CONFIG.jsonl   # per config
 python -m parsimony.release freeze deepswe-python.jsonl --name deepswe-v1.1-python-136 --output population.json
-python -m parsimony.deepswe panel *.jsonl --name deepswe-v1.1-python-26-pooled-80-20-v0.5 --output score-panel.json
-python -m parsimony.release audit population.json *.jsonl --dataset deepswe-python.jsonl --output coverage.json
-python -m parsimony.scoring score score-panel.json *.jsonl --output scores.json
-python -m parsimony.stability score-panel.json *.jsonl --output sensitivity.json
-python -m parsimony.site score-panel.json *.jsonl --sensitivity sensitivity.json --benchmark deepswe --output site/python.html
+python -m parsimony.deepswe panel *.jsonl* --name deepswe-v1.1-python-26-pooled-80-20-v0.5 --output score-panel.json
+python -m parsimony.release audit population.json *.jsonl* --dataset deepswe-python.jsonl --output coverage.json
+python -m parsimony.scoring score score-panel.json *.jsonl* --output scores.json
+python -m parsimony.stability score-panel.json *.jsonl* --output sensitivity.json
+python -m parsimony.site score-panel.json *.jsonl* --sensitivity sensitivity.json --benchmark deepswe --output site/python.html
 ```
 
 ## How DeepSWE is scored
@@ -150,7 +150,7 @@ Everything in the [main README](../../README.md#limits-and-interpretation) appli
 
 ## DeepSWE release 1.0 runs (added 2026-10-21)
 
-12 more configurations come from DeepSWE's own archive of **release 1.0** (gated Hugging Face dataset [`datacurve/deep-swe-leaderboard` at `0618ccd`](https://huggingface.co/datasets/datacurve/deep-swe-leaderboard/tree/0618ccdd613e1f0043604f8f4474321e7fe12e29), CC-BY-4.0; access asks you to share your Hugging Face username and email), for models absent from v1.1: Claude Haiku 4.5, Claude Opus 4.6 (max), Claude Opus 4.7 (max), Gemini 3 Flash Preview, GLM-5.1, GPT-5.4 mini (xhigh), Grok Build 0.1, Kimi K2.6, MiMo V2.5 Pro, MiniMax M2.7, MiniMax M3 and Qwen3.6 Plus. Files `v1_0_*.jsonl`; names end in "· DeepSWE 1.0".
+12 more configurations come from DeepSWE's own archive of **release 1.0** (gated Hugging Face dataset [`datacurve/deep-swe-leaderboard` at `0618ccd`](https://huggingface.co/datasets/datacurve/deep-swe-leaderboard/tree/0618ccdd613e1f0043604f8f4474321e7fe12e29), CC-BY-4.0; access asks you to share your Hugging Face username and email), for models absent from v1.1: Claude Haiku 4.5, Claude Opus 4.6 (max), Claude Opus 4.7 (max), Gemini 3 Flash Preview, GLM-5.1, GPT-5.4 mini (xhigh), Grok Build 0.1, Kimi K2.6, MiMo V2.5 Pro, MiniMax M2.7, MiniMax M3 and Qwen3.6 Plus. Files `v1_0_*.jsonl*`; names end in "· DeepSWE 1.0".
 
 - Same 113 task IDs and base commits as v1.1, and the same mini-SWE-agent harness. v1.1 re-ran every model and rewrote every verifier. On the nine setups present in both releases, pass rates agree within a few points, and per-task differences match chance except on four tasks (`narwhals-rolling-window-suite`, `vulture-persistent-analysis-cache`, `skrub-duration-encoding`, `claude-code-by-agents-recursive-delegation`). Release 1.0 outcomes on those four tasks are recorded as unknown, never as pass or fail.
 - Measured at this board's analyzer commit with Python 3.14.7, so units are comparable; the frozen panel is unchanged and the new runs are scored against it. Coverage, scores and stability were regenerated with the current scoring code (existing models' archived scores differ only in the last floating-point digit).

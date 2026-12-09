@@ -121,7 +121,7 @@ def main():
         panel = json.loads(storage.read_text(args.panel))
         records = [r for path in args.records for r in read_jsonl(path)]
         result = sensitivity(panel, records, args.draws, args.seed)
-        with Path(args.output).open('w') as stream:
+        with storage.claim(args.output).open('w') as stream:
             json.dump(result, stream, indent=2, sort_keys=True, allow_nan=False)
             stream.write('\n')
     except (OSError, ValueError, KeyError, TypeError) as exc:

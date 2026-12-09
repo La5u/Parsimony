@@ -174,7 +174,7 @@ python -m parsimony.stability examples/live-python/score-panel.json $RECORDS \
 python -m parsimony.site examples/live-python/score-panel.json $RECORDS \
   --benchmark live --sensitivity examples/live-python/stability.json \
   --output site/live.html --data examples/live-python/site-data.json \
-  --nav 'DeepSWE, all languages=index.html' --nav 'DeepSWE Python=python.html' --nav 'DeepSWE JavaScript=javascript.html' \
+  --nav 'DeepSWE, all languages=models.html' --nav 'DeepSWE Python=python.html' --nav 'DeepSWE JavaScript=javascript.html' \
   --nav 'DeepSWE TypeScript=typescript.html' --nav 'DeepSWE Go=go.html' \
   --nav 'SWE-bench Verified=verified.html' --nav 'Live Python=live.html'
 ```
@@ -189,7 +189,7 @@ for phase in inventory audit measure; do   # measure needs this checkout committ
   PYTHONPATH=/path/to/worktree-at-de63300 python examples/benchmark-discovery/run-priority-live.py \
     --output-dir $D --phase $phase --cohort claude_opus_5_5
 done
-cmp $D/claude_opus_5_5.records.jsonl examples/live-python/withheld/claude-opus-5.5-xhigh.jsonl
+zcmp $D/claude_opus_5_5.records.jsonl examples/live-python/withheld/claude-opus-5.5-xhigh.jsonl.gz
 PYTHONPATH=. python examples/benchmark-discovery/review-aiwork-opus55-live.py --external-dir $D \
   --output examples/benchmark-discovery/aiwork-opus55-release.json
 python -m parsimony.release audit examples/live-python/population-manifest.json $RECORDS \

@@ -41,7 +41,7 @@ To diagnose one cohort:
 
 ```sh
 python -m parsimony.diagnostics examples/live-go/score-panel.json \
-  examples/live-go/*-*.jsonl --output /tmp/live-go-diagnostics.json
+  examples/live-go/*-*.jsonl* --output /tmp/live-go-diagnostics.json
 ```
 
 Use the exact cohort input patterns in `scripts/diagnose-rankings.sh`; some directories also contain task-population JSONL files that are not measurement records. JSON reports record input basenames and SHA256 hashes (not temporary directories), so identical inputs reproduce identical reports. No timestamps or random sampling are used.

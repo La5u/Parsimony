@@ -73,12 +73,12 @@ PYTHONPATH=. python examples/benchmark-discovery/run-polybench-python.py --outpu
 # offline measurement from a clean worktree at be4df4d, Python 3.14.7
 git worktree add --detach /tmp/pb-analyzer be4df4d
 (cd /tmp/pb-analyzer && PYTHONPATH=. python examples/benchmark-discovery/run-polybench-python.py --output-dir ~/pb --phase measure)
-cp ~/pb/polybench-*.jsonl ~/pb/population.jsonl examples/polybench-python/
+cp ~/pb/polybench-*.jsonl* ~/pb/population.jsonl examples/polybench-python/
 P=examples/polybench-python N=swe-polybench-verified-python-v1
 export PYTHONPATH=/tmp/pb-analyzer   # with python -P so the analyzer, not this checkout, is imported
 python -P -m parsimony.release freeze $P/population.jsonl --name $N --output $P/population-manifest.json
-python -P -m parsimony.scoring freeze $P/polybench-*.jsonl --name $N --population $P/population-manifest.json --output $P/score-panel.json
-python -P -m parsimony.release audit $P/population-manifest.json $P/polybench-*.jsonl --output $P/coverage.json
-python -P -m parsimony.scoring score $P/score-panel.json $P/polybench-*.jsonl --output $P/scores.json
-python -P -m parsimony.stability $P/score-panel.json $P/polybench-*.jsonl --output $P/stability.json
+python -P -m parsimony.scoring freeze $P/polybench-*.jsonl* --name $N --population $P/population-manifest.json --output $P/score-panel.json
+python -P -m parsimony.release audit $P/population-manifest.json $P/polybench-*.jsonl* --output $P/coverage.json
+python -P -m parsimony.scoring score $P/score-panel.json $P/polybench-*.jsonl* --output $P/scores.json
+python -P -m parsimony.stability $P/score-panel.json $P/polybench-*.jsonl* --output $P/stability.json
 ```

@@ -26,11 +26,11 @@ python -m parsimony analyze SUBMISSION --dataset verified.jsonl \
 # Gemini requires the dedicated bound inventory/measurement driver linked above.
 # Keep the existing frozen 33-model passing-reference panel and 500-task population.
 # Do not overwrite the historical 33-model report files when adding a configuration:
-python -m parsimony.release audit population.json *.jsonl --output coverage-34.json
-python -m parsimony.scoring score score-panel.json *.jsonl --output scores-34.json
-python -m parsimony.stability score-panel.json *.jsonl --output sensitivity-34.json
+python -m parsimony.release audit population.json *.jsonl* --output coverage-34.json
+python -m parsimony.scoring score score-panel.json *.jsonl* --output scores-34.json
+python -m parsimony.stability score-panel.json *.jsonl* --output sensitivity-34.json
 # For the current 34-configuration board, use the shared-navigation rebuild in HANDOFF.md:
-python -m parsimony.site score-panel.json *.jsonl --sensitivity sensitivity-34.json --benchmark verified --output site/verified.html
+python -m parsimony.site score-panel.json *.jsonl* --sensitivity sensitivity-34.json --benchmark verified --output site/verified.html
 ```
 
 ## Ranking (same tasks)

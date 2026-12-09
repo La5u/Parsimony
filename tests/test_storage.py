@@ -7,8 +7,8 @@ from pathlib import Path
 from parsimony import storage
 
 ROOT = Path(__file__).resolve().parents[1]
-# Compared byte-for-byte in CI or rewritten by other tooling, so they stay plain.
-PLAIN = {'examples/live-python/site-data.json', 'examples/live-python/scores.json'}
+# Compared byte-for-byte in CI, rewritten by other tooling, or linked from a frozen (checksummed) README.
+PLAIN = {'examples/live-python/site-data.json', 'examples/live-python/scores.json', 'examples/deepswe-go-v2/scores.json'}
 
 
 class StorageTests(unittest.TestCase):

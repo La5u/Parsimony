@@ -306,7 +306,7 @@ def main():
             records = [r for path in args.records for r in read_jsonl(path)]
             result = pooled_panel(records, args.name)
             result['source_sha256'] = {p: hashlib.sha256(storage.read_bytes(p)).hexdigest() for p in args.records}
-            with Path(args.output).open('x') as stream:
+            with storage.claim(args.output).open('x') as stream:
                 stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
             print(f'Wrote {args.output} ({len(result["tasks"])} items)')
     except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:

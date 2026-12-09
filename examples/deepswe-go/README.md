@@ -63,13 +63,13 @@ $PY -m parsimony.deepswe --cache /tmp/deepswe-refresh analyze mini_swe_agent_cla
   --dataset /tmp/go.jsonl --output /tmp/claude_opus_5_max.jsonl
 
 E=examples/deepswe-go
-$PY -m parsimony.release audit "$E/population.json" "$E/"*.jsonl \
+$PY -m parsimony.release audit "$E/population.json" "$E/"*.jsonl* \
   --dataset /tmp/go.jsonl --output /tmp/go-coverage.json
 # Freeze into a NEW path after obtaining the complete records, rather than overwriting the panel:
-$PY -m parsimony.deepswe panel "$E/"*.jsonl --name deepswe-v1.1-go-26-pooled-80-20-v0.6 --output /tmp/go-panel.json
-$PY -m parsimony.scoring score "$E/score-panel.json" "$E/"*.jsonl --output /tmp/go-scores.json
-$PY -m parsimony.stability "$E/score-panel.json" "$E/"*.jsonl --output /tmp/go-sensitivity.json
-$PY -m parsimony.site "$E/score-panel.json" "$E/"*.jsonl --benchmark deepswe \
+$PY -m parsimony.deepswe panel "$E/"*.jsonl* --name deepswe-v1.1-go-26-pooled-80-20-v0.6 --output /tmp/go-panel.json
+$PY -m parsimony.scoring score "$E/score-panel.json" "$E/"*.jsonl* --output /tmp/go-scores.json
+$PY -m parsimony.stability "$E/score-panel.json" "$E/"*.jsonl* --output /tmp/go-sensitivity.json
+$PY -m parsimony.site "$E/score-panel.json" "$E/"*.jsonl* --benchmark deepswe \
   --sensitivity "$E/sensitivity.json" --output /tmp/go.html
 ```
 

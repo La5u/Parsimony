@@ -65,8 +65,8 @@ PYTHONPATH=/path/to/worktree-at-9dd189a python examples/benchmark-discovery/run-
 M=examples/live-go
 python -m parsimony.release freeze $M/population.jsonl --name live-multilang-go-v1 --output $M/population-manifest.json
 # the panel was frozen with the six AMI runs; TianxiCode and GPT-6 Astra are scored against it
-python -m parsimony.scoring freeze $M/*-ami*.jsonl --name live-multilang-go-v1 --population $M/population-manifest.json --output $M/score-panel.json
-python -m parsimony.release audit $M/population-manifest.json $M/*-*.jsonl --output $M/coverage.json
-python -m parsimony.scoring score $M/score-panel.json $M/*-*.jsonl --output $M/scores.json
-python -m parsimony.stability $M/score-panel.json $M/*-*.jsonl --output $M/stability.json
+python -m parsimony.scoring freeze $M/*-ami*.jsonl* --name live-multilang-go-v1 --population $M/population-manifest.json --output $M/score-panel.json
+python -m parsimony.release audit $M/population-manifest.json $M/*-*.jsonl* --output $M/coverage.json
+python -m parsimony.scoring score $M/score-panel.json $M/*-*.jsonl* --output $M/scores.json
+python -m parsimony.stability $M/score-panel.json $M/*-*.jsonl* --output $M/stability.json
 ```

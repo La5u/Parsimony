@@ -58,7 +58,7 @@ python -m parsimony.sweeper --cache .parsimony-cache analyze runs.csv --dataset 
 # repeat for each model/harness pair; then, offline:
 S=examples/sweeper-php
 python -m parsimony.release freeze $S/population.jsonl --name sweeper-php-v1 --output population-manifest.json
-python -m parsimony.scoring freeze $S/sweeper-*.jsonl --name sweeper-php-v1 --population $S/population-manifest.json --output score-panel.json
-python -m parsimony.release audit $S/population-manifest.json $S/sweeper-*.jsonl --output coverage.json
-python -m parsimony.stability $S/score-panel.json $S/sweeper-*.jsonl --output stability.json
+python -m parsimony.scoring freeze $S/sweeper-*.jsonl* --name sweeper-php-v1 --population $S/population-manifest.json --output score-panel.json
+python -m parsimony.release audit $S/population-manifest.json $S/sweeper-*.jsonl* --output coverage.json
+python -m parsimony.stability $S/score-panel.json $S/sweeper-*.jsonl* --output stability.json
 ```

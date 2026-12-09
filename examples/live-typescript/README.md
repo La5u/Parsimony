@@ -56,8 +56,8 @@ PYTHONPATH=/path/to/worktree-at-4c02b61 python examples/benchmark-discovery/run-
 M=examples/live-typescript
 python -m parsimony.release freeze $M/population.jsonl --name live-multilang-typescript-v1 --output $M/population-manifest.json
 # the panel was frozen with the five earlier runs; TianxiCode is scored against it
-python -m parsimony.scoring freeze $M/{claude,gpt}-*.jsonl --name live-multilang-typescript-v1 --population $M/population-manifest.json --output $M/score-panel.json
-python -m parsimony.release audit $M/population-manifest.json $M/*-*.jsonl --output $M/coverage.json
-python -m parsimony.scoring score $M/score-panel.json $M/*-*.jsonl --output $M/scores.json
-python -m parsimony.stability $M/score-panel.json $M/*-*.jsonl --output $M/stability.json
+python -m parsimony.scoring freeze $M/{claude,gpt}-*.jsonl* --name live-multilang-typescript-v1 --population $M/population-manifest.json --output $M/score-panel.json
+python -m parsimony.release audit $M/population-manifest.json $M/*-*.jsonl* --output $M/coverage.json
+python -m parsimony.scoring score $M/score-panel.json $M/*-*.jsonl* --output $M/scores.json
+python -m parsimony.stability $M/score-panel.json $M/*-*.jsonl* --output $M/stability.json
 ```
