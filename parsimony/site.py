@@ -156,11 +156,11 @@ BENCHMARKS = {
                 task_url='https://github.com/datacurve-ai/deep-swe/tree/main/tasks/{task}', task_link='Task on GitHub',
                 results="the Harness Leaderboard's published results", attempts=3,
                 task_name='DeepSWE', compare_heading='Compare harnesses', credit="Joel Niklaus's Harness Leaderboard",
-                og_image='og-harnesses.png?v=2026-12-09',
-                og_alt='Scatterplot of six model setups in seventeen coding harnesses on DeepSWE tasks: net code added vs. the human fix, '
+                og_image='og-harnesses.png?v=2026-12-09b',
+                og_alt='Scatterplot of seven model setups in twenty coding harnesses on DeepSWE tasks: net code added vs. the human fix, '
                        'versus solve rate, one logo per harness',
-                setups='102 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, Ripple-65B Preview and '
-                       'Inkling 2 Mini (max), each in 17 harnesses)',
+                setups='140 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, Ripple-65B Preview, '
+                       'Inkling 2 Mini (max) and Qwen4-35B-A3B (high), each in 20 harnesses)',
                 harness_note='Each row is one model in one harness, so the ratio compares harnesses as much as models.',
                 notice="From Joel Niklaus's Harness Leaderboard (its pass/fail and exclusions), not rechecked. "
                        'Separate from the DeepSWE boards, which use mini-SWE-agent only.'),

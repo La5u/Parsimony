@@ -1,4 +1,4 @@
-"""Import the Harness Leaderboard's DeepSWE trials (huggingface.co/spaces/joelniklaus/harness-leaderboard).
+"""Import the Harness Leaderboard's DeepSWE trials (huggingface.co/spaces/harness-hub/harness-leaderboard, formerly joelniklaus/).
 
 The Harness Leaderboard runs one model in several coding-agent harnesses (Claude Code, Codex, pi, ...),
 three attempts per task, on the 111 DeepSWE v1.1 tasks at the commit the DeepSWE boards use, and
@@ -32,11 +32,12 @@ ATTEMPTS = 3
 PREFIX = 'hlb-deepswe_'
 MODELS = {'zai-org/GLM-5.3-Flash': 'GLM-5.3 Flash', 'deepseek-ai/DeepSeek-V4.1-Flash': 'DeepSeek V4.1 Flash',
           'ricursiveAI/Ripple-65B-Preview': 'Ripple-65B Preview',
-          'thinkingmachines/Inkling-2-Mini': 'Inkling 2 Mini'}
+          'thinkingmachines/Inkling-2-Mini': 'Inkling 2 Mini', 'Qwen/Qwen4-35B-A3B-FP8': 'Qwen4-35B-A3B'}
 HARNESSES = {'claude-code': 'Claude Code', 'codex': 'Codex', 'pi': 'pi', 'opencode': 'OpenCode', 'hermes': 'Hermes',
              'mini-swe-agent': 'mini-SWE-agent', 'kimi-code': 'Kimi Code', 'qwen-code': 'Qwen Code', 'openclaw': 'OpenClaw',
              'oh-my-pi': 'oh-my-pi', 'deepseek-harness': 'DeepSeek Harness', 'grok-build': 'Grok Build', 'fx': 'fx',
-             'antigravity': 'Antigravity', 'mistral-vibe': 'Mistral Vibe', 'reasonix': 'Reasonix', 'zcode': 'ZCode'}
+             'antigravity': 'Antigravity', 'mistral-vibe': 'Mistral Vibe', 'reasonix': 'Reasonix', 'zcode': 'ZCode',
+             'cline': 'Cline', 'copilot-cli': 'Copilot CLI', 'openhands-sdk': 'OpenHands SDK'}
 
 
 def display_name(agent, setups=None):

@@ -1,10 +1,10 @@
 # Parsimony
 
-**Same models, 17 coding harnesses, different amounts of code.** On the DeepSWE tasks they solve, six model setups in mini-SWE-agent write as much code as the human fix (1.00× on average); in Mistral Vibe, 15% less (0.85×). Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
+**Same models, 20 coding harnesses, different amounts of code.** On the DeepSWE tasks they solve, seven model setups in mini-SWE-agent write almost as much code as the human fix (0.98× on average); in Mistral Vibe, 16% less (0.84×). Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
 
 **[See the harness comparison](https://parsimony.lasu.dev)** · [model leaderboards](https://parsimony.lasu.dev/models)
 
-[![Parsimony: net code added by the same models in 17 coding harnesses on DeepSWE](site/og-harnesses.png)](https://parsimony.lasu.dev)
+[![Parsimony: net code added by the same models in 20 coding harnesses on DeepSWE](site/og-harnesses.png)](https://parsimony.lasu.dev)
 
 Solve rate and cost are measured everywhere; excess code isn't, though every extra line is something to review and maintain. Parsimony parses code before and after each patch and counts **coding units** added and removed. It does not run the patches, so anyone can recompute the numbers from the published data.
 
@@ -18,7 +18,7 @@ A coding unit is a syntax element such as a statement, call, comparison, name or
 
 ## Boards
 
-Each benchmark and language has its own board: unit counts cannot be compared across them. The [front page](https://parsimony.lasu.dev/) compares harnesses: six model setups from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard), each run in 17 harnesses. The [model leaderboard](https://parsimony.lasu.dev/models) combines the four DeepSWE language ratios, weighted by shared tasks per language; it does not add units across languages. Browse all boards on the site and find their data and reproduction notes in [examples](examples/README.md). Each data directory has per-attempt measurements, artifact hashes and a frozen task population. A few [self-runs](examples/self-run/README.md) appear faded and unranked on the model leaderboard and DeepSWE Python board.
+Each benchmark and language has its own board: unit counts cannot be compared across them. The [front page](https://parsimony.lasu.dev/) compares harnesses: seven model setups from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard), each run in 20 harnesses. The [model leaderboard](https://parsimony.lasu.dev/models) combines the four DeepSWE language ratios, weighted by shared tasks per language; it does not add units across languages. Browse all boards on the site and find their data and reproduction notes in [examples](examples/README.md). Each data directory has per-attempt measurements, artifact hashes and a frozen task population. A few [self-runs](examples/self-run/README.md) appear faded and unranked on the model leaderboard and DeepSWE Python board.
 
 ## Quick start
 

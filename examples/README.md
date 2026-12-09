@@ -23,7 +23,7 @@ Every directory is frozen: records are never edited or relabelled, and changed m
 | [multilingual-javascript](multilingual-javascript/README.md) | SWE-bench Multilingual JavaScript, 17 model + agent setups × 28 tasks | 0.11.0-beta |
 | [multilingual-typescript](multilingual-typescript/README.md) | SWE-bench Multilingual TypeScript, 17 model + agent setups × 15 tasks | 0.11.0-beta |
 | [multilingual-php](multilingual-php/README.md) | SWE-bench Multilingual PHP, 17 model + agent setups × 43 tasks | 0.11.0-beta |
-| [hlb-deepswe](hlb-deepswe/README.md) (+ `hlb-deepswe-{python,javascript,typescript,go}`) | DeepSWE harness comparison (Harness Leaderboard v0.1.13): 4 models, 17 harnesses, 102 setups, 106 tasks × 3 attempts | 0.11.0-beta |
+| [hlb-deepswe](hlb-deepswe/README.md) (+ `hlb-deepswe-{python,javascript,typescript,go}`) | DeepSWE harness comparison (Harness Leaderboard v0.1.16): 5 models, 20 harnesses, 140 setups, 106 tasks × 3 attempts | 0.11.0-beta |
 | [self-run](self-run/README.md) | Maintainer-run and self-graded newer models on 10 DeepSWE Python tasks (unranked) | 0.5.2-beta |
 | [external](external/) | Pinned Artificial Analysis snapshot and model mapping for the DeepSWE chart axis | – |
 
