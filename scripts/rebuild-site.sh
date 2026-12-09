@@ -22,7 +22,7 @@ mkdir -p "$OUT"
 NAV=(--nav 'Harness comparison|All languages=index.html' --nav 'Harness comparison|Python=harnesses-python.html'
      --nav 'Harness comparison|JavaScript=harnesses-javascript.html' --nav 'Harness comparison|TypeScript=harnesses-typescript.html'
      --nav 'Harness comparison|Go=harnesses-go.html'
-     --nav 'DeepSWE, all languages=models.html' --nav 'DeepSWE Python=python.html' --nav 'DeepSWE JavaScript=javascript.html'
+     --nav 'DeepSWE=models.html' --nav 'DeepSWE Python=python.html' --nav 'DeepSWE JavaScript=javascript.html'
      --nav 'DeepSWE TypeScript=typescript.html' --nav 'DeepSWE Go=go.html' --nav 'SWE-bench Verified=verified.html' --nav 'Live Python=live.html'
      --nav 'Live JavaScript=live-javascript.html' --nav 'Live TypeScript=live-typescript.html' --nav 'Live Go=live-go.html' --nav 'SWEeper PHP=sweeper-php.html'
      --nav 'SWE-Milestone, features=swe-milestone.html' --nav 'PolyBench Python=polybench-python.html'

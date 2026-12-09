@@ -115,6 +115,8 @@ body { overflow-x: clip; }
 #weight-filter { width: auto; max-width: 12em; }
 #company-legend button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
 #company-legend button { font: inherit; color: inherit; }
+#model-filter-row { margin: 8px 0 0; }
+#model-filter { width: auto; padding: 3px 6px; }
 #company-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--muted); }
 .company-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 .company-swatch.fade-swatch { background: #777; }
@@ -219,6 +221,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   <p class="small" id="ratio-note" hidden></p>
   <p class="small muted" id="graph-legend"></p>
   <div class="small" id="company-legend" aria-label="Colors"></div>
+  <p class="small" id="model-filter-row" hidden><label for="model-filter">Show setups of</label> <select id="model-filter"><option value="">all models</option></select></p>
   <div id="graph" aria-label="Comparison of selected metrics per model"></div>
   <p class="small" id="export-controls"><button type="button" id="export-png">Download chart (PNG)</button> <button type="button" id="copy-png" hidden>Copy image</button> <span class="muted" id="export-status" role="status" aria-live="polite"></span></p>
   <div class="small" id="graph-tooltip" role="tooltip" hidden></div>
@@ -365,8 +368,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   // DeepSWE across languages: per-language same-task ratios combined; no raw units, no task view.
   const merged = data.merged || null, languages = merged ? merged.languages : [];
   const langKeys = languages.map(l => 'lang_' + l.key);
-  const trackName = merged ? 'all languages' : {python: 'Python', javascript: 'JavaScript', typescript: 'TypeScript', go: 'Go', php: 'PHP'}[data.measurement_track?.language || 'python'];
-  $('leaderboard').textContent = `${bench.name} — ${trackName}`;
+  const trackName = merged ? '' : {python: 'Python', javascript: 'JavaScript', typescript: 'TypeScript', go: 'Go', php: 'PHP'}[data.measurement_track?.language || 'python'];
+  $('leaderboard').textContent = bench.name + (trackName ? ` — ${trackName}` : '');
   $('bench-link').textContent = bench.name;
   // Only http(s) or same-site relative URLs may reach an href.
   const safeUrl = u => /^(https?:\/\/[^\s]|\.{0,2}\/(?!\/)|[^:/?#\s]+(?:[/?#]|$))/i.test(String(u || '')) ? String(u) : '#';
@@ -566,7 +569,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       .find(button => button === document.activeElement)?.dataset.sort;
     const headers = selected
       ? [['Model', null], ['Result', null], ['Net syntax units', 'net']]
-      : merged ? [['#', null], ['Model', null], [primaryName + ', all languages', primaryKey], ...languages.map(l => [l.name, 'lang_' + l.key]), ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']]
+      : merged ? [['#', null], ['Model', null], [primaryName, primaryKey], ...languages.map(l => [l.name, 'lang_' + l.key]), ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']]
       : [['#', null], ['Model', null], ...(humanFix || sameTask ? [[primaryName + ', same tasks', primaryKey]] : []), ['Net syntax units, solved (mean)', 'solved_net'], ['Net syntax units, all measured (mean)', 'net'], ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']];
     const modelHead = data.models.some(m => m.color_group) ? 'Harness · model' : 'Model';
     document.querySelector('#board thead').innerHTML = '<tr>' + headers.map(([name, key]) => name === 'Model' ? [modelHead, key] : [name, key]).map(([name, key]) => `<th${key ? ` aria-sort="${key === sortKey ? ascending ? 'ascending' : 'descending' : 'none'}"` : ''}${name === modelHead ? ' class="left"' : ''}>${key ? `<button type="button" data-sort="${key}">${name}</button>` : name}${key && metricInfo(key, true) ? `<button type="button" class="info" data-info="${key}" aria-label="What is ${esc(name)}?">i</button>` : ''}</th>`).join('') + '</tr>';
@@ -635,7 +638,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   }
   function feedbackLinks() {
     const issue = (template, fields) => 'https://github.com/La5u/Parsimony/issues/new?' + new URLSearchParams({template, ...fields});
-    const board = `${bench.name} — ${trackName}`;
+    const board = bench.name + (trackName ? ` — ${trackName}` : '');
     $('request-model').href = issue('model-request.yml', {board});
     $('report-number').href = issue('number-looks-wrong.yml', selected ? {board, task: selected[0]} : {board});
   }
@@ -674,9 +677,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const complexity = data.models.some(m => Number.isFinite(m.measured_solved_complexity_mean));
     if (selected) return [{key: 'net', label: 'Net syntax units added'}, {key: 'churn', label: 'Churn'},
       ...(complexity ? [{key: 'cx', label: 'Decision points added'}] : [])];
-    if (merged) return [{key: 'same_net', label: 'Net syntax units vs. other models, all languages (×)'},
-      {key: 'same_cx', label: 'Decision points vs. other models, all languages (×)'},
-      ...(humanFix ? [{key: 'human_net', label: 'Net syntax units vs. human fix, all languages (×)'}] : []),
+    if (merged) return [{key: 'same_net', label: 'Net syntax units vs. other models (×)'},
+      {key: 'same_cx', label: 'Decision points vs. other models (×)'},
+      ...(humanFix ? [{key: 'human_net', label: 'Net syntax units vs. human fix (×)'}] : []),
       ...languages.map(l => ({key: 'lang_' + l.key, label: `Net syntax units vs. ${humanFix ? 'human fix' : 'other models'}, ${l.name} (×)`})),
       {key: 'resolve_rate', label: 'Solved (%)'},
       ...(external ? [{key: 'aa_intelligence', label: intelLabel}, ...(externalLatest ? [{key: 'aa_intelligence_latest', label: latestLabel}] : []),
@@ -739,7 +742,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const g = graph.getBoundingClientRect();
     const left = Math.min(g.left, ...rects.map(r => r.left)), right = Math.max(g.right, ...rects.map(r => r.right));
     const top = Math.min(...rects.map(r => r.top)), bottom = Math.max(...rects.map(r => r.bottom));
-    const title = `${bench.name} — ${trackName}`, head = 30, foot = 22;
+    const title = bench.name + (trackName ? ` — ${trackName}` : ''), head = 30, foot = 22;
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil((right - left + 2 * pad) * scale);
     canvas.height = Math.ceil((bottom - top + 2 * pad + head + foot) * scale);
@@ -940,7 +943,18 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   }
   const hiddenGroups = new Set();
   try { for (const group of JSON.parse(window.sessionStorage?.getItem('hidden-groups') || '[]')) hiddenGroups.add(group); } catch (e) {}
-  const groupVisible = m => !hiddenGroups.has(groupOf(m));
+  // Harness boards: optionally show one model's setups only (one dot per harness), to compare harnesses directly.
+  let modelFilter = '';
+  const modelShown = m => !modelFilter || !m.color_group || m.short_name === modelFilter;
+  const groupVisible = m => !hiddenGroups.has(groupOf(m)) && modelShown(m);
+  {
+    const names = [...new Set(data.models.filter(m => m.color_group && m.short_name).map(m => m.short_name))].sort();
+    if (names.length > 1) {
+      $('model-filter').insertAdjacentHTML('beforeend', names.map(n => `<option>${esc(n)}</option>`).join(''));
+      $('model-filter-row').hidden = false;
+      $('model-filter').addEventListener('change', event => { modelFilter = event.target.value; renderGraph(); });
+    }
+  }
   function renderCompanyLegend(models, extra = '') {
     const groups = [...new Set(models.map(groupOf))].sort((a, b) => a.localeCompare(b));
     $('company-legend').innerHTML = groups.map(group => `<button type="button" data-group="${esc(group)}" aria-pressed="${!hiddenGroups.has(group)}">${badge(group)}${esc(group)}</button>`).join('')

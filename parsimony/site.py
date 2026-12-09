@@ -892,7 +892,7 @@ def render(data, standalone=True, page_name=None):
     language_name = 'all languages' if data.get('merged') else LANGUAGE_NAMES.get(language, language)
     bench = data.get('benchmark') or {}
     benchmark_name = bench.get('name', 'SWE-bench Verified')
-    title = f'Parsimony: {benchmark_name} · {language_name}'
+    title = f'Parsimony: {benchmark_name}' + ('' if data.get('merged') else f' · {language_name}')
     stem = Path(page_name).stem if page_name else None
     if stem == 'index':  # the front page is the harness comparison: same models, different harnesses
         title = 'Parsimony: which AI coding harness changes the least code?'

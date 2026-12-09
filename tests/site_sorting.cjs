@@ -966,10 +966,10 @@ mergedPage.models = [
 load(mergedPage);
 assert.equal(element('task-picker').hidden, true);
 assert.equal(element('compare').hidden, true);
-assert.match(element('leaderboard').textContent, /— all languages$/);
+assert.match(element('leaderboard').textContent, /^[^—]*$/);
 assert.match(element('board-intro').textContent, data.benchmark?.setups ? / on 34 Python and 3 Go DeepSWE tasks, 3 attempts each\./ : /^2 models on DeepSWE's 34 Python and 3 Go tasks, 4 attempts each\./);
 assert.match(element('language-scope').textContent, /never added across languages/);
-assert.match(element('#board thead').innerHTML, /Vs\. others, all languages[\s\S]*data-sort="lang_python">Python[\s\S]*data-sort="lang_go">Go[\s\S]*Solved[\s\S]*Measured/);
+assert.match(element('#board thead').innerHTML, /Vs\. others<[\s\S]*data-sort="lang_python">Python[\s\S]*data-sort="lang_go">Go[\s\S]*Solved[\s\S]*Measured/);
 assert.doesNotMatch(element('#board thead').innerHTML, /Net syntax units, solved/);
 assert.match(element('#board tbody').innerHTML, /^<tr><td>1<\/td><td class="left">Alpha<\/td><td[^>]*>0\.90×<\/td><td title="Python board: 27 shared tasks">0\.85×<\/td><td title="Go board: 3 shared tasks">1\.20×<\/td><td>50\.0%<\/td><td title="9 of 10 published solved attempts measured in scope\. Missing measurements are not zero and can bias the comparison\.">9\/10<\/td><\/tr><tr><td>2<\/td><td class="left">Beta<\/td><td[^>]*>1\.10×<\/td><td[^>]*>1\.10×<\/td><td[^>]*>—<\/td>/);
 assert.deepEqual(element('graph-x').innerHTML.match(/value="[^"]+"/g), ['value="same_net"', 'value="same_cx"', 'value="lang_python"', 'value="lang_go"', 'value="resolve_rate"']);
@@ -979,7 +979,7 @@ assert.match(element('ratio-note').textContent, /^×: net syntax units added vs\
 const mergedHuman = structuredClone(mergedPage);
 Object.assign(mergedHuman.models[1], {human_task_net: 0.7, human_task_net_ci: [0.6, 0.8], human_task_net_tasks: 20});
 load(mergedHuman);
-assert.match(element('graph-x').innerHTML, /value="human_net">Net syntax units vs\. human fix, all languages \(×\)/);
+assert.match(element('graph-x').innerHTML, /value="human_net">Net syntax units vs\. human fix \(×\)/);
 assert.match(element('#board tbody').innerHTML, /^<tr><td>1<\/td><td class="left">Beta/);
 axis('y', 'human_net');
 assert.match(graph(), /0\.70×/);
