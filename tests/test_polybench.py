@@ -13,6 +13,7 @@ from parsimony.polybench import (
     COMMIT_URL, DATASET, DATASET_REVISION, LANGUAGE_COUNTS, RAW, RUNS,
     SUBMISSION_REVISION, TREE_URL, analyze_run, audit_preimages, import_run, main, run_source,
 )
+from parsimony import storage
 
 ISWE = '20260422_iswe_agent'
 MIGBOT = '20260623_migbot_claude-opus-4-8'
@@ -459,13 +460,13 @@ class PolyBenchTests(unittest.TestCase):
                     '--language', 'python', '--output', str(inventory_path)]
             with patch('sys.argv', args), patch('parsimony.polybench.Cache', return_value=self.cache), patch('builtins.print'):
                 main()
-            self.assertEqual(json.loads(inventory_path.read_text())['listed_result_count'], 2110)
+            self.assertEqual(json.loads(storage.read_text(inventory_path))['listed_result_count'], 2110)
             cache = self.offline(directory)
             args = ['polybench', '--cache', directory, 'analyze', str(inventory_path), '--output', str(output)]
             with patch('sys.argv', args), patch('parsimony.polybench.Cache', return_value=cache), patch('builtins.print'):
                 with patch.object(cache, 'get', side_effect=AssertionError('network')):
                     main()
-            self.assertEqual(len(output.read_text().splitlines()), 113)
+            self.assertEqual(len(storage.read_text(output).splitlines()), 113)
 
 
 if __name__ == '__main__':

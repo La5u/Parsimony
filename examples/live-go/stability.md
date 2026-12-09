@@ -193,4 +193,4 @@ Diagnostic on tasks where both models have calibrated point scores, split by out
 python -m parsimony.stability examples/live-go/score-panel.json examples/live-go/claude-haiku-4.5-ami.jsonl examples/live-go/claude-opus-4.6-ami.jsonl examples/live-go/claude-sonnet-4.6-ami.jsonl examples/live-go/gemini-3.1-pro-preview-ami.jsonl examples/live-go/gemini-3.6-flash-ami.jsonl examples/live-go/gpt-6-astra-harnessopt-codex.jsonl examples/live-go/qwen3.8-27b-ami-0.7.2.jsonl --output examples/live-go/stability.json
 ```
 
-All numbers are in [stability.json](stability.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [stability.json](stability.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

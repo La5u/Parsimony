@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from parsimony.snapshot import create, key, referenced_urls, restore
+from parsimony import storage
 
 
 class SnapshotTests(unittest.TestCase):
@@ -70,7 +71,7 @@ class SnapshotTests(unittest.TestCase):
         with tarfile.open(archive) as tar:
             manifest = json.load(tar.extractfile('manifest.json'))
         self.assertEqual(manifest['results_sha256'], {
-            str(self.results): hashlib.sha256(self.results.read_bytes()).hexdigest()})
+            str(self.results): hashlib.sha256(storage.read_bytes(self.results)).hexdigest()})
 
     def test_restore_replace_failure_cleans_unique_temporary_file(self):
         archive = self.root / 'snap.tar.gz'
@@ -86,9 +87,9 @@ class SnapshotTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, 'failed'):
                 restore(archive, fresh)
         self.assertEqual(list(fresh.iterdir()), [stale])
-        self.assertEqual(stale.read_bytes(), b'keep')
+        self.assertEqual(storage.read_bytes(stale), b'keep')
         self.assertEqual(restore(archive, fresh)['restored'], 3)
-        self.assertEqual(stale.read_bytes(), b'keep')
+        self.assertEqual(storage.read_bytes(stale), b'keep')
 
     def test_round_trip_only_referenced_and_verified(self):
         archive = self.root / 'snap.tar.gz'

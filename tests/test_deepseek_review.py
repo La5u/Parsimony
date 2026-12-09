@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+from parsimony import storage
 
 SPEC = importlib.util.spec_from_file_location(
     'deepseek_review', Path(__file__).resolve().parents[1] / 'examples/benchmark-discovery/review-deepseek-live.py')
@@ -23,7 +24,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_archived_static_and_scope_counts_are_not_conflated(self):
         path = Path(__file__).resolve().parents[1] / 'examples/priority-live/measurement-summary.json'
-        cohorts = json.loads(path.read_text())['cohorts']
+        cohorts = json.loads(storage.read_text(path))['cohorts']
         for cohort in cohorts.values():
             if 'static_analysis_outcome_counts' not in cohort:
                 continue

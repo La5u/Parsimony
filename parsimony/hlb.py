@@ -24,6 +24,7 @@ from .artifacts import Cache
 from .benchmark import analyze_submission, read_jsonl
 from .deepswe import dataset_rows, fetch_patch, read_tasks
 from .languages import SUPPORTED
+from . import storage
 
 BUCKET = 'https://huggingface.co/buckets/joelniklaus/harness-leaderboard/resolve'
 SPACE = 'https://huggingface.co/spaces/joelniklaus/harness-leaderboard'
@@ -117,11 +118,11 @@ def main():
     run.add_argument('--output', required=True)
     args = parser.parse_args()
     try:
-        raw = Path(args.trials).read_bytes()
+        raw = storage.read_bytes(args.trials)
         trials = dict(json.loads(raw), sha256=hashlib.sha256(raw).hexdigest())
         if args.command == 'dataset':
             rows = dataset(args.checkout, trials, args.language)
-            Path(args.output).write_text(''.join(json.dumps(r, sort_keys=True) + '\n' for r in rows))
+            storage.write_text(args.output, ''.join(json.dumps(r, sort_keys=True) + '\n' for r in rows))
             print(f'Wrote {len(rows)} items ({len(rows) // ATTEMPTS} tasks) to {args.output}')
         else:
             if args.setup not in trials['setups']:
@@ -137,7 +138,7 @@ def main():
                 redone = {r['task_id']: r for r in analyze_submission(submission, cache, rows, task_ids=retry,
                                                                         include_failed=True) if r['task_id'] in retry}
                 records = [redone.get(r['task_id'], r) for r in records]
-            Path(args.output).write_text(''.join(json.dumps(r, sort_keys=True) + '\n' for r in records))
+            storage.write_text(args.output, ''.join(json.dumps(r, sort_keys=True) + '\n' for r in records))
             print(f'Wrote {len(records)} records to {args.output}')
     except (OSError, ValueError, KeyError, http.client.HTTPException) as exc:
         parser.exit(1, f'error: {exc}\n')

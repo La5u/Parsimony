@@ -15,6 +15,7 @@ from parsimony.benchmark import read_jsonl
 from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation, generation_ranks, human_task, label, main, merged_ratio, min_rank_tasks,
                             newest_generation, open_weight, published_sources, render, same_task)
 from tests.test_scoring import record
+from parsimony import storage
 
 
 class SiteTests(unittest.TestCase):
@@ -45,14 +46,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual([s['population_per_model'] for s in sources], [136, 20, 140, 136, 500, 300, 108, 111, 138, 128, 30, 18, 12, 113, 42, 28, 15, 43, 99, 15, 105, 99])
         self.assertEqual([s['attempts_per_task'] for s in sources], [4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3])
         self.assertIn('/examples/deepswe-go-v2/', sources[3]['manifest_url'])
-        go_population = json.loads((root / 'examples/deepswe-go-v2/population.json').read_bytes())
+        go_population = json.loads(storage.read_bytes((root / 'examples/deepswe-go-v2/population.json')))
         self.assertEqual(go_population['measurement_track']['unit_version'], 'tree-sitter-go-units-v2')
         self.assertEqual([s['board_url'] for s in sources],
                          ['python.html', 'javascript.html', 'typescript.html', 'go.html', 'verified.html', 'live.html', 'live-javascript.html', 'live-typescript.html', 'live-go.html', 'sweeper-php.html',
                           'swe-milestone.html', 'swe-milestone.html', 'swe-milestone.html', 'polybench-python.html',
                           'multilingual-go.html', 'multilingual-javascript.html', 'multilingual-typescript.html', 'multilingual-php.html',
                           'harnesses-python.html', 'harnesses-javascript.html', 'harnesses-typescript.html', 'harnesses-go.html'])
-        plan = (root / 'examples/self-run/plan.json').read_bytes()
+        plan = storage.read_bytes((root / 'examples/self-run/plan.json'))
         self.assertTrue(self_run['self_run'])
         self.assertFalse(self_run['active'])
         self.assertEqual((self_run['tasks'], self_run['attempts_per_task'], self_run['population_per_model']), (10, 2, '10–20'))
@@ -60,7 +61,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(self_run['deepswe_commit'], json.loads(plan)['deepswe_commit'])
         for source in sources:
             path = source['manifest_url'].split('/blob/main/')[1]
-            raw = (root / path).read_bytes()
+            raw = storage.read_bytes((root / path))
             self.assertEqual(source['manifest_sha256'], hashlib.sha256(raw).hexdigest(),
                              f'{path} changed but site/ was not rebuilt; run scripts/rebuild-site.sh')
             self.assertEqual(source['dataset_sha256'], json.loads(raw)['dataset_sha256'])
@@ -81,9 +82,9 @@ class SiteTests(unittest.TestCase):
 
     def test_previous_and_newer_intelligence_index_are_separate_axes(self):
         root = Path(__file__).resolve().parents[1]
-        old = json.loads((root / 'examples/external/artificial-analysis-2026-10-22.json').read_text())['configurations']
-        new = json.loads((root / 'examples/external/artificial-analysis-2026-11-08.json').read_text())['configurations']
-        page = (root / 'site' / 'python.html').read_text()
+        old = json.loads(storage.read_text((root / 'examples/external/artificial-analysis-2026-10-22.json')))['configurations']
+        new = json.loads(storage.read_text((root / 'examples/external/artificial-analysis-2026-11-08.json')))['configurations']
+        page = storage.read_text((root / 'site' / 'python.html'))
         data = json.loads(page.split('<script id="parsimony-data" type="application/json">', 1)[1].split('</script>', 1)[0])
         self.assertEqual(data['external_latest']['index_versions'], {'aa_intelligence': '5.0'})
         self.assertNotIn('index_versions', data['external'])
@@ -92,7 +93,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(m['aa_coding'], (old.get(m['agent']) or {}).get('aa_coding'), m['agent'])
             self.assertEqual(m['aa_intelligence_latest'], (new.get(m['agent']) or {}).get('aa_intelligence'), m['agent'])
         self.assertTrue(any(m['aa_intelligence_latest'] is not None for m in data['models']))
-        template = (root / 'parsimony' / 'template.html').read_text()
+        template = storage.read_text((root / 'parsimony' / 'template.html'))
         self.assertIn("key: 'aa_intelligence_latest'", template)
 
     def test_published_sources_active_board(self):
@@ -116,7 +117,7 @@ class SiteTests(unittest.TestCase):
             # No success panels or records exist in this root.
             self.assertEqual(published_sources('live', root=temporary), published_sources('live'))
             path = temporary / 'examples/deepswe-python/population.json'
-            manifest = json.loads(path.read_bytes())
+            manifest = json.loads(storage.read_bytes(path))
             manifest['tasks'].pop(next(iter(manifest['tasks'])))
             path.write_text(json.dumps(manifest))
             with self.assertRaisesRegex(ValueError, '4 attempts'):
@@ -516,8 +517,8 @@ class MainTests(unittest.TestCase):
                 (tmp / 'sensitivity.json').write_text(json.dumps(sensitivity({'agent-a': [1, 1], 'agent-b': [1, 2]})))
             with mock.patch.object(sys, 'argv', argv), redirect_stdout(StringIO()):
                 main()
-            self.assertTrue((tmp / 'index.html').read_text().startswith('<!doctype html>'))
-            self.data = json.loads((tmp / 'data.json').read_text())
+            self.assertTrue(storage.read_text((tmp / 'index.html')).startswith('<!doctype html>'))
+            self.data = json.loads(storage.read_text((tmp / 'data.json')))
             return self.data['models']
 
     def test_benchmark_and_nav(self):
@@ -556,8 +557,8 @@ class RankMinimumTests(unittest.TestCase):
 
     def test_models_below_the_minimum_are_listed_after_the_ranked_ones(self):
         directory = Path(__file__).resolve().parent.parent / 'examples' / 'deepswe-python'
-        panel = json.loads((directory / 'score-panel.json').read_text())
-        records = [r for path in sorted(directory.glob('*.jsonl')) for r in read_jsonl(path)]
+        panel = json.loads(storage.read_text((directory / 'score-panel.json')))
+        records = [r for path in sorted(directory.glob('*.jsonl*')) for r in read_jsonl(path)]
         data = build(panel, records, draws=20)
         self.assertEqual(data['min_rank_tasks'], 15)
         gemini = next(m for m in data['models'] if m['agent'].endswith('gemini_3_1_pro_preview_high'))
@@ -578,8 +579,8 @@ class MergedDeepSWETests(unittest.TestCase):
 
     def test_model_missing_from_a_language_is_partial_and_listed_last(self):
         root = Path(__file__).resolve().parent.parent / 'examples' / 'deepswe-javascript'
-        panel = json.loads((root / 'score-panel.json').read_text())
-        records = [r for path in sorted(root.glob('*.jsonl')) for r in read_jsonl(path)]
+        panel = json.loads(storage.read_text((root / 'score-panel.json')))
+        records = [r for path in sorted(root.glob('*.jsonl*')) for r in read_jsonl(path)]
         dropped = records[0]['agent']
         data = build_merged([('javascript', panel, records),
                              ('go', panel, [r for r in records if r['agent'] != dropped])], draws=20)
@@ -594,8 +595,8 @@ class MergedDeepSWETests(unittest.TestCase):
         boards, expected = [], {}
         for language in ('javascript', 'typescript'):
             directory = root / f'deepswe-{language}'
-            panel = json.loads((directory / 'score-panel.json').read_text())
-            records = [r for path in sorted(directory.glob('*.jsonl')) for r in read_jsonl(path)]
+            panel = json.loads(storage.read_text((directory / 'score-panel.json')))
+            records = [r for path in sorted(directory.glob('*.jsonl*')) for r in read_jsonl(path)]
             boards.append((language, panel, records))
             expected[language] = {m['agent']: m['same_task_net'] for m in build(panel, records, draws=20)['models']}
         data = build_merged(boards, draws=20)
@@ -709,7 +710,7 @@ class MergedDeepSWETests(unittest.TestCase):
                     '--self-run', str(sr_path), '--output', str(tmp / 'index.html'), '--data', str(tmp / 'data.json')]
             with mock.patch.object(sys, 'argv', argv), redirect_stdout(StringIO()):
                 main()
-            data = json.loads((tmp / 'data.json').read_text())
+            data = json.loads(storage.read_text((tmp / 'data.json')))
             py_lang = data['self_run_models'][0]['languages']['python']
             self.assertEqual(py_lang['human'], 0.5)
             self.assertEqual(py_lang['human_tasks'], 1)

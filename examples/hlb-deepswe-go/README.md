@@ -3,7 +3,7 @@
 The Go tasks of the [harness comparison](../hlb-deepswe/README.md): GLM-5.3 Flash and DeepSeek V4.1 Flash at low and high effort, and Ripple-65B Preview, each in thirteen coding-agent harnesses, from Joel Niklaus's Harness Leaderboard (v0.1.11). Method, sources, caveats and reproduction are in that README; this folder is the Go board ([page](../../site/harnesses-go.html)).
 
 - Dataset (items with reference solutions) SHA256 `8f4416a8e8dfea22bfcf9258bb9bcb401f3f7a9bc3f14ca9ce5b79915cf74769`; analyzer `0.11.0-beta`, commit `635dfc1`, Python 3.14.8.
-- SHA256: [population.json](population.json) `3d62b0d2…`, [score-panel.json](score-panel.json) `57d48d43…`, [scores.json](scores.json) `d4065ded…`, [coverage.json](coverage.json) `8333af4f…`, [sensitivity.json](sensitivity.json) `1c543668…`.
+- SHA256: [population.json](population.json) `3d62b0d2…`, [score-panel.json](score-panel.json.gz) `57d48d43…`, [scores.json](scores.json.gz) `d4065ded…`, [coverage.json](coverage.json.gz) `8333af4f…`, [sensitivity.json](sensitivity.json.gz) `1c543668…`.
 
 ## Ranking (same tasks)
 

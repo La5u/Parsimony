@@ -14,6 +14,7 @@ from parsimony.site import build
 from parsimony.stability import analyze
 from parsimony.sweeper import (TASK_REVISION, TRACE_REVISION, analyze_runs, build_dataset,
                               main, sha256)
+from parsimony import storage
 
 HAS_PHP = all(importlib.util.find_spec(name) for name in ('tree_sitter', 'tree_sitter_php'))
 BASE = '<?php\nfunction total($items) { return 0; }\n'
@@ -49,7 +50,7 @@ class SweeperPopulationTests(unittest.TestCase):
             (self.refs / f'{task["case_id"]}.json').write_text(json.dumps(dict(files=[
                 dict(filename=path, status='modified', additions=1, deletions=1) for path in paths])))
         self.population = self.root / 'population.jsonl'
-        self.rows = build_dataset(self.tasks, self.refs, expected_sha256=sha256(self.tasks.read_bytes()))
+        self.rows = build_dataset(self.tasks, self.refs, expected_sha256=sha256(storage.read_bytes(self.tasks)))
         self.population.write_text(''.join(json.dumps(row) + '\n' for row in self.rows))
 
     def test_reference_only_population_and_provenance(self):
@@ -58,18 +59,18 @@ class SweeperPopulationTests(unittest.TestCase):
             self.assertEqual(row['repo'], 'owner/repo')
             self.assertEqual(row['language'], 'php')
             self.assertEqual(row['provenance']['dataset_revision'], TASK_REVISION)
-            self.assertEqual(row['provenance']['dataset_file_sha256'], sha256(self.tasks.read_bytes()))
+            self.assertEqual(row['provenance']['dataset_file_sha256'], sha256(storage.read_bytes(self.tasks)))
             self.assertEqual(row['provenance']['reference_files_sha256'],
-                             sha256((self.refs / f'{row["instance_id"]}.json').read_bytes()))
+                             sha256(storage.read_bytes((self.refs / f'{row["instance_id"]}.json'))))
         self.assertEqual(self.rows[0]['task_url'], 'https://github.com/owner/repo/pull/1')
         with self.assertRaisesRegex(ValueError, 'task dataset SHA256 mismatch'):
             build_dataset(self.tasks, self.refs)
 
     def test_task_without_pr_keeps_reference_commit_link(self):
-        tasks = [json.loads(line) for line in self.tasks.read_text().splitlines()]
+        tasks = [json.loads(line) for line in storage.read_text(self.tasks).splitlines()]
         tasks[0]['pr'] = None
         self.tasks.write_text(''.join(json.dumps(row) + '\n' for row in tasks))
-        rows = build_dataset(self.tasks, self.refs, expected_sha256=sha256(self.tasks.read_bytes()))
+        rows = build_dataset(self.tasks, self.refs, expected_sha256=sha256(storage.read_bytes(self.tasks)))
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0]['task_url'], f'https://github.com/owner/repo/commit/{"b" * 40}')
 
@@ -115,7 +116,7 @@ class SweeperAnalysisTests(SweeperPopulationTests):
             self.assertEqual(row['provenance']['patch_sha256'], sha256(PATCH))
             self.assertTrue(row['provenance']['patch_verified'])
             self.assertEqual(row['provenance']['trace_revision'], TRACE_REVISION)
-            self.assertEqual(row['provenance']['result_sha256'], sha256(self.runs.read_bytes()))
+            self.assertEqual(row['provenance']['result_sha256'], sha256(storage.read_bytes(self.runs)))
             self.assertIn(TRACE_REVISION, row['provenance']['patch_location'])
             self.assertEqual(row['provenance']['source_run']['dataset_revision'], 'c' * 40)
 
@@ -219,7 +220,7 @@ class SweeperAnalysisTests(SweeperPopulationTests):
                 patch('builtins.print'):
             main()
         cache.assert_called_once_with(str(self.root / 'cache'), timeout=90)
-        self.assertEqual(len(output.read_text().splitlines()), 2)
+        self.assertEqual(len(storage.read_text(output).splitlines()), 2)
 
 
 if __name__ == '__main__':

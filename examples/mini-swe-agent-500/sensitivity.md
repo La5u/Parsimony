@@ -269,4 +269,4 @@ Difference in mean score split by outcome (a/b), and the tasks that move it most
 python -m parsimony.stability examples/mini-swe-agent-500/score-panel.json examples/mini-swe-agent-500/*.jsonl --output examples/mini-swe-agent-500/sensitivity.json
 ```
 
-All numbers are in [sensitivity.json](sensitivity.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [sensitivity.json](sensitivity.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

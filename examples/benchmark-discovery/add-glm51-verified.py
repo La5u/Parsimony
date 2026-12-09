@@ -86,7 +86,8 @@ def main():
     require(all(type(r['resolved']) is bool and isinstance(r['model_patch'], str) for r in rows), 'unexpected row shape')
     by_id = {r['instance_id']: r for r in rows}
 
-    records = [json.loads(line) for line in (REPO / METADATA_SOURCE).read_text().splitlines() if line.strip()]
+    from parsimony import storage
+    records = [json.loads(line) for line in storage.read_text(REPO / METADATA_SOURCE).splitlines() if line.strip()]
     dataset = sorted((dict(instance_id=r['task_id'], repo=r['provenance']['repo'],
                            base_commit=r['provenance']['base_commit']) for r in records),
                      key=lambda r: r['instance_id'])

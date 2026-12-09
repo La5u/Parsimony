@@ -34,7 +34,7 @@ As on the website: a model's net units added on the tasks it solved, divided by 
 | 14 | Qwen3.8 Flash (xhigh) · Codex | 2.17× | 1.72–2.76× | 70 | +131.7 | +128.8 | 59.4% | 73/76 |
 | 15 | Grok 4.6 (xhigh-fast) · Cursor | 2.67× | 2.22–3.18× | 64 | +156.8 | +168.3 | 60.9% | 71/78 |
 
-Of 1,920 attempts: **1,851 measured**, 67 analysis errors (30 base or patched files that do not parse as modern PHP, 21 binary/rename-only diffs, 15 patches with non-UTF-8 bytes, 1 file missing at the base commit) and 2 missing patches. Outcomes: 958 pass, 954 fail, 8 unknown (`uncertain` or `infrastructure_failed`, never counted as failures). Missing measurements are never zero. Coverage: [coverage.json](coverage.json); stability: [stability.md](stability.md).
+Of 1,920 attempts: **1,851 measured**, 67 analysis errors (30 base or patched files that do not parse as modern PHP, 21 binary/rename-only diffs, 15 patches with non-UTF-8 bytes, 1 file missing at the base commit) and 2 missing patches. Outcomes: 958 pass, 954 fail, 8 unknown (`uncertain` or `infrastructure_failed`, never counted as failures). Missing measurements are never zero. Coverage: [coverage.json](coverage.json.gz); stability: [stability.md](stability.md).
 
 ## Sources
 

@@ -43,7 +43,7 @@ Grader errors, unverified before-states, analysis errors, empty patches and unsu
 
 **TianxiCode.** Its 3 incomplete tasks are reported by the official harness as `incomplete_ids`; they count as grader errors here (unknown outcome, not failure). **Model name:** the run names only the alias `tianxi-agent-plan/deepseek-flash` (`--variant max --thinking`); it is labelled DeepSeek V4.1 Flash, the submitter's own label in the PR title, and the label of its [Live Go](../live-go/README.md) row. Its retries cover infrastructure or model-transport failures only, never grader verdicts (submitter README).
 
-Coverage: [coverage.json](coverage.json); stability: [stability.md](stability.md). Records publish scalars and hashes only, not patches. Raw-artifact redistribution is not cleared; see the [Live Python review](../../docs/archive/priority-live-provenance.md), which applies the same terms.
+Coverage: [coverage.json](coverage.json.gz); stability: [stability.md](stability.md). Records publish scalars and hashes only, not patches. Raw-artifact redistribution is not cleared; see the [Live Python review](../../docs/archive/priority-live-provenance.md), which applies the same terms.
 
 ## Reproduce
 

@@ -6,6 +6,7 @@ from pathlib import Path
 from parsimony import hlb
 from parsimony.site import BENCHMARKS, color_group, label, published_sources, render
 from tests.test_deepswe import TOML, FakeCache
+from parsimony import storage
 
 ROOT = Path(__file__).resolve().parent.parent
 TRIALS = dict(space_commit='abc', setups={
@@ -67,7 +68,7 @@ class HarnessLeaderboardTests(unittest.TestCase):
         self.assertTrue(all(s['attempts_per_task'] == 3 for s in sources))
 
     def test_frozen_trials_have_three_scored_attempts_and_a_patch_each(self):
-        trials = json.loads((ROOT / 'examples/hlb-deepswe/trials.json').read_text())
+        trials = json.loads(storage.read_text((ROOT / 'examples/hlb-deepswe/trials.json')))
         self.assertEqual(len(trials['setups']), 102)
         self.assertEqual(trials['release'], '0.1.13')
         for name, setup in trials['setups'].items():

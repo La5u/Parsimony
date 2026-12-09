@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from parsimony.release import audit, freeze_dataset
+from parsimony import storage
 
 
 class ReleaseTests(unittest.TestCase):
@@ -31,7 +32,7 @@ class ReleaseTests(unittest.TestCase):
     def test_rejects_wrong_dataset_and_duplicate_records(self):
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             audit(self.panel, [self.record, self.record])
-        self.dataset.write_text(self.dataset.read_text() + '\n')
+        self.dataset.write_text(storage.read_text(self.dataset) + '\n')
         with self.assertRaisesRegex(ValueError, 'checksum'):
             audit(self.panel, [self.record], self.dataset)
 
@@ -76,7 +77,7 @@ class ReleaseTests(unittest.TestCase):
             audit(panel, [{**row, 'resolved': False, 'published_resolved_count': 2, 'resolve_rate': 1}])
 
     def test_dataset_population_is_unique(self):
-        self.dataset.write_text(self.dataset.read_text() * 2)
+        self.dataset.write_text(storage.read_text(self.dataset) * 2)
         with self.assertRaisesRegex(ValueError, 'unique'):
             freeze_dataset(self.dataset, 'bad', analyzer_commit='a' * 40)
 

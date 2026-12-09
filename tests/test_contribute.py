@@ -8,12 +8,13 @@ from unittest.mock import patch
 
 from parsimony.benchmark import ANALYZER_VERSION
 from parsimony.contribute import check_records, export, fetch_patch, validate, verify
+from parsimony import storage
 
 
 class ContributionTests(unittest.TestCase):
     def setUp(self):
         source = Path(__file__).resolve().parents[1] / 'examples' / 'ten-model-results.jsonl'
-        self.record = json.loads(source.read_text().splitlines()[0])
+        self.record = json.loads(storage.read_text(source).splitlines()[0])
 
     def test_round_trip_and_tampered_summary(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -23,7 +24,7 @@ class ContributionTests(unittest.TestCase):
             bundle = root / 'bundle'
             export(source, self.record['agent'], bundle)
             validate(bundle)
-            self.assertEqual(json.loads((bundle / 'manifest.json').read_text())['coverage'], 'sample')
+            self.assertEqual(json.loads(storage.read_text((bundle / 'manifest.json')))['coverage'], 'sample')
             (bundle / 'leaderboard.json').write_text('[]')
             with self.assertRaises(ValueError):
                 validate(bundle)

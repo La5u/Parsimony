@@ -37,8 +37,10 @@ if [ "$OFFLINE" = 0 ]; then
   GO=$(mktemp -d)
   python examples/benchmark-discovery/fetch-go-v2-release.py --output "$GO"
   # DeepSWE release 1.0 runs are committed beside the checksum-bound v1.1 asset, never inside it.
-  cp examples/deepswe-go-v2/release-1.0/*.jsonl "$GO/"
-  cp examples/deepswe-go-v2/release-1.0/sensitivity.json "$GO/sensitivity.json"
+  cp examples/deepswe-go-v2/release-1.0/*.jsonl* "$GO/"
+  # Decompressed over the asset's own sensitivity.json, which this replaces.
+  python -c 'import sys; from parsimony import storage; sys.stdout.buffer.write(storage.read_bytes(sys.argv[1]))' \
+    examples/deepswe-go-v2/release-1.0/sensitivity.json > "$GO/sensitivity.json"
   LANGS+=(go)
 else
   printf '%s\n' 'Offline rebuild: skipping DeepSWE go.html and models.html (and the harness comparison harnesses-go.html and index.html); existing copies are left unchanged, and missing copies are not created.' >&2
@@ -46,9 +48,9 @@ fi
 
 for lang in "${LANGS[@]}"; do
   E=examples/deepswe-$lang PAGE=$lang EXTRA=()
-  [ "$lang" = python ] && EXTRA=(--self-run examples/self-run/results/*.jsonl)
+  [ "$lang" = python ] && EXTRA=(--self-run examples/self-run/results/*.jsonl*)
   [ "$lang" = go ] && E=$GO EXTRA=(--sensitivity-report examples/deepswe-go-v2/release-1.0/sensitivity.md)
-  python -m parsimony.site "$E/score-panel.json" "$E/"*.jsonl --sensitivity "$E/sensitivity.json" \
+  python -m parsimony.site "$E/score-panel.json" "$E/"*.jsonl* --sensitivity "$E/sensitivity.json" \
     --benchmark deepswe "${NAV[@]}" --output "$OUT/$PAGE.html" --external "$AA" --external-latest "$AA_LATEST" "${EXTRA[@]}"
 done
 
@@ -56,11 +58,11 @@ if [ "$OFFLINE" = 0 ]; then
   # Same-task ratios of the four DeepSWE language boards combined; raw units are never pooled.
   python -m parsimony.site --merge python=examples/deepswe-python --merge javascript=examples/deepswe-javascript \
     --merge typescript=examples/deepswe-typescript --merge go="$GO" --benchmark deepswe "${NAV[@]}" \
-    --output "$OUT/models.html" --external "$AA" --external-latest "$AA_LATEST" --self-run examples/self-run/results/*.jsonl
+    --output "$OUT/models.html" --external "$AA" --external-latest "$AA_LATEST" --self-run examples/self-run/results/*.jsonl*
 fi
 
 V=examples/mini-swe-agent-500
-python -m parsimony.site "$V/score-panel.json" "$V/"*.jsonl --sensitivity "$V/sensitivity-35.json" \
+python -m parsimony.site "$V/score-panel.json" "$V/"*.jsonl* --sensitivity "$V/sensitivity-35.json" \
   --benchmark verified "${NAV[@]}" --output "$OUT/verified.html" \
   --external examples/external/artificial-analysis-2026-10-22-verified.json \
   --external-latest examples/external/artificial-analysis-2026-11-08-verified.json
@@ -74,16 +76,16 @@ python -m parsimony.site "$L/score-panel.json" "$L/gpt-5.6-sol.jsonl" \
   "${NAV[@]}" --output "$OUT/live.html" --data "$DATA"
 
 S=examples/sweeper-php
-python -m parsimony.site "$S/score-panel.json" "$S/"sweeper-*.jsonl --sensitivity "$S/stability.json" \
+python -m parsimony.site "$S/score-panel.json" "$S/"sweeper-*.jsonl* --sensitivity "$S/stability.json" \
   --benchmark sweeper "${NAV[@]}" --output "$OUT/sweeper-php.html"
 
 P=examples/polybench-python
-python -m parsimony.site "$P/score-panel.json" "$P/"polybench-*.jsonl --sensitivity "$P/stability.json" \
+python -m parsimony.site "$P/score-panel.json" "$P/"polybench-*.jsonl* --sensitivity "$P/stability.json" \
   --benchmark polybench "${NAV[@]}" --output "$OUT/polybench-python.html"
 
 for lang in javascript typescript go; do
   M=examples/live-$lang
-  python -m parsimony.site "$M/score-panel.json" "$M/"*-*.jsonl --sensitivity "$M/stability.json" \
+  python -m parsimony.site "$M/score-panel.json" "$M/"*-*.jsonl* --sensitivity "$M/stability.json" \
     --benchmark live-multilang "${NAV[@]}" --output "$OUT/live-$lang.html"
 done
 
@@ -92,7 +94,7 @@ ML_LANGS=(javascript typescript php)
 [ "$OFFLINE" = 0 ] && ML_LANGS+=(go)
 for lang in "${ML_LANGS[@]}"; do
   M=examples/multilingual-$lang
-  python -m parsimony.site "$M/score-panel.json" "$M/"*_*.jsonl "$M/"rusta-*.jsonl --sensitivity "$M/stability.json" \
+  python -m parsimony.site "$M/score-panel.json" "$M/"*_*.jsonl* "$M/"rusta-*.jsonl* --sensitivity "$M/stability.json" \
     --benchmark multilingual "${NAV[@]}" --output "$OUT/multilingual-$lang.html"
 done
 
@@ -106,7 +108,7 @@ HLB_LANGS=(python javascript typescript)
 [ "$OFFLINE" = 0 ] && HLB_LANGS+=(go)
 for lang in "${HLB_LANGS[@]}"; do
   H=examples/hlb-deepswe-$lang
-  python -m parsimony.site "$H/score-panel.json" "$H/"*_*.jsonl --sensitivity "$H/sensitivity.json" \
+  python -m parsimony.site "$H/score-panel.json" "$H/"*_*.jsonl* --sensitivity "$H/sensitivity.json" \
     --benchmark hlb "${NAV[@]}" --output "$OUT/harnesses-$lang.html"
 done
 if [ "$OFFLINE" = 0 ]; then

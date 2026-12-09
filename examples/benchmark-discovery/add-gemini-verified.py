@@ -227,7 +227,8 @@ def inventory(root, workers):
     from parsimony.artifacts import Cache, load_submission
     require(not any((root / name).exists() for name in (*FILES, 'manifest.json')),
             'inventory outputs already exist; use a fresh external folder')
-    raw = (REPO / METADATA_SOURCE).read_bytes()
+    from parsimony import storage
+    raw = storage.read_bytes(REPO / METADATA_SOURCE)
     dataset = dataset_from_records([json.loads(line) for line in raw.splitlines() if line.strip()])
     cache = Cache(root / 'cache', timeout=25)
     submission = load_submission(SUBMISSION_URL, cache, task_ids=[], include_failed=True)

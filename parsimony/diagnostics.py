@@ -13,6 +13,7 @@ import statistics
 from .benchmark import read_jsonl
 from .scoring import measured, out_of_scope, score_records
 from .site import label, same_task_pairs, solved_by_task, typical_by_task
+from . import storage
 
 VERSION = 'same-task-net-diagnostics-v1'
 
@@ -198,10 +199,10 @@ def main():
     args = parser.parse_args()
     try:
         paths = [Path(args.panel), *(Path(p) for p in args.records)]
-        report = diagnose(json.loads(paths[0].read_text()),
+        report = diagnose(json.loads(storage.read_text(paths[0])),
                           [r for path in paths[1:] for r in read_jsonl(path)])
         # Sorted so shell glob order (locale-dependent) cannot change the report bytes.
-        report['inputs'] = [dict(file=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        report['inputs'] = [dict(file=path.name.removesuffix('.gz'), sha256=hashlib.sha256(storage.read_bytes(path)).hexdigest())
                             for path in [paths[0], *sorted(paths[1:], key=lambda p: p.name)]]
         output = Path(args.output)
         if output.suffix != '.json':

@@ -5,6 +5,7 @@ import re
 import unittest
 
 from parsimony.scoring import out_of_scope, score_records
+from parsimony import storage
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / 'examples/live-python'
@@ -13,11 +14,11 @@ WITHHELD = FOLDER / 'withheld'  # runs that read their task's upstream fix; kept
 
 class LivePublicationTests(unittest.TestCase):
     def test_full_population_and_unchanged_measurement_exports(self):
-        panel = json.loads((FOLDER / 'score-panel.json').read_text())
+        panel = json.loads(storage.read_text((FOLDER / 'score-panel.json')))
         self.assertEqual(len(panel['tasks']), 300)
         self.assertEqual(sum(bool(refs) for refs in panel['tasks'].values()), 238)
         self.assertEqual(sum(len(refs) for refs in panel['tasks'].values()), 509)
-        archived = json.loads((ROOT / 'examples/priority-live/measurement-summary.json').read_text())['cohorts']
+        archived = json.loads(storage.read_text((ROOT / 'examples/priority-live/measurement-summary.json')))['cohorts']
         groups = {'deepseek-v4.1-flash': 'deepseek_v4_1_flash', 'gpt-5.6-sol': 'gpt_5_6_sol',
                   'claude-opus-4.8': 'claude_opus_4_8'}
         records = []
@@ -31,7 +32,7 @@ class LivePublicationTests(unittest.TestCase):
                 for child in value:
                     inspect(child)
         for filename, key in groups.items():
-            raw = ((WITHHELD if filename == 'deepseek-v4.1-flash' else FOLDER) / (filename + '.jsonl')).read_bytes()
+            raw = storage.read_bytes((WITHHELD if filename == 'deepseek-v4.1-flash' else FOLDER) / (filename + '.jsonl'))
             self.assertEqual(hashlib.sha256(raw).hexdigest(), archived[key]['measurement_records_sha256'])
             rows = [json.loads(line) for line in raw.splitlines()]
             self.assertEqual(len(rows), 300)
@@ -39,19 +40,19 @@ class LivePublicationTests(unittest.TestCase):
             inspect(rows)
             records.extend(rows)
         for path in (FOLDER / 'gpt-5.5-agav.jsonl', WITHHELD / 'claude-opus-5.5-xhigh.jsonl'):
-            records.extend(json.loads(line) for line in path.read_text().splitlines())
+            records.extend(json.loads(line) for line in storage.read_text(path).splitlines())
         actual = score_records(panel, records)
-        stored = json.loads((FOLDER / 'scores.json').read_text())['leaderboard']
+        stored = json.loads(storage.read_text((FOLDER / 'scores.json')))['leaderboard']
         self.assertEqual(actual, stored)
         self.assertTrue(all(r['task_count'] == 300 and r['score'] is None for r in actual))
 
     def test_gpt55_agav_population_measurements_and_reporting_scope(self):
-        raw = (FOLDER / 'gpt-5.5-agav.jsonl').read_bytes()
+        raw = storage.read_bytes((FOLDER / 'gpt-5.5-agav.jsonl'))
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
                          '1e398322396af536e5c58bd07241689bdb8309511229a9c64ce72eaf84a59e53')
         rows = [json.loads(line) for line in raw.splitlines()]
         population = {r['instance_id']: r for r in
-                      map(json.loads, (FOLDER / 'population.jsonl').read_text().splitlines())}
+                      map(json.loads, storage.read_text((FOLDER / 'population.jsonl')).splitlines())}
         self.assertEqual(len(rows), 300)
         self.assertEqual({r['task_id'] for r in rows}, set(population))
         forbidden = {'patch', 'model_patch', 'problem_statement', 'test_patch',
@@ -112,9 +113,9 @@ class LivePublicationTests(unittest.TestCase):
 
     def test_gpt55_audit_metadata_binds_published_records(self):
         folder = ROOT / 'examples/benchmark-discovery'
-        release = json.loads((folder / 'agav-gpt55-release.json').read_text())
-        audit_bytes = (folder / 'agav-gpt55-preimages.json').read_bytes()
-        review_bytes = (folder / 'agav-gpt55-measurement-review.json').read_bytes()
+        release = json.loads(storage.read_text((folder / 'agav-gpt55-release.json')))
+        audit_bytes = storage.read_bytes((folder / 'agav-gpt55-preimages.json'))
+        review_bytes = storage.read_bytes((folder / 'agav-gpt55-measurement-review.json'))
         self.assertEqual(hashlib.sha256(audit_bytes).hexdigest(), release['preimage_audit_sha256'])
         self.assertEqual(hashlib.sha256(review_bytes).hexdigest(), release['measurement_authorization_sha256'])
         audit = json.loads(audit_bytes)
@@ -122,7 +123,7 @@ class LivePublicationTests(unittest.TestCase):
         self.assertEqual(review['manifest_sha256'], release['preimage_audit_sha256'])
         self.assertEqual(review['approval_scope'], 'external-static-measurement-only')
         rows = {r['task_id']: r for r in
-                map(json.loads, (FOLDER / 'gpt-5.5-agav.jsonl').read_text().splitlines())}
+                map(json.loads, storage.read_text((FOLDER / 'gpt-5.5-agav.jsonl')).splitlines())}
         self.assertEqual({r['task_id'] for r in audit['records']}, set(rows))
         self.assertEqual(audit['status_counts'], {'old_blobs_and_hunks_match': 271, 'not_required': 29})
         for item in audit['records']:
@@ -144,16 +145,16 @@ class LivePublicationTests(unittest.TestCase):
         self.assertEqual(release['footprint']['eligible'], 262)
 
     def test_opus55_aiwork_open_network_records_and_release_summary(self):
-        raw = (WITHHELD / 'claude-opus-5.5-xhigh.jsonl').read_bytes()
-        release = json.loads((ROOT / 'examples/benchmark-discovery/aiwork-opus55-release.json').read_text())
-        audit_bytes = (ROOT / 'examples/priority-live/claude_opus_5_5.preimages.json').read_bytes()
+        raw = storage.read_bytes((WITHHELD / 'claude-opus-5.5-xhigh.jsonl'))
+        release = json.loads(storage.read_text((ROOT / 'examples/benchmark-discovery/aiwork-opus55-release.json')))
+        audit_bytes = storage.read_bytes((ROOT / 'examples/priority-live/claude_opus_5_5.preimages.json'))
         self.assertEqual(hashlib.sha256(raw).hexdigest(), release['records_sha256'])
         self.assertEqual(hashlib.sha256(audit_bytes).hexdigest(), release['preimage_audit_sha256'])
         self.assertEqual(release['source']['submission_revision'], '36022565d01a5f828d65e7ef9a541d056c579beb')
         self.assertEqual(release['source']['pull_request_state'], 'open, unmerged')
         self.assertIn('open network', release['open_network'])
         rows = [json.loads(line) for line in raw.splitlines()]
-        population = {json.loads(line)['instance_id'] for line in (FOLDER / 'population.jsonl').read_text().splitlines()}
+        population = {json.loads(line)['instance_id'] for line in storage.read_text((FOLDER / 'population.jsonl')).splitlines()}
         self.assertEqual({r['task_id'] for r in rows}, population)
         self.assertEqual(len(rows), 300)
         for row in rows:
@@ -169,13 +170,13 @@ class LivePublicationTests(unittest.TestCase):
         eligible = [r for r in rows if r['metrics'] is not None and not out_of_scope(r['metrics'])]
         self.assertEqual((len(eligible), sum(r['resolved'] for r in eligible)), (287, 213))
         self.assertEqual(release['trajectory_check']['set_aside'], [])
-        data = json.loads((FOLDER / 'site-data.json').read_text())
+        data = json.loads(storage.read_text((FOLDER / 'site-data.json')))
         self.assertFalse(any(m['agent'] == 'live-lite-claude-opus-5.5-xhigh-aiwork' for m in data['models']))
         self.assertIn('Claude Opus 5.5 · AiWork.Code', data['benchmark']['notice'])
 
     def test_one_live_board_with_full_population_bounds_and_navigation(self):
-        data = json.loads((FOLDER / 'site-data.json').read_text())
-        html = (ROOT / 'site/live.html').read_text()
+        data = json.loads(storage.read_text((FOLDER / 'site-data.json')))
+        html = storage.read_text((ROOT / 'site/live.html'))
         embedded = json.loads(re.search(r'type="application/json">(.*?)</script>', html, re.S)[1])
         embedded.pop('icons')  # logos are added when the page is rendered, not stored with the data
         self.assertEqual(embedded, data)
@@ -187,6 +188,6 @@ class LivePublicationTests(unittest.TestCase):
         self.assertEqual(len(data['models']), 3)
         self.assertTrue(all(m['score'] is None and m['rank_range'] for m in data['models']))
         for page in ('index', 'javascript', 'typescript', 'go', 'verified'):
-            other = (ROOT / 'site' / (page + '.html')).read_text()
+            other = storage.read_text((ROOT / 'site' / (page + '.html')))
             state = json.loads(re.search(r'type="application/json">(.*?)</script>', other, re.S)[1])
             self.assertTrue(any(link['url'] == 'live.html' for link in state['nav']))

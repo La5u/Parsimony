@@ -138,7 +138,7 @@ Specific caveats retained from the source review:
   commit `3602256`; `results.json` is the submitter's own run of the official harness, not
   the maintainers'. All 300 IDs match the population: 215 success, 80 failure, 5 empty
   patches (unknown, not failures). All 295 nonempty patches match old blobs and hunks
-  ([preimage audit](../priority-live/claude_opus_5_5.preimages.json)). The submission has
+  ([preimage audit](../priority-live/claude_opus_5_5.preimages.json.gz)). The submission has
   no separate patch file; `trajs/<id>.md` are event streams whose tool outputs are often
   truncated. 183 of 295 trajectories show exactly the `preds.json` patch in their last diff
   output, 1 in an earlier one, 111 show no complete copy, and none shows a conflicting

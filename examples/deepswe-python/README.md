@@ -7,7 +7,7 @@
 - Analyzer `0.5.2-beta`, commit `1b50e56`, Python 3.14.7.
 - DeepSWE tasks: `datacurve-ai/deep-swe` at `0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea` (34 Python tasks). Runs: release `v1.1`, run index `trials.json` SHA256 `310cb428fe8914cff21b8edcb0b17256884efca55666bd6d6646d223c77d2ce6` (runs from June to September 2026).
 - Dataset (items with reference solutions) SHA256 `41a44998c70248e0a3e2a4cf43a8838b70248537d1f3a458838f2f7e09ecef8a`. Scoring `parsimony-80-20-v0.5`, panel `deepswe-v1.1-python-26-pooled-80-20-v0.5`.
-- SHA256: [population.json](population.json) `c16b15f8…`, [score-panel.json](score-panel.json) `c280b21b…`, [scores.json](scores.json) `3382b497…`, [coverage.json](coverage.json) `9bb953a1…`, [sensitivity.json](sensitivity.json) `be889397…` (the last three regenerated 2026-10-21 with the release 1.0 runs).
+- SHA256: [population.json](population.json) `c16b15f8…`, [score-panel.json](score-panel.json.gz) `c280b21b…`, [scores.json](scores.json.gz) `3382b497…`, [coverage.json](coverage.json.gz) `9bb953a1…`, [sensitivity.json](sensitivity.json.gz) `be889397…` (the last three regenerated 2026-10-21 with the release 1.0 runs).
 
 ```sh
 git clone https://github.com/datacurve-ai/deep-swe && git -C deep-swe checkout 0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea

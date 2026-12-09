@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 
 from .artifacts import Cache
+from . import storage
 
 GITHUB = 'https://github.com/SWE-bench-Live/submission'
 HF = 'https://huggingface.co'
@@ -577,7 +578,7 @@ def main() -> None:
                          task_ids=args.task_id, verify_patch_files=args.verify_patch_files,
                          agent=args.agent, model=args.model)
         if args.review_manifest:
-            review_bytes = Path(args.review_manifest).read_bytes()
+            review_bytes = storage.read_bytes(args.review_manifest)
             review = json.loads(review_bytes, object_pairs_hook=_unique_object)
             if not isinstance(review, dict):
                 raise ValueError('review manifest must contain a JSON object')

@@ -9,7 +9,7 @@
 - Analyzer commit `84a1a3dd33807b1e135661bc72cd2461681546c9`, version `0.3.1-beta`, Python 3.14.7. **Never pool** these metrics with v1/v2 records. Canonical `INDENT`/`DEDENT` now count toward primary churn; the secondary value-sensitive diagnostic preserves f-string literal content.
 - Dataset `princeton-nlp/SWE-bench_Verified`, 500 tasks, JSONL SHA256 `82029e78b26e1da0ddc01653c98db18443fab1993e28dff052a38b01c3fd77f7` (dataset bytes not committed).
 - GitHub experiments revision `40f164d5b8f1d249bf95a6df8b74b577fd8e519d`. S3 patches are not versioned by this GitHub ref; each record carries its patch SHA256 and URL.
-- [Population manifest](population.json) SHA256 `6a80c1189a0b5d79032903b85d326d76a534b34d15b0580df93e178616688ef0`; [Opus results](opus46-results.jsonl) SHA256 `4da4676597fc2dbde2466259c39bcbded9ac510607f2e136522e32b77a571afd`; [Sonnet results](sonnet45-results.jsonl) SHA256 `49c79824a6bedafb0cec67e491528a7b7d7af907634a6aa0366d24d70c0300d1`. Coverage counts and exclusions appear in [coverage.json](coverage.json); its source path strings refer to byte-identical `.parsimony-cache/` copies.
+- [Population manifest](population.json) SHA256 `6a80c1189a0b5d79032903b85d326d76a534b34d15b0580df93e178616688ef0`; [Opus results](opus46-results.jsonl.gz) SHA256 `4da4676597fc2dbde2466259c39bcbded9ac510607f2e136522e32b77a571afd`; [Sonnet results](sonnet45-results.jsonl.gz) SHA256 `49c79824a6bedafb0cec67e491528a7b7d7af907634a6aa0366d24d70c0300d1`. Coverage counts and exclusions appear in [coverage.json](coverage.json); its source path strings refer to byte-identical `.parsimony-cache/` copies.
 
 On a checkout of the pinned analyzer commit:
 

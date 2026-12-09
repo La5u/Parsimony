@@ -54,7 +54,7 @@ old-file bytes against patch Git blob prefixes and strict hunks for 295 patches.
 A blob prefix is not a full cryptographic identification of the historical object.
 The original historical HF input manifest and image digests remain unverified.
 
-[Machine-readable evidence](../../examples/priority-live/deepseek-publication-evidence.json)
+[Machine-readable evidence](../../examples/priority-live/deepseek-publication-evidence.json.gz)
 contains URLs, byte lengths, SHA-256 hashes and check results only. It binds the
 archived clean-checkout measurement digest and retains all 300 IDs. Reproduce:
 

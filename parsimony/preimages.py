@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .analysis import apply_patch, parse_patch
 from .artifacts import Cache
+from . import storage
 
 SHA = re.compile(r'^[0-9a-f]{40}$')
 REPO = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
@@ -123,7 +124,7 @@ def main():
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
-    audit = audit_run(json.loads(Path(args.inventory).read_text()),
+    audit = audit_run(json.loads(storage.read_text(args.inventory)),
                       Cache(args.cache, timeout=90), workers=args.workers)
     Path(args.output).write_text(json.dumps(audit, indent=2, sort_keys=True) + '\n')
     print(f"Preimage statuses: {audit['status_counts']}; not full checkout/protocol/rights certification")

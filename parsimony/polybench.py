@@ -31,6 +31,7 @@ from urllib.error import HTTPError
 
 from .artifacts import Cache
 from .live import _unique_object, fetch_hf_rows
+from . import storage
 
 SUBMISSION_REVISION = 'e7062f4a848ca7775bc1c1313f7aa419bd6a3ec1'
 DATASET_REVISION = 'b3fca77b637379f0c01ad86d18753a7ac1998b53'
@@ -548,11 +549,11 @@ def main() -> None:
             run = import_run(cache, run_name=args.run, language=args.language)
             text = json.dumps(run, sort_keys=True, indent=2) + '\n'
         elif args.command == 'preimages':
-            run = _object(Path(args.inventory).read_bytes())
+            run = _object(storage.read_bytes(args.inventory))
             text = json.dumps(audit_preimages(run, cache, workers=args.workers), sort_keys=True, indent=2) + '\n'
         else:
-            run = _object(Path(args.inventory).read_bytes())
-            preimages = _object(Path(args.preimages).read_bytes()) if args.preimages else None
+            run = _object(storage.read_bytes(args.inventory))
+            preimages = _object(storage.read_bytes(args.preimages)) if args.preimages else None
             text = ''.join(json.dumps(r, sort_keys=True) + '\n'
                            for r in analyze_run(run, cache, preimages=preimages))
         Path(args.output).write_text(text)

@@ -24,6 +24,7 @@ from .artifacts import Cache
 from .benchmark import analyze_submission, read_jsonl
 from .scoring import freeze, measured, metrics, out_of_scope
 from .languages import SUPPORTED
+from . import storage
 
 SITE = 'https://deepswe.datacurve.ai/artifacts'
 RELEASE = 'v1.1'
@@ -269,7 +270,7 @@ def main():
         cache = Cache(args.cache, timeout=90)
         if args.command == 'dataset':
             rows = dataset_rows(read_tasks(args.checkout, args.language))
-            Path(args.output).write_text(''.join(json.dumps(r, sort_keys=True) + '\n' for r in rows))
+            storage.write_text(args.output, ''.join(json.dumps(r, sort_keys=True) + '\n' for r in rows))
             print(f'Wrote {len(rows)} items ({len(rows) // ATTEMPTS} tasks) to {args.output}')
         elif args.command == 'configs':
             trials, _ = fetch_json(cache, f'{SITE}/{args.release}/trials.json')
@@ -282,7 +283,7 @@ def main():
                 return run is not None and fetch_patch(
                     cache, f"{base}/{pattern.replace('{trial_name}', run['trial_name'])}") is not None
             chosen = choose_configs(board['rows'], trials['rows'], available)
-            Path(args.output).write_text(json.dumps(chosen, indent=1) + '\n')
+            storage.write_text(args.output, json.dumps(chosen, indent=1) + '\n')
             print(f'Wrote {len(chosen)} configurations to {args.output}')
         elif args.command == 'analyze':
             release, release_sha = fetch_json(cache, f'{SITE}/{args.release}/release.json')
@@ -299,12 +300,12 @@ def main():
                 redone = {r['task_id']: r for r in analyze_submission(submission, cache, dataset, task_ids=retry,
                                                                         include_failed=True) if r['task_id'] in retry}
                 records = [redone.get(r['task_id'], r) for r in records]
-            Path(args.output).write_text(''.join(json.dumps(r, sort_keys=True) + '\n' for r in records))
+            storage.write_text(args.output, ''.join(json.dumps(r, sort_keys=True) + '\n' for r in records))
             print(f'Wrote {len(records)} records to {args.output}')
         else:
             records = [r for path in args.records for r in read_jsonl(path)]
             result = pooled_panel(records, args.name)
-            result['source_sha256'] = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in args.records}
+            result['source_sha256'] = {p: hashlib.sha256(storage.read_bytes(p)).hexdigest() for p in args.records}
             with Path(args.output).open('x') as stream:
                 stream.write(json.dumps(result, indent=2, allow_nan=False) + '\n')
             print(f'Wrote {args.output} ({len(result["tasks"])} items)')

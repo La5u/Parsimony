@@ -7,7 +7,7 @@
 - Analyzer commit `b2316a9`, version `0.5.0-beta`, Python 3.14.7. Measurement code is identical to `54bd8a6` (v5 audit); the commit adds only the site builder. Opus and Sonnet records were re-measured with it and match v5 in every field except analyzer identity.
 - Scoring `parsimony-80-20-v0.5` (80% net units / 20% churn), panel `ten-model-439-solved-80-20-v0.5`.
 - Dataset SHA256 `82029e78b26e1da0ddc01653c98db18443fab1993e28dff052a38b01c3fd77f7`, experiments revision `40f164d5b8f1d249bf95a6df8b74b577fd8e519d` (both as in v5).
-- SHA256: [population.json](population.json) `a19f7243…`, [score-panel.json](score-panel.json) `843f0d25…`, [scores.json](scores.json) `53680960…`, [coverage.json](coverage.json) `e0075f83…` (both including Claude Opus 4.5).
+- SHA256: [population.json](population.json) `a19f7243…`, [score-panel.json](score-panel.json.gz) `843f0d25…`, [scores.json](scores.json.gz) `53680960…`, [coverage.json](coverage.json) `e0075f83…` (both including Claude Opus 4.5).
 
 ```sh
 for m in claude-4-6-opus claude-4-5-sonnet-high claude-4-5-haiku-high deepseek-3-2-high gemini-3-flash-high \

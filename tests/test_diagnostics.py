@@ -11,6 +11,7 @@ from parsimony.diagnostics import diagnose, evaluate, markdown, ratio
 from parsimony.scoring import freeze
 from parsimony.site import same_task, solved_by_task, typical_by_task
 from tests.test_scoring import record
+from parsimony import storage
 
 
 def cohort(models=5):
@@ -180,8 +181,8 @@ class DiagnosticTests(unittest.TestCase):
                  'polybench-python': 'polybench-python'}
         for name, page in pages.items():
             with self.subTest(board=name):
-                report = json.loads((root / 'examples/ranking-diagnostics' / (name + '.json')).read_text())
-                html = (root / 'site' / (page + '.html')).read_text()
+                report = json.loads(storage.read_text((root / 'examples/ranking-diagnostics' / (name + '.json'))))
+                html = storage.read_text((root / 'site' / (page + '.html')))
                 data = json.loads(html.split('<script id="parsimony-data" type="application/json">', 1)[1].split('</script>', 1)[0])
                 self.assertEqual(set(report['models']), {m['agent'] for m in data['models']})
                 for model in data['models']:
@@ -194,7 +195,7 @@ class DiagnosticTests(unittest.TestCase):
                 if name != 'deepswe-go':  # this board's inputs are an external checksum-bound release
                     directory = root / 'examples' / ('mini-swe-agent-500' if name == 'verified' else name)
                     for source in report['inputs']:
-                        raw = (directory / source['file']).read_bytes()
+                        raw = storage.read_bytes((directory / source['file']))
                         self.assertEqual(hashlib.sha256(raw).hexdigest(), source['sha256'])
 
     def test_cli_writes_reproducible_json_markdown_and_input_hashes(self):
@@ -208,8 +209,8 @@ class DiagnosticTests(unittest.TestCase):
             output = tmp / 'diagnostics.json'
             cmd = [sys.executable, '-m', 'parsimony.diagnostics', str(panel), str(records), '--output', str(output)]
             subprocess.run(cmd, check=True, capture_output=True)
-            first = output.read_bytes(), output.with_suffix('.md').read_bytes()
+            first = storage.read_bytes(output), storage.read_bytes(output.with_suffix('.md'))
             subprocess.run(cmd, check=True, capture_output=True)
-            self.assertEqual(first, (output.read_bytes(), output.with_suffix('.md').read_bytes()))
+            self.assertEqual(first, (storage.read_bytes(output), storage.read_bytes(output.with_suffix('.md'))))
             self.assertEqual(len(json.loads(first[0])['inputs']), 2)
             self.assertEqual(len(json.loads(first[0])['inputs'][0]['sha256']), 64)

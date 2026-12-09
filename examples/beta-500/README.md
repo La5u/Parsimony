@@ -8,7 +8,7 @@ One public mini-SWE-agent v2.0.0 / Claude Opus 4.6 submission was audited across
 - SWE-bench experiments results revision: `40f164d5b8f1d249bf95a6df8b74b577fd8e519d`. Submission: `20260217_mini-v2.0.0_claude-4-6-opus`.
 - Dataset SHA256: `82029e78b26e1da0ddc01653c98db18443fab1993e28dff052a38b01c3fd77f7` (500 rows; dataset bytes not committed).
 - Frozen population: [population.json](population.json), SHA256 `111f539caf1519f17657b115982f84138d68f63d04d35bea7997714af8374564`.
-- Full per-task measurements/provenance: [opus46-results.jsonl](opus46-results.jsonl), SHA256 `a73bf4e7be000e915743435d2b32108c390802b48a48f0e15c883b2b4f2377a7`.
+- Full per-task measurements/provenance: [opus46-results.jsonl](opus46-results.jsonl.gz), SHA256 `a73bf4e7be000e915743435d2b32108c390802b48a48f0e15c883b2b4f2377a7`.
 - [coverage.json](coverage.json) is the offline audit; [recheck.json](recheck.json) records five checks with a fresh HTTP cache. The original audit's source paths point into `.parsimony-cache/`; the copied result bytes above are identical.
 
 ```sh

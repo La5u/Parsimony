@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 
 from .analysis import measure
+from . import storage
 
 ANALYZER_VERSION = '0.11.0-beta'
 FAILED_CATEGORIES = {'unresolved', 'failed', 'not_resolved'}
@@ -86,7 +87,7 @@ def base_source(cache, meta):
 
 def read_jsonl(path):
     # JSONL separates records with '\n' only; str.splitlines() would also split on U+2028 etc.
-    return [json.loads(line) for line in Path(path).read_text().split('\n') if line.strip()]
+    return [json.loads(line) for line in storage.read_text(path).split('\n') if line.strip()]
 
 
 def analyze_submission(submission, cache, dataset=None, limit=None, patch_only=False, task_ids=None,

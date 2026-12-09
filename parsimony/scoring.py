@@ -7,6 +7,7 @@ import statistics
 from pathlib import Path
 
 from .benchmark import read_jsonl
+from . import storage
 
 VERSION = 'parsimony-80-20-v0.5'
 UNCALIBRATED = 'full-population-uncalibrated-bounds-v1'
@@ -254,11 +255,11 @@ def main():
     try:
         records = [r for path in args.records for r in read_jsonl(path)]
         if args.command == 'freeze':
-            result = (freeze_population(records, args.name, json.loads(Path(args.population).read_text()))
+            result = (freeze_population(records, args.name, json.loads(storage.read_text(args.population)))
                       if args.population else freeze(records, args.name))
-            result['source_sha256'] = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in args.records}
+            result['source_sha256'] = {p: hashlib.sha256(storage.read_bytes(p)).hexdigest() for p in args.records}
         else:
-            raw = Path(args.panel).read_bytes()
+            raw = storage.read_bytes(args.panel)
             panel = json.loads(raw)
             result = dict(panel_sha256=hashlib.sha256(raw).hexdigest(), score_version=VERSION,
                           scope=panel['scope'], leaderboard=score_records(panel, records))

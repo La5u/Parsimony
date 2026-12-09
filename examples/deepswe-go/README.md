@@ -10,7 +10,7 @@
 - Release `v1.1`, fresh-cache run index SHA256 `310cb428fe8914cff21b8edcb0b17256884efca55666bd6d6646d223c77d2ce6`. Same 26 configurations as the Python board; [refresh evidence](../deepswe-python/refresh-2026-09-28.json). Gemini 3.8 and GPT-6 Astra artifacts are still unavailable; no model outcomes were invented.
 - Analyzer **0.6.0-beta**, clean measurement commit `7705e8de13343bbafbfe5bccba665dd2bab8b24a`, Python **3.14.7**. Dataset SHA256 `ea57379e61ffbe05423d03c829f13b4ae89ebe28c1b0da85c2a48fd29f52413d`.
 - Unit track `tree-sitter-units-v1`. Exact parsers: tree-sitter 0.26.0, JavaScript 0.25.0, TypeScript 0.23.2, Go 0.25.0. [Rules and limitations](../../docs/language-tracks.md).
-- [Population](population.json) contains every attempt; [coverage audit](coverage.json) validates the original dataset, record completeness, base commits and analyzer commit. [Score panel](score-panel.json), [scores](scores.json), [stability](sensitivity.md).
+- [Population](population.json) contains every attempt; [coverage audit](coverage.json.gz) validates the original dataset, record completeness, base commits and analyzer commit. [Score panel](score-panel.json.gz), [scores](scores.json.gz), [stability](sensitivity.md).
 
 ## Coverage before rankings
 

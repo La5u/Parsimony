@@ -10,6 +10,7 @@ from parsimony import multilingual as ml
 from parsimony.benchmark import read_jsonl
 from parsimony.site import label
 from tests.test_deepswe import FakeCache
+from parsimony import storage
 
 ENTRY = '20260213_mini-v2.0.0a0_claude-4-6-opus'
 METADATA = b'info:\n  mini-swe-agent_version: 2.0.0a0\n  name: Claude 4.6 Opus\ntags:\n  name: ignored\n'
@@ -53,7 +54,7 @@ class MultilingualTests(unittest.TestCase):
             path = Path(tmp, 'tasks.parquet')
             parquet.write_table(pa.Table.from_pylist([dict(row, test_patch='ignored') for row in tasks]), path)
             rows = ml.dataset(path, 'go')
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            digest = hashlib.sha256(storage.read_bytes(path)).hexdigest()
         self.assertEqual(rows, [dict(row, instance_id=row['instance_id'] + '#1', language='go',
                                      dataset_file_sha256=digest) for row in [go, docs]])
         self.assertTrue(any('owner/java' in call.args[0] and '(excluded)' in call.args[0]

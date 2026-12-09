@@ -14,10 +14,11 @@ from pathlib import Path
 
 from .benchmark import read_jsonl
 from .scoring import out_of_scope
+from . import storage
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(storage.read_bytes(path)).hexdigest()
 
 
 def freeze_dataset(path, name, analyzer_commit=None):
@@ -148,7 +149,7 @@ def main():
         if args.command == 'freeze':
             result = freeze_dataset(args.dataset, args.name, args.analyzer_commit)
         else:
-            panel = json.loads(Path(args.manifest).read_text())
+            panel = json.loads(storage.read_text(args.manifest))
             records = [r for path in args.records for r in read_jsonl(path)]
             result = audit(panel, records, args.dataset)
             result['manifest_sha256'] = sha(args.manifest)

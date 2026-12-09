@@ -308,4 +308,4 @@ Diagnostic on tasks where both models have calibrated point scores, split by out
 python -m parsimony.stability examples/deepswe-typescript/score-panel.json examples/deepswe-typescript/*.jsonl --output examples/deepswe-typescript/sensitivity.json
 ```
 
-All numbers are in [sensitivity.json](sensitivity.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [sensitivity.json](sensitivity.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

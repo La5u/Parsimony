@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from parsimony import milestone
 from parsimony.milestone import Git, agent_id, analyze, build_dataset, diff, outcome, read_snapshot
+from parsimony import storage
 
 REPO_DIR = 'owner_proj_v1_v2'
 START = {'pkg/calc.py': 'def total(items):\n    return 0\n',
@@ -112,7 +113,7 @@ class MilestoneTests(unittest.TestCase):
                 (Path(tmp) / path).write_bytes(raw)
             git(tmp, 'init', '-q')
             subprocess.run(['git', '-C', tmp, 'apply', '-'], input=text.encode(), check=True)
-            self.assertEqual((Path(tmp) / 'pkg/new.py').read_bytes(), b'z = 3')
+            self.assertEqual(storage.read_bytes((Path(tmp) / 'pkg/new.py')), b'z = 3')
             self.assertFalse((Path(tmp) / 'pkg/gone.py').exists())
 
     def test_outcome_prefers_filtered_result(self):

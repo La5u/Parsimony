@@ -14,6 +14,7 @@ from .deepswe import cluster, display_name
 from .external import attach
 from . import hlb, multilingual
 from .scoring import UNCALIBRATED, VERSION, measured, out_of_scope, quantile, score_records
+from . import storage
 
 TEMPLATE = Path(__file__).resolve().parent / 'template.html'
 RELEASE_DATES = Path(__file__).resolve().parent.parent / 'examples/external/model-release-dates.json'
@@ -197,7 +198,7 @@ def published_sources(benchmark, language='python', root=None):
     sources = []
     for name, key, lang, directory, filename, board_url in boards:
         path = f'examples/{directory}/{filename}'
-        raw = (root / path).read_bytes()
+        raw = storage.read_bytes(root / path)
         manifest = json.loads(raw)
         tasks = manifest['tasks']
         attempts = BENCHMARKS[key]['attempts']
@@ -956,12 +957,12 @@ def main():
             for item in args.merge:
                 language, directory = item.split('=', 1)
                 directory = Path(directory)
-                boards.append((language, json.loads((directory / 'score-panel.json').read_text()),
-                               [r for path in sorted(directory.glob('*.jsonl')) if path.name != 'population.jsonl'
+                boards.append((language, json.loads(storage.read_text(directory / 'score-panel.json')),
+                               [r for path in sorted(directory.glob('*.jsonl*')) if path.name.removesuffix('.gz') != 'population.jsonl'
                                 for r in read_jsonl(path)]))
             data = build_merged(boards)
         else:
-            raw = Path(args.panel).read_bytes()
+            raw = storage.read_bytes(args.panel)
             data = build(json.loads(raw), [r for path in args.records for r in read_jsonl(path)])
             data['panel_sha256'] = hashlib.sha256(raw).hexdigest()
         data['benchmark'] = BENCHMARKS[args.benchmark]
@@ -984,17 +985,17 @@ def main():
                                                      human=m.get('human_task_net'), human_tasks=m.get('human_task_net_tasks'),
                                                      complexity=m['same_task_complexity'])}
         if args.external:
-            data['external'] = attach_external(data, json.loads(Path(args.external).read_text()))
+            data['external'] = attach_external(data, json.loads(storage.read_text(args.external)))
         if args.external_latest:
             keys = ('aa_intelligence', 'aa_coding', 'aa_match', 'aa_name')
             everyone = data['models'] + data.get('self_run_models', [])
             kept = [{k: m.get(k) for k in keys} for m in everyone]
-            data['external_latest'] = attach_external(data, json.loads(Path(args.external_latest).read_text()))
+            data['external_latest'] = attach_external(data, json.loads(storage.read_text(args.external_latest)))
             for m, previous in zip(everyone, kept):  # only the newer Intelligence Index is added
                 m['aa_intelligence_latest'] = m['aa_intelligence']
                 m.update(previous)
         if args.sensitivity:
-            sensitivity = json.loads(Path(args.sensitivity).read_text())
+            sensitivity = json.loads(storage.read_text(args.sensitivity))
             add_rank_ranges(data['models'], sensitivity)
             if sensitivity['bootstrap'].get('rank_policy'):
                 data['rank_policy'] = sensitivity['bootstrap']['rank_policy']

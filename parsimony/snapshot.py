@@ -19,6 +19,7 @@ from urllib.parse import quote
 from .analysis import parse_patch
 from .artifacts import MAX_DOWNLOAD_BYTES, _parse_predictions
 from .benchmark import read_jsonl
+from . import storage
 
 FORMAT = 'parsimony-cache-snapshot-v1'
 MAX_MANIFEST_BYTES = 256 * 1024 * 1024
@@ -101,7 +102,7 @@ def create(result_paths, cache_dir, output):
         data = path.read_bytes()
         entries.append(dict(url=url, sha256=hashlib.sha256(data).hexdigest(), size=len(data)))
     manifest = dict(format=FORMAT, entries=entries,
-                    results_sha256={str(p): hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                    results_sha256={str(p): hashlib.sha256(storage.read_bytes(p)).hexdigest()
                                     for p in result_paths})
     with tarfile.open(output, 'x:gz') as tar:
         payload = (json.dumps(manifest, indent=2, sort_keys=True) + '\n').encode()

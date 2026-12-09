@@ -9,6 +9,7 @@ from pathlib import Path
 from .benchmark import read_jsonl
 from .scoring import (measured, metrics, out_of_scope, percentile, quantile, require,
                       require_measurement_track, task_score, unique)
+from . import storage
 
 
 def contributions(panel, records, net_weight=0.8, failure_cap=25, net_floor=None):
@@ -117,7 +118,7 @@ def main():
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
     try:
-        panel = json.loads(Path(args.panel).read_text())
+        panel = json.loads(storage.read_text(args.panel))
         records = [r for path in args.records for r in read_jsonl(path)]
         result = sensitivity(panel, records, args.draws, args.seed)
         with Path(args.output).open('w') as stream:

@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 import unittest
+from parsimony import storage
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT / 'examples/deepswe-go-v2'
@@ -11,8 +12,8 @@ RELEASE = ROOT / 'examples/deepswe-go-v2'
 
 class GoPublicationTests(unittest.TestCase):
     def test_population_and_validation_are_bound_to_the_clean_analyzer(self):
-        population = json.loads((RELEASE / 'population.json').read_bytes())
-        validation = json.loads((RELEASE / 'validation-summary.json').read_bytes())
+        population = json.loads(storage.read_bytes((RELEASE / 'population.json')))
+        validation = json.loads(storage.read_bytes((RELEASE / 'validation-summary.json')))
         self.assertEqual(population['analyzer_commit'], validation['analyzer_commit'])
         self.assertEqual(population['python_version'], '3.14.7')
         self.assertEqual(population['dataset_sha256'], validation['dataset_sha256'])
@@ -28,14 +29,14 @@ class GoPublicationTests(unittest.TestCase):
         self.assertEqual(validation['remaining_errors'][0]['task_id'], 'helm-array-merge-strategies#2')
         self.assertEqual(population['measurement_track'], validation['measurement_track'])
         self.assertEqual(population['measurement_track']['unit_version'], 'tree-sitter-go-units-v2')
-        historical = json.loads((ROOT / 'examples/deepswe-go/population.json').read_bytes())
+        historical = json.loads(storage.read_bytes((ROOT / 'examples/deepswe-go/population.json')))
         self.assertNotEqual(population['analyzer_commit'], historical['analyzer_commit'])
         self.assertNotEqual(population['measurement_track'], historical['measurement_track'])
         self.assertEqual(population['tasks'], historical['tasks'])
         self.assertEqual(population['dataset_sha256'], historical['dataset_sha256'])
 
     def test_page_matches_all_configurations_and_recovered_measurements(self):
-        page = (ROOT / 'site/go.html').read_text()
+        page = storage.read_text((ROOT / 'site/go.html'))
         embedded = re.search(r'<script id="parsimony-data" type="application/json">(.*?)</script>', page, re.S)
         self.assertIsNotNone(embedded)
         data = json.loads(embedded.group(1))
@@ -43,7 +44,7 @@ class GoPublicationTests(unittest.TestCase):
         self.assertEqual(data['measurement_track']['unit_version'], 'tree-sitter-go-units-v2')
         self.assertEqual(len(data['models']), 38)  # 26 release-asset v1.1 configurations + 12 DeepSWE 1.0
         self.assertEqual(data['population_count'], 136)
-        comparison = json.loads((RELEASE / 'comparison-summary.json').read_bytes())
+        comparison = json.loads(storage.read_bytes((RELEASE / 'comparison-summary.json')))
         v11 = [m for m in data['models'] if not m['agent'].startswith('deepswe-v1.0_')]
         self.assertEqual(len(v11), 26)
         for model in v11:
@@ -56,17 +57,17 @@ class GoPublicationTests(unittest.TestCase):
         self.assertEqual(sum(m['measured_attempts'] for m in v11), 3508)
         source = next(s for s in data['sources'] if s['language'] == 'go')
         self.assertIn('/examples/deepswe-go-v2/', source['report_url'])
-        self.assertEqual(source['manifest_sha256'], hashlib.sha256((RELEASE / 'population.json').read_bytes()).hexdigest())
+        self.assertEqual(source['manifest_sha256'], hashlib.sha256(storage.read_bytes((RELEASE / 'population.json'))).hexdigest())
 
     def test_committed_metadata_matches_release_asset_bindings(self):
-        manifest = json.loads((RELEASE / 'release-assets.json').read_bytes())
+        manifest = json.loads(storage.read_bytes((RELEASE / 'release-assets.json')))
         self.assertTrue(manifest['archive_url'].startswith('https://github.com/La5u/Parsimony/releases/download/'))
         self.assertGreater(manifest['archive_bytes'], 0)
         self.assertEqual(len(manifest['archive_sha256']), 64)
         for name, binding in manifest['files'].items():
             path = RELEASE / name
-            if path.exists():
-                raw = path.read_bytes()
+            if storage.exists(path):  # committed plain or gzipped; hashes are of the decompressed bytes
+                raw = storage.read_bytes(path)
                 frozen = f'{path} is part of a frozen release (release-assets.json); revert your edit to it'
                 self.assertEqual(len(raw), binding['bytes'], frozen)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), binding['sha256'], frozen)

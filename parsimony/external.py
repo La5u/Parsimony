@@ -15,6 +15,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from . import storage
 
 # Replaces the legacy /api/v2/data/llms/models, retired on 2026-11-04.
 ENDPOINT = 'https://artificialanalysis.ai/api/v2/language/models/free'
@@ -196,7 +197,7 @@ def main():
     listing.add_argument('--response', help='use a saved API response instead of fetching')
     args = parser.parse_args()
     if args.response:
-        raw = Path(args.response).read_bytes()
+        raw = storage.read_bytes(args.response)
     else:
         key = os.environ.get('AA_API_KEY')
         if not key:
@@ -229,7 +230,7 @@ def main():
             if key in versions:
                 raise ValueError(f'--index-version {key!r} given twice')
             versions[key] = version
-        result = snapshot(json.loads(Path(args.mapping).read_text()), raw, fetched_at, versions)
+        result = snapshot(json.loads(storage.read_text(args.mapping)), raw, fetched_at, versions)
     except (KeyError, ValueError) as exc:
         parser.exit(1, f'error: {exc}\n')
     Path(args.output).write_text(json.dumps(result, indent=1) + '\n')

@@ -47,8 +47,8 @@ These are model + agent configurations, not a controlled model-only experiment. 
 ## Durable evidence and reproduction
 
 - [Numerical release metadata](../../examples/benchmark-discovery/agav-gpt55-release.json).
-- [Full touched-file audit metadata](../../examples/benchmark-discovery/agav-gpt55-preimages.json): hashes, paths and source URLs only.
+- [Full touched-file audit metadata](../../examples/benchmark-discovery/agav-gpt55-preimages.json.gz): hashes, paths and source URLs only.
 - [Measurement authorization metadata](../../examples/benchmark-discovery/agav-gpt55-measurement-review.json): historical static-analysis scope only.
-- [Measured records](../../examples/live-python/gpt-5.5-agav.jsonl).
+- [Measured records](../../examples/live-python/gpt-5.5-agav.jsonl.gz).
 
 Reproduction uses the pinned prediction/result and immutable dataset URLs above, external raw storage, `parsimony.live.import_run`, `parsimony.preimages.audit_run`, and `parsimony.live.analyze_run` from the clean analyzer commit. Reconstruct the inventory with config `submissions/lite/agav/gpt-5.5`, agent `agav`, model `GPT-5.5`; analyze with record agent `live-lite-gpt-5.5-agav-0.2.0-beta.2` and language `python`. Verify artifact hashes before using the measurement authorization. Never place the raw cache or imported patch inventory in this repository. The existing [offline rebuild commands](../../examples/live-python/README.md#rebuild-offline) require no downloads or remeasurement.

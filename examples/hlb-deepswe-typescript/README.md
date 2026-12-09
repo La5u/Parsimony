@@ -3,7 +3,7 @@
 The TypeScript tasks of the [harness comparison](../hlb-deepswe/README.md): GLM-5.3 Flash and DeepSeek V4.1 Flash at low and high effort, and Ripple-65B Preview, each in thirteen coding-agent harnesses, from Joel Niklaus's Harness Leaderboard (v0.1.11). Method, sources, caveats and reproduction are in that README; this folder is the TypeScript board ([page](../../site/harnesses-typescript.html)).
 
 - Dataset (items with reference solutions) SHA256 `2f1b3486539845cc3319dc4ed52353c1c7dab4413825293ab171c71a22ddc189`; analyzer `0.11.0-beta`, commit `635dfc1`, Python 3.14.8.
-- SHA256: [population.json](population.json) `621c51a8…`, [score-panel.json](score-panel.json) `3c173c71…`, [scores.json](scores.json) `278b00a8…`, [coverage.json](coverage.json) `74e47a7b…`, [sensitivity.json](sensitivity.json) `09c5bc24…`.
+- SHA256: [population.json](population.json) `621c51a8…`, [score-panel.json](score-panel.json.gz) `3c173c71…`, [scores.json](scores.json.gz) `278b00a8…`, [coverage.json](coverage.json.gz) `74e47a7b…`, [sensitivity.json](sensitivity.json.gz) `09c5bc24…`.
 
 ## Ranking (same tasks)
 

@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from parsimony.__main__ import main
 from parsimony.benchmark import ANALYZER_VERSION
+from parsimony import storage
 
 
 class ResumeTests(unittest.TestCase):
@@ -34,7 +35,7 @@ class ResumeTests(unittest.TestCase):
             with patch('sys.argv', args), patch('parsimony.__main__.load_submission', side_effect=load), \
                  patch('parsimony.__main__.analyze_submission', side_effect=analyze):
                 main()
-            rows = [json.loads(line) for line in output.read_text().splitlines()]
+            rows = [json.loads(line) for line in storage.read_text(output).splitlines()]
             self.assertEqual([r['task_id'] for r in rows], ['a', 'b'])
 
     def test_resume_retries_fetch_errors(self):
@@ -56,7 +57,7 @@ class ResumeTests(unittest.TestCase):
             with patch('sys.argv', args), patch('parsimony.__main__.load_submission', return_value=submission), \
                  patch('parsimony.__main__.analyze_submission', side_effect=analyze):
                 main()
-            rows = [json.loads(line) for line in output.read_text().splitlines()]
+            rows = [json.loads(line) for line in storage.read_text(output).splitlines()]
             self.assertEqual([(r['task_id'], r['analysis_status']) for r in rows], [('a', 'ok'), ('b', 'ok')])
 
     def test_resume_preserves_retry_evidence_on_load_or_binding_failure(self):
@@ -83,7 +84,7 @@ class ResumeTests(unittest.TestCase):
                          patch('parsimony.__main__.analyze_submission') as analyze, self.assertRaises(SystemExit):
                         main()
                     analyze.assert_not_called()
-                    self.assertEqual(output.read_text(), payload)
+                    self.assertEqual(storage.read_text(output), payload)
 
     def test_resume_rejects_other_analyzer_source(self):
         with tempfile.TemporaryDirectory() as temp:

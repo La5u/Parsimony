@@ -37,6 +37,7 @@ Runs use the tasks, scripts, measurement and grading of [self-runs](examples/sel
 ## Rules for changes
 
 - Published data is frozen: never edit records in `examples/`. Files in a `release-assets.json` or board population manifest are checksummed, including READMEs. Measurement changes need a new analyzer version and a fresh, separately labelled measurement.
+- Data files over 100 KB are committed gzipped (`name.jsonl.gz`, written with `parsimony.storage.compress` for reproducible bytes). Commands still take the plain name and fall back to the `.gz` file; checksums are always of the decompressed bytes. `tests/test_storage.py` rejects large plain data.
 - Unknown outcomes, missing patches and unparseable files stay unknown; never record them as zeros or failures. Errors are never zero.
 - Never pool units across languages, benchmarks or analyzer versions.
 - Run `scripts/check.sh` before opening a pull request.

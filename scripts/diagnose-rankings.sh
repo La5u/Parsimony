@@ -21,30 +21,30 @@ report() {
 }
 for lang in python javascript typescript; do
   E=examples/deepswe-$lang
-  report deepswe-$lang "$E/score-panel.json" "$E/"*.jsonl
+  report deepswe-$lang "$E/score-panel.json" "$E/"*.jsonl*
 done
 if [ "$OFFLINE" = 0 ]; then
   GO=$(mktemp -d)
   python examples/benchmark-discovery/fetch-go-v2-release.py --output "$GO"
   # Same Go population as the website: release 1.0 runs sit beside the checksum-bound asset.
-  cp examples/deepswe-go-v2/release-1.0/*.jsonl "$GO/"
-  report deepswe-go "$GO/score-panel.json" "$GO/"*.jsonl
+  cp examples/deepswe-go-v2/release-1.0/*.jsonl* "$GO/"
+  report deepswe-go "$GO/score-panel.json" "$GO/"*.jsonl*
 else
   printf '%s\n' 'Offline diagnostics: skipping DeepSWE Go; existing report copies are left unchanged.' >&2
 fi
 E=examples/mini-swe-agent-500
-report verified "$E/score-panel.json" "$E/"*.jsonl
+report verified "$E/score-panel.json" "$E/"*.jsonl*
 E=examples/live-python
 report live-python "$E/score-panel.json" "$E/gpt-5.6-sol.jsonl" "$E/claude-opus-4.8.jsonl" "$E/gpt-5.5-agav.jsonl"
 for lang in javascript typescript go; do
   E=examples/live-$lang
-  report live-$lang "$E/score-panel.json" "$E/"*-*.jsonl
+  report live-$lang "$E/score-panel.json" "$E/"*-*.jsonl*
 done
 E=examples/sweeper-php
-report sweeper-php "$E/score-panel.json" "$E/"sweeper-*.jsonl
+report sweeper-php "$E/score-panel.json" "$E/"sweeper-*.jsonl*
 E=examples/polybench-python
-report polybench-python "$E/score-panel.json" "$E/"polybench-*.jsonl
+report polybench-python "$E/score-panel.json" "$E/"polybench-*.jsonl*
 for lang in python javascript typescript go; do
   E=examples/hlb-deepswe-$lang
-  report hlb-deepswe-$lang "$E/score-panel.json" "$E/"*_*.jsonl
+  report hlb-deepswe-$lang "$E/score-panel.json" "$E/"*_*.jsonl*
 done

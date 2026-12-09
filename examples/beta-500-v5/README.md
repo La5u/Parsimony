@@ -9,8 +9,8 @@
 - GitHub experiments revision `40f164d5b8f1d249bf95a6df8b74b577fd8e519d` (same as v3 and v4). S3 patches are not versioned by this ref; each record carries its patch SHA256 and URL.
 - SHA256 of the files in this directory:
   - [Population manifest](population.json): `980086d2999b858d628661d629238830540df26b54cb143f0e3eb21087d6f231`
-  - [Opus results](opus46-results.jsonl): `b292d724fb44273728c91339f9fcb71d0a18ca7c0317f05e92b3f5aa6b56a1af`
-  - [Sonnet results](sonnet45-results.jsonl): `bcbff35c6a6195578761779126cb0880bce8b71d510a7ffeca0b7b954b11f964`
+  - [Opus results](opus46-results.jsonl.gz): `b292d724fb44273728c91339f9fcb71d0a18ca7c0317f05e92b3f5aa6b56a1af`
+  - [Sonnet results](sonnet45-results.jsonl.gz): `bcbff35c6a6195578761779126cb0880bce8b71d510a7ffeca0b7b954b11f964`
   - [coverage.json](coverage.json): `cfcb3259df7c7e3451bf5ee6913162c0d6aebf8f20745fd3a952fe6d13023cb7`
 
 On a checkout of the pinned analyzer commit:

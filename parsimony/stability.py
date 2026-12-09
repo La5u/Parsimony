@@ -18,6 +18,7 @@ from .benchmark import read_jsonl
 from .scoring import (UNCALIBRATED, metrics, out_of_scope, percentile, quantile, require, require_measurement_track, score_records,
                       task_score, unique)
 from .deepswe import display_name
+from . import storage
 
 PREFIX = re.compile(r'^\d{8}_mini-v[\d.]+[_-]')
 NAMES = {'claude-4-6-opus': 'Claude Opus 4.6', 'claude-4-5-sonnet-high': 'Claude Sonnet 4.5',
@@ -536,17 +537,17 @@ def main():
     parser.add_argument('--report', help='Markdown report path (default: OUTPUT with .md suffix)')
     args = parser.parse_args()
     try:
-        raw = Path(args.panel).read_bytes()
+        raw = storage.read_bytes(args.panel)
         records = [r for path in args.records for r in read_jsonl(path)]
         result = analyze(json.loads(raw), records, args.draws, args.seed)
         result['panel_sha256'] = hashlib.sha256(raw).hexdigest()
         output = Path(args.output)
-        output.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
+        storage.write_text(output, json.dumps(result, indent=1, allow_nan=False) + '\n')
         folders = {str(Path(p).parent) for p in args.records}
         shown = args.records
         if len(folders) == 1:
             folder = Path(next(iter(folders)))
-            if sorted(map(str, folder.glob('*.jsonl'))) == sorted(map(str, map(Path, args.records))):
+            if sorted(map(str, folder.glob('*.jsonl*'))) == sorted(map(str, map(Path, args.records))):
                 shown = [str(folder / '*.jsonl')]
         command = ' '.join(['python -m parsimony.stability', args.panel, *shown,
                             *(['--draws', str(args.draws)] if args.draws != 2000 else []),

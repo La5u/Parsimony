@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from parsimony import benchmark
+from parsimony import storage
 
 SPEC = importlib.util.spec_from_file_location(
     'gemini_verified', Path(__file__).resolve().parents[1] /
@@ -69,10 +70,10 @@ class GeminiVerifiedTests(unittest.TestCase):
         return submission, evidence
 
     def rebind(self, name, mutate):
-        value = json.loads((self.root / name).read_bytes())
+        value = json.loads(storage.read_bytes((self.root / name)))
         mutate(value)
         (self.root / name).write_bytes(gemini.encode(value))
-        payloads = {f: (self.root / f).read_bytes() for f in gemini.FILES}
+        payloads = {f: storage.read_bytes((self.root / f)) for f in gemini.FILES}
         (self.root / 'manifest.json').write_bytes(gemini.encode(gemini.manifest_for(payloads, 'c' * 64)))
 
     def test_inventory_full_population_and_every_separate_patch_hash(self):
@@ -164,7 +165,7 @@ class GeminiVerifiedTests(unittest.TestCase):
     def test_manifest_rejects_modified_or_missing_bound_files(self):
         self.bound_files()
         for name in gemini.FILES:
-            raw = (self.root / name).read_bytes()
+            raw = storage.read_bytes((self.root / name))
             (self.root / name).write_bytes(raw + b' ')
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'binding'):
                 gemini.load_bound(self.root)
@@ -175,7 +176,7 @@ class GeminiVerifiedTests(unittest.TestCase):
 
     def test_manifest_identity_and_file_map_are_exact(self):
         self.bound_files()
-        original = json.loads((self.root / 'manifest.json').read_bytes())
+        original = json.loads(storage.read_bytes((self.root / 'manifest.json')))
         for key in ('submission_revision', 'artifact_revision', 'required_analyzer_commit',
                     'required_python_version', 'dataset_metadata_source', 'files'):
             changed = dict(original, **{key: 'wrong'})
@@ -267,7 +268,7 @@ class GeminiVerifiedTests(unittest.TestCase):
                 patch.object(benchmark, 'measure', return_value={'churn': 0}), \
                 patch.object(benchmark, 'analyze_submission', new=recorded_analysis):
             gemini.measure_worker(self.root, checkout, workers=2)
-        records = [json.loads(line) for line in (self.root / 'measurements.jsonl').read_bytes().splitlines()]
+        records = [json.loads(line) for line in storage.read_bytes((self.root / 'measurements.jsonl')).splitlines()]
         self.assertEqual([r['task_id'] for r in records], self.ids)
         self.assertEqual(Counter(r['evaluation_result'] for r in records),
                          {'resolved': 359, 'failed': 82, 'no_generation': 59})

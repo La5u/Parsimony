@@ -241,4 +241,4 @@ Difference in mean score split by outcome (a/b), and the tasks that move it most
 python -m parsimony.stability examples/deepswe-go/score-panel.json examples/deepswe-go/*.jsonl --output examples/deepswe-go/sensitivity.json
 ```
 
-All numbers are in [sensitivity.json](sensitivity.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [sensitivity.json](sensitivity.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

@@ -3,7 +3,7 @@
 The JavaScript tasks of the [harness comparison](../hlb-deepswe/README.md): GLM-5.3 Flash and DeepSeek V4.1 Flash at low and high effort, and Ripple-65B Preview, each in thirteen coding-agent harnesses, from Joel Niklaus's Harness Leaderboard (v0.1.11). Method, sources, caveats and reproduction are in that README; this folder is the JavaScript board ([page](../../site/harnesses-javascript.html)). Only 5 tasks, so the order is rough and there are few 95% ranges.
 
 - Dataset (items with reference solutions) SHA256 `0d7e1fbbef85f316e0a2b398833fd5f63fd8f17a281c8856b6e8e439afcdd80f`; analyzer `0.11.0-beta`, commit `635dfc1`, Python 3.14.8.
-- SHA256: [population.json](population.json) `2622bcca…`, [score-panel.json](score-panel.json) `6f1a0dc8…`, [scores.json](scores.json) `7c0b6b44…`, [coverage.json](coverage.json) `84df7c0b…`, [sensitivity.json](sensitivity.json) `f9c4579e…`.
+- SHA256: [population.json](population.json) `2622bcca…`, [score-panel.json](score-panel.json.gz) `6f1a0dc8…`, [scores.json](scores.json.gz) `7c0b6b44…`, [coverage.json](coverage.json.gz) `84df7c0b…`, [sensitivity.json](sensitivity.json.gz) `f9c4579e…`.
 
 ## Ranking (same tasks)
 

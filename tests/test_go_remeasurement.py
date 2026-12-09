@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from parsimony.artifacts import Cache
+from parsimony import storage
 
 PATH = Path(__file__).resolve().parents[1] / 'examples/benchmark-discovery/remeasure-go.py'
 spec = importlib.util.spec_from_file_location('go_remeasurement', PATH)
@@ -40,7 +41,7 @@ class GoReleaseDownloadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual(fetch.unpack(raw, manifest, directory), 1)
             self.assertEqual(fetch.unpack(raw, manifest, directory), 1)
-            self.assertEqual((Path(directory) / 'model.jsonl').read_bytes(), b'{}\n')
+            self.assertEqual(storage.read_bytes((Path(directory) / 'model.jsonl')), b'{}\n')
             with self.assertRaisesRegex(ValueError, 'archive checksum'):
                 fetch.unpack(raw + b'x', manifest, directory)
 
@@ -63,7 +64,7 @@ class GoReleaseDownloadTests(unittest.TestCase):
             target.write_bytes(b'other')
             with self.assertRaisesRegex(ValueError, 'existing file differs'):
                 fetch.unpack(raw, manifest, directory)
-            self.assertEqual(target.read_bytes(), b'other')
+            self.assertEqual(storage.read_bytes(target), b'other')
             self.assertFalse((Path(directory) / 'new.json').exists())
 
 
@@ -72,14 +73,14 @@ class GoRemeasurementTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'release/record.json'
             driver.dump(path, {'n': 1})
-            original = path.read_bytes()
+            original = storage.read_bytes(path)
             driver.dump(path, {'n': 1})
             with self.assertRaisesRegex(ValueError, 'refusing changed'):
                 driver.dump(path, {'n': 2})
-            self.assertEqual(path.read_bytes(), original)
+            self.assertEqual(storage.read_bytes(path), original)
             with self.assertRaises(ValueError):
                 driver.dump(path, {'n': float('nan')})
-            self.assertEqual(path.read_bytes(), original)
+            self.assertEqual(storage.read_bytes(path), original)
 
     def test_offline_cache_checks_hash_and_size_without_fetch(self):
         with tempfile.TemporaryDirectory() as directory:

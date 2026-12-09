@@ -18,6 +18,7 @@ from .analysis import implementation, measure
 from .artifacts import Cache
 from .benchmark import ANALYZER_VERSION, FetchError, analyzer_identity, base_source, read_jsonl
 from .languages import track
+from . import storage
 
 TASK_DATASET = 'zlab-princeton/SWEeper-Bench'
 TASK_REVISION = '0a4c5e2ec653b11bc0d99497a49635d3a56d3fa9'
@@ -42,7 +43,7 @@ def repository(value):
 
 
 def build_dataset(tasks_path, ref_files, *, expected_sha256=TASK_SHA256):
-    raw = Path(tasks_path).read_bytes()
+    raw = storage.read_bytes(tasks_path)
     digest = sha256(raw)
     if digest != expected_sha256:
         raise ValueError('task dataset SHA256 mismatch')
@@ -79,7 +80,7 @@ def build_dataset(tasks_path, ref_files, *, expected_sha256=TASK_SHA256):
 
 
 def read_runs(path):
-    raw = Path(path).read_bytes()
+    raw = storage.read_bytes(path)
     reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
     required = {'run_id', 'task_id', 'repo', 'base_commit', 'model', 'harness', 'effort',
                 'type', 'overall', 'patch_sha256', 'hf_url'}

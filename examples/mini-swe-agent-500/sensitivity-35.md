@@ -279,4 +279,4 @@ Diagnostic on tasks where both models have calibrated point scores, split by out
 python -m parsimony.stability examples/mini-swe-agent-500/score-panel.json examples/mini-swe-agent-500/*.jsonl --output examples/mini-swe-agent-500/sensitivity-35.json
 ```
 
-All numbers are in [sensitivity-35.json](sensitivity-35.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [sensitivity-35.json](sensitivity-35.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

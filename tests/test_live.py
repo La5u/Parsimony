@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 from parsimony.live import analyze_run, fetch_hf_rows, import_run, main, _predictions, _result_categories
+from parsimony import storage
 
 REV = 'a' * 40
 HF_REV = 'b' * 40
@@ -761,14 +762,14 @@ class LiveJSONLayoutTests(unittest.TestCase):
                     '--output', output, '--agent', 'cli-agent', '--model', 'cli-model', '--language', 'python']
             with patch.object(sys, 'argv', argv), patch('parsimony.live.Cache', return_value=cache), patch('builtins.print'):
                 main()
-            self.assertEqual(json.loads(Path(output).read_text())['agent'], 'cli-agent')
+            self.assertEqual(json.loads(storage.read_text(Path(output)))['agent'], 'cli-agent')
             with patch.object(sys, 'argv', argv + ['--review-manifest', review, '--records-output', records]), \
                  patch('parsimony.live.Cache', return_value=cache), patch('builtins.print'), \
                  patch('parsimony.benchmark.measure', return_value={'mode': 'full_file'}):
                 main()
-            normalized = json.loads(Path(output).read_text())
-            self.assertEqual(normalized['reviewed_manifest']['manifest_sha256'], hashlib.sha256(Path(review).read_bytes()).hexdigest())
-            rows = [json.loads(line) for line in Path(records).read_text().splitlines()]
+            normalized = json.loads(storage.read_text(Path(output)))
+            self.assertEqual(normalized['reviewed_manifest']['manifest_sha256'], hashlib.sha256(storage.read_bytes(Path(review))).hexdigest())
+            rows = [json.loads(line) for line in storage.read_text(Path(records)).splitlines()]
             self.assertEqual(len(rows), 3)
             self.assertTrue(all(r['agent'] == 'cli-agent' and r['provenance']['model'] == 'cli-model' for r in rows))
             self.assertTrue(all(r['provenance']['dataset'] == run['dataset'] for r in rows))

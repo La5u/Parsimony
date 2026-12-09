@@ -158,4 +158,4 @@ Diagnostic on tasks where both models have calibrated point scores, split by out
 python -m parsimony.stability examples/live-python/score-panel.json examples/live-python/deepseek-v4.1-flash.jsonl examples/live-python/gpt-5.6-sol.jsonl examples/live-python/claude-opus-4.8.jsonl examples/live-python/gpt-5.5-agav.jsonl examples/live-python/claude-opus-5.5-xhigh.jsonl --output examples/live-python/stability.json
 ```
 
-All numbers are in [stability.json](stability.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [stability.json](stability.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

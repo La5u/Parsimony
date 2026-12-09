@@ -165,4 +165,4 @@ Diagnostic on tasks where both models have calibrated point scores, split by out
 python -m parsimony.stability /home/lasu/coding/parsimony/examples/multilingual-php/score-panel.json /home/lasu/coding/parsimony/examples/multilingual-php/*.jsonl --output /home/lasu/coding/parsimony/examples/multilingual-php/stability.json
 ```
 
-All numbers are in [stability.json](stability.json). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.
+All numbers are in [stability.json](stability.json.gz). The analysis is conditional on this cohort and task population; the panel is built from the same models it ranks.

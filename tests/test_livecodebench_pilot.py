@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from parsimony.analysis import END_BLOCK, unit_lines, without_docstrings, unit_labels
+from parsimony import storage
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'examples/benchmark-discovery/measure-livecodebench.py'
 spec = importlib.util.spec_from_file_location('livecodebench_pilot', SCRIPT)
@@ -26,10 +27,10 @@ def manifest_for(source, ids, models=('Model',)):
     return dict(revision='a' * 40, population_size=len(ids), task_ids=ids,
                 membership_sha256=pilot.membership_hash(ids),
                 source_bindings=[dict(model=model, filename='Scenario.codegeneration_1_0.2_eval_all.json',
-                                      sha256=pilot.digest(source.read_bytes()),
-                                      export_population_size=len(json.loads(source.read_bytes())),
+                                      sha256=pilot.digest(storage.read_bytes(source)),
+                                      export_population_size=len(json.loads(storage.read_bytes(source))),
                                       export_membership_sha256=pilot.membership_hash(
-                                          r['question_id'] for r in json.loads(source.read_bytes())))
+                                          r['question_id'] for r in json.loads(storage.read_bytes(source))))
                                  for model in models])
 
 
@@ -93,15 +94,15 @@ class PilotTests(unittest.TestCase):
             source, output = Path(tmp) / 'input', Path(tmp) / 'output'
             source.write_text(json.dumps([record('b'), record('a', ['secret_name=7'], [False])]))
             manifest = manifest_for(source, ['a', 'b'])
-            with patch.object(pilot, 'analyzer_identity', return_value={'script_sha256': pilot.digest(SCRIPT.read_bytes())}), \
+            with patch.object(pilot, 'analyzer_identity', return_value={'script_sha256': pilot.digest(storage.read_bytes(SCRIPT))}), \
                     patch.object(pilot, 'load_manifest', return_value=(manifest, 'manifest hash')):
                 pilot.main(['--export', f'Model=Scenario.codegeneration_1_0.2_eval_all.json={source}',
                             '--output-dir', str(output), '--source-revision', 'a' * 40])
-            meta = json.loads((output / 'Model.metadata.json').read_text())
-            rows = (output / 'Model.rows.jsonl').read_bytes()
+            meta = json.loads(storage.read_text((output / 'Model.metadata.json')))
+            rows = storage.read_bytes((output / 'Model.rows.jsonl'))
             self.assertEqual(meta['population_manifest_sha256'], 'manifest hash')
             self.assertEqual(meta['rows_sha256'], pilot.digest(rows))
-            self.assertEqual(meta['input_artifact_sha256'], pilot.digest(source.read_bytes()))
+            self.assertEqual(meta['input_artifact_sha256'], pilot.digest(storage.read_bytes(source)))
             self.assertEqual(meta['full_task_membership_sha256'], pilot.membership_hash(['a', 'b']))
             self.assertEqual(pilot.membership_hash(['b', 'a']), pilot.membership_hash(['a', 'b']))
             self.assertNotEqual(pilot.membership_hash(['a']), pilot.membership_hash(['a', 'b']))
@@ -170,7 +171,7 @@ class PilotTests(unittest.TestCase):
             path = Path(tmp) / 'manifest'
             path.write_text(json.dumps(manifest))
             with patch.object(pilot, 'POPULATION_MANIFEST', path):
-                self.assertEqual(pilot.load_manifest()[1], pilot.digest(path.read_bytes()))
+                self.assertEqual(pilot.load_manifest()[1], pilot.digest(storage.read_bytes(path)))
                 for key, value in (('population_size', 2), ('membership_sha256', 'bad'),
                                    ('task_ids', ['a', 'a'])):
                     bad = dict(manifest, **{key: value})
@@ -181,7 +182,7 @@ class PilotTests(unittest.TestCase):
     def test_manifest_must_be_tracked_and_equal_head(self):
         for response, message in ((pilot.subprocess.CalledProcessError(1, 'git'), 'git tracked'),
                                   (b'not manifest', 'byte-equal')):
-            responses = ['', 'script', SCRIPT.read_bytes(), response]
+            responses = ['', 'script', storage.read_bytes(SCRIPT), response]
             if isinstance(response, bytes):
                 responses.insert(3, 'manifest')
             with self.subTest(message=message), patch.object(pilot.sys, 'version_info', (3, 14, 7)), \
@@ -213,11 +214,11 @@ class PilotTests(unittest.TestCase):
                     patch.object(pilot, 'load_manifest', return_value=(manifest, 'hash')):
                 pilot.main(['--export', f'{model}=Scenario.codegeneration_1_0.2_eval_all.json={source}',
                             '--output-dir', str(output), '--source-revision', 'a' * 40])
-            rows = [json.loads(line) for line in (output / f'{model}.rows.jsonl').read_text().splitlines()]
+            rows = [json.loads(line) for line in storage.read_text((output / f'{model}.rows.jsonl')).splitlines()]
             self.assertEqual([r['status'] for r in rows], ['missing_code_list', 'missing_task'])
             self.assertEqual([r['upstream_solved'] for r in rows], [True, None])
             self.assertTrue(all(r['code_sha256'] is None and r['net_units'] is None for r in rows))
-            meta = json.loads((output / f'{model}.metadata.json').read_text())
+            meta = json.loads(storage.read_text((output / f'{model}.metadata.json')))
             self.assertIn('/Model%20%28High%29/', meta['source_url'])
             summary = meta['summary']
             self.assertEqual(summary['source_export_population'], 1)
@@ -261,10 +262,10 @@ class PilotTests(unittest.TestCase):
             with patch.object(pilot, 'analyzer_identity', return_value={}), \
                     patch.object(pilot, 'load_manifest', return_value=(manifest, 'hash')):
                 pilot.main(args + ['--output-dir', str(output), '--source-revision', 'a' * 40])
-            self.assertEqual(list(json.loads((output / 'summary.json').read_text()).values()), [summary] * 6)
+            self.assertEqual(list(json.loads(storage.read_text((output / 'summary.json'))).values()), [summary] * 6)
 
     def test_versioned_real_manifest_preserves_initial_snapshot(self):
-        original = json.loads((SCRIPT.parents[1] / 'livecodebench-pilot/population.json').read_text())
+        original = json.loads(storage.read_text((SCRIPT.parents[1] / 'livecodebench-pilot/population.json')))
         expanded, _ = pilot.load_manifest()
         self.assertEqual(expanded['task_ids'], original['task_ids'])
         self.assertEqual(expanded['population_size'], 1055)

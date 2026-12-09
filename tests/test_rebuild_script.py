@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from parsimony import storage
 
 
 @unittest.skipUnless(shutil.which('bash'), 'requires bash')
@@ -38,10 +39,10 @@ class RebuildScriptTests(unittest.TestCase):
                     self.assertIn('existing copies are left unchanged', result.stderr)
                     for page in skipped:
                         if existing:
-                            self.assertEqual(page.read_text(), 'keep this published page\n')
+                            self.assertEqual(storage.read_text(page), 'keep this published page\n')
                         else:
                             self.assertFalse(page.exists())
-                    commands = calls.read_text()
+                    commands = storage.read_text(calls)
                     self.assertNotIn('fetch-go-v2-release.py', commands)
                     # Only the DeepSWE combined page (which needs Go) is skipped; SWE-Milestone merges local boards.
                     self.assertNotIn('--merge python=examples/deepswe-python', commands)
