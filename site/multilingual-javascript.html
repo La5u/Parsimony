@@ -785,15 +785,16 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     $('report-number').href = issue('number-looks-wrong.yml', selected ? {board, task: selected[0]} : {board});
   }
   feedbackLinks();
+  // Brand colors where the brand has one; black-and-white brands get a gray or an otherwise unused color.
   const companyColors = {
-    'Anthropic': '#d97757', 'OpenAI': '#000000', 'Google': '#34a853', 'DeepSeek': '#2756bd',
-    'Alibaba': '#e59215', 'xAI': '#8b5cf6', 'Z.ai': '#c94eaf', 'Moonshot AI': '#00a6b2',
-    'MiniMax': '#dc5263', 'Meta': '#6366f1', 'Mistral AI': '#b18a00', 'Xiaomi': '#ff6900', 'Other': '#64748b',
+    'Anthropic': '#d97757', 'OpenAI': '#000000', 'Google': '#34a853', 'DeepSeek': '#4d6bfe',
+    'Alibaba': '#615ced', 'xAI': '#525252', 'Z.ai': '#c94eaf', 'Moonshot AI': '#00a6b2',
+    'MiniMax': '#dc5263', 'Meta': '#0866ff', 'Mistral AI': '#fa520f', 'Xiaomi': '#ff6900', 'Other': '#64748b',
     // Harness comparison boards color by harness (color_group) instead of the model's company.
-    'Claude Code': '#d97757', 'Codex': '#000000', 'Qwen Code': '#e6b800', 'Kimi Code': '#00a6b2',
-    'pi': '#34a853', 'oh-my-pi': '#93c47d', 'OpenCode': '#2756bd', 'Hermes': '#8b5cf6', 'mini-SWE-agent': '#dc2626', 'OpenClaw': '#7c4a1e',
-    'DeepSeek Harness': '#0ea5e9', 'Grok Build': '#737373', 'fx': '#db2777',
-    'Antigravity': '#16a34a', 'Mistral Vibe': '#f97316', 'Reasonix': '#4f46e5', 'ZCode': '#c94eaf'
+    'Claude Code': '#d97757', 'Codex': '#000000', 'Qwen Code': '#615ced', 'Kimi Code': '#00a6b2',
+    'pi': '#34a853', 'oh-my-pi': '#93c47d', 'OpenCode': '#525252', 'Hermes': '#0f766e', 'mini-SWE-agent': '#7c4a1e', 'OpenClaw': '#e5484d',
+    'DeepSeek Harness': '#4d6bfe', 'Grok Build': '#a3a3a3', 'fx': '#db2777', 'Antigravity': '#16a34a', 'Mistral Vibe': '#fa520f',
+    'Reasonix': '#1e3a8a', 'ZCode': '#c94eaf', 'Cline': '#84cc16', 'Copilot CLI': '#8534f3', 'OpenHands SDK': '#f5c400'
   };
   const companyColor = company => companyColors[company] || companyColors.Other;
   const groupOf = m => m.color_group || m.company || 'Other';
@@ -1210,8 +1211,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       if (changed) excludedAxes.push(axis);
       const low = Math.min(...values), high = Math.max(...values);
       // Solved spans the 5% steps around the models shown, not an empty 0% or an unreached 100%.
-      if (key === 'resolve_rate') return [Math.max(0, (Math.ceil(low / 5) - 1) * 5), Math.min(100, (Math.floor(high / 5) + 1) * 5)];
-      const padding = high > low ? (high - low) * (grouped ? 0.15 : 0.05) : Math.max(Math.abs(low) * 0.05, 1);
+      if (key === 'resolve_rate' && !grouped) return [Math.max(0, (Math.ceil(low / 5) - 1) * 5), Math.min(100, (Math.floor(high / 5) + 1) * 5)];
+      const padding = high > low ? (high - low) * (grouped ? 0.04 : 0.05) : Math.max(Math.abs(low) * 0.05, 1);
       return [low - padding, high + padding];
     }
     const [xmin, xmax] = extent('x', axes.x), [ymin, ymax] = extent('y', axes.y);

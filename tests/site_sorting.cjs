@@ -147,7 +147,7 @@ assert.match(html, /#graph \.point-label \{ position: absolute; font: 400 8px/);
 assert.match(html, /#graph circle \{ stroke: none/);
 assert.match(html, /circle:focus-visible \{ outline: 2px solid #000; outline-offset: 4px/);
 assert.match(html, /white-space: pre-line/);
-for (const [company, color] of Object.entries({OpenAI: '#000000', xAI: '#8b5cf6', Google: '#34a853', Anthropic: '#d97757', DeepSeek: '#2756bd'})) assert(html.includes(`'${company}': '${color}'`));
+for (const [company, color] of Object.entries({OpenAI: '#000000', xAI: '#525252', Google: '#34a853', Anthropic: '#d97757', DeepSeek: '#4d6bfe'})) assert(html.includes(`'${company}': '${color}'`));
 assert.match(html, /#graph text \{ fill: #000;/);
 assert.doesNotMatch(html, /best-label|class="leader"|Smaller footprint, more solved|Better on both axes|const candidates|const boxes/);
 assert.match(html, /transform: translate\(10px,-50%\); line-height: 10px/);
