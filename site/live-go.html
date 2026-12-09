@@ -82,8 +82,10 @@ body { overflow-x: clip; }
 #graph .tick { fill: #000; font: 12px system-ui, sans-serif; }
 #graph circle { stroke: none; cursor: pointer; }
 #graph .older { fill-opacity: 0.70; }
-#graph svg.grouped circle.all-point { fill-opacity: 0.35; transition: fill-opacity 0.15s, opacity 0.15s; }
-#graph svg.grouped circle.all-point.lit { fill-opacity: 1; }
+#graph svg.grouped circle.all-point { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+#graph svg.grouped circle.all-point.lit { opacity: 1; pointer-events: auto; }
+#graph .point-label.setup-label { visibility: hidden; }
+#graph .point-label.setup-label.lit { visibility: visible; }
 #graph circle.hub { cursor: pointer; }
 #graph .point-label.hub-label { font-weight: 600; font-size: 10px; line-height: 12px; }
 #graph .point-label { position: absolute; font: 400 8px system-ui, sans-serif; color: #000; white-space: nowrap; pointer-events: none; transform: translate(10px,-50%); line-height: 10px; }
@@ -120,8 +122,9 @@ body { overflow-x: clip; }
 #weight-filter { width: auto; max-width: 12em; }
 #company-legend button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
 #company-legend button { font: inherit; color: inherit; }
-#model-filter-row { margin: 8px 0 0; }
-#model-filter { width: auto; padding: 3px 6px; }
+#group-by-row { margin: 8px 0 0; }
+#group-by-row button { padding: 2px 9px; font-size: 0.85rem; }
+#group-by-row button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
 #company-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--muted); }
 .company-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 .company-swatch.fade-swatch { background: #777; }
@@ -228,7 +231,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   <p class="small" id="ratio-note" hidden></p>
   <p class="small muted" id="graph-legend"></p>
   <div class="small" id="company-legend" aria-label="Colors"></div>
-  <p class="small" id="model-filter-row" hidden><label for="model-filter">Show setups of</label> <select id="model-filter"><option value="">all models</option></select></p>
+  <p class="small" id="group-by-row" hidden>Average by <button type="button" data-by="harness" aria-pressed="true">Harness</button> <button type="button" data-by="model" aria-pressed="false">Model</button></p>
   <div id="graph" aria-label="Comparison of selected metrics per model"></div>
   <p class="small" id="export-controls"><button type="button" id="export-png">Download chart (PNG)</button> <button type="button" id="copy-png" hidden>Copy image</button> <span class="muted" id="export-status" role="status" aria-live="polite"></span></p>
   <div class="small" id="graph-tooltip" role="tooltip" hidden></div>
@@ -801,6 +804,17 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   };
   const companyColor = company => companyColors[company] || companyColors.Other;
   const groupOf = m => m.color_group || m.company || 'Other';
+  // Harness boards can average by model instead: the chart then groups and colors setups by model (the table keeps harnesses).
+  let byModel = false;
+  const chartGroupOf = m => byModel && m.color_group && m.short_name ? m.short_name : groupOf(m);
+  {
+    const spare = ['#e5484d', '#16a34a', '#f59e0b', '#0f766e'], lighten = c => '#' + [1, 3, 5].map(i => Math.round((parseInt(c.slice(i, i + 2), 16) + 255) / 2).toString(16).padStart(2, '0')).join('');
+    let k = 0;
+    for (const m of data.models) if (m.color_group && m.short_name && !companyColors[m.short_name]) {
+      const base = m.company && m.company !== 'Other' && companyColors[m.company] ? companyColors[m.company] : spare[k++ % spare.length];
+      companyColors[m.short_name] = /\blow$/.test(m.short_name) ? lighten(base) : base;  // low effort: lighter shade of the same color
+    }
+  }
   // Logos (LobeHub icons, MIT; parsimony/icons.json), white on the group's color, in the legend, bars and table; chart points stay plain dots.
   const icons = data.icons || {};
   const hasIcons = Object.keys(icons).length > 0;
@@ -1088,20 +1102,19 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   }
   const hiddenGroups = new Set();
   try { for (const group of JSON.parse(window.sessionStorage?.getItem('hidden-groups') || '[]')) hiddenGroups.add(group); } catch (e) {}
-  // Harness boards: optionally show one model's setups only (one dot per harness), to compare harnesses directly.
-  let modelFilter = '';
-  const modelShown = m => !modelFilter || !m.color_group || m.short_name === modelFilter;
-  const groupVisible = m => !hiddenGroups.has(groupOf(m)) && modelShown(m);
-  {
-    const names = [...new Set(data.models.filter(m => m.color_group && m.short_name).map(m => m.short_name))].sort();
-    if (names.length > 1) {
-      $('model-filter').insertAdjacentHTML('beforeend', names.map(n => `<option>${esc(n)}</option>`).join(''));
-      $('model-filter-row').hidden = false;
-      $('model-filter').addEventListener('change', event => { modelFilter = event.target.value; renderGraph(); });
-    }
+  const groupVisible = m => !hiddenGroups.has(chartGroupOf(m));
+  if (data.models.some(m => m.color_group && m.short_name)) {
+    $('group-by-row').hidden = false;
+    $('group-by-row').addEventListener('click', event => {
+      const button = event.target.closest?.('button[data-by]');
+      if (!button) return;
+      byModel = button.dataset.by === 'model';
+      for (const b of $('group-by-row').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      renderGraph();
+    });
   }
   function renderCompanyLegend(models, extra = '') {
-    const groups = [...new Set(models.map(groupOf))].sort((a, b) => a.localeCompare(b));
+    const groups = [...new Set(models.map(chartGroupOf))].sort((a, b) => a.localeCompare(b));
     $('company-legend').innerHTML = groups.map(group => `<button type="button" data-group="${esc(group)}" aria-pressed="${!hiddenGroups.has(group)}">${badge(group)}${esc(group)}</button>`).join('')
       + (hiddenGroups.size ? '<button type="button" data-reset-groups>Show all</button>' : '') + extra;
   }
@@ -1155,8 +1168,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     $('graph').innerHTML = `<div class="bars" role="list" aria-label="${esc(metric)} per model, ${footprint ? 'smallest' : 'largest'} first">` + rows.map((r, k) =>
       (k === firstSelfRun ? `<div class="bar-group" role="presentation">${runsLabel}: ${selfRunTasks} tasks only, so not comparable with the bars above</div>` : '') +
       `<div class="bar-row${r.latest ? '' : ' older'}${r.selfRun ? ' self-run' : ''}" role="listitem" tabindex="0" data-bar="${k}" aria-label="${esc(note(r).replace(/\n/g, '; '))}">` +
-      `<span class="bar-name">${hasIcons ? badge(groupOf(r.m)) : ''}${esc(barName(r.m))}</span>` +
-      `<span class="bar-track">${lo < 0 ? `<span class="bar-zero" style="left:${pct(0)}%"></span>` : ''}<span class="bar" style="left:${pct(Math.min(0, r.v))}%;width:${Math.abs(r.v) / span * 100}%;background:${companyColor(groupOf(r.m))}"></span></span>` +
+      `<span class="bar-name">${hasIcons ? badge(chartGroupOf(r.m)) : ''}${esc(barName(r.m))}</span>` +
+      `<span class="bar-track">${lo < 0 ? `<span class="bar-zero" style="left:${pct(0)}%"></span>` : ''}<span class="bar" style="left:${pct(Math.min(0, r.v))}%;width:${Math.abs(r.v) / span * 100}%;background:${companyColor(chartGroupOf(r.m))}"></span></span>` +
       `<span class="bar-value">${units(r.v)}${percent}</span></div>`).join('') + '</div>';
     document.querySelectorAll('#graph [data-bar]').forEach(row => {
       const show = event => showTooltipAt(row, event, note(rows[Number(row.dataset.bar)]));
@@ -1182,10 +1195,10 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const xLabel = options.find(o => o.key === axes.x).label, yLabel = options.find(o => o.key === axes.y).label;
     const axisFormat = (value, key) => key === 'release_date' ? dateFormat(value) : ratioKeys.includes(key) ? fmt(value, 2) + '×' : fmt(value) + (['resolve_rate', 'coverage'].includes(key) ? '%' : '');
     const shown = data.models.map((m, i) => ({x: metricValue(m, i, axes.x), y: metricValue(m, i, axes.y),
-      name: m.name, company: groupOf(m), count: measuredCount(m), match: m.aa_match, latest: m.latest !== false,
+      name: m.name, company: chartGroupOf(m), count: measuredCount(m), match: m.aa_match, latest: m.latest !== false,
       kind: selected ? ((selected[2][i][6] || selected[2][i][0]) === 'f' ? 'failed' : (selected[2][i][6] || selected[2][i][0]) === 'r' ? 'resolved' : 'unknown') : 'all', i, m}))
       .concat(selected ? [] : activeSelfRun().map(m => ({x: metricValue(m, -1, axes.x), y: metricValue(m, -1, axes.y), name: m.name,
-        company: groupOf(m), count: measuredCount(m), match: m.aa_match, latest: true, kind: 'all', i: -1, m, selfRun: true})))
+        company: chartGroupOf(m), count: measuredCount(m), match: m.aa_match, latest: true, kind: 'all', i: -1, m, selfRun: true})))
       .filter(p => matchesWeight(p.m) && Number.isFinite(p.x) && Number.isFinite(p.y));
     // Hidden older generations don't fit the axes; they are drawn invisibly and shown while their line is hovered.
     const onChart = newestShown(shown);
@@ -1198,7 +1211,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     $('aa-missing').textContent = unmatched ? ` ${unmatched} model${unmatched > 1 ? 's have' : ' has'} no score, so ${unmatched > 1 ? 'they are' : 'it is'} not on this chart.` : '';
     showRatioNote([currentAxes().x, currentAxes().y]);
     renderCompanyLegend(shown.map(p => p.m), fadeLegend(points.some(p => !p.latest && !p.selfRun), points.some(p => p.selfRun))
-      + (hiddenOlder.length ? '<span class="hover-hint">Hover a point for its older generations</span>' : ''));
+      + (hiddenOlder.length ? '<span class="hover-hint">Hover a point for its older generations</span>' : '')
+      + (!selected && data.models.some(m => m.color_group) ? `<span class="hover-hint">Hover a dot for its ${byModel ? 'harnesses' : 'models'}</span>` : ''));
 
     // Narrow screens draw at their real width (text stays 12px) and a taller shape, so points spread out.
     const narrow = $('graph').clientWidth > 0 && $('graph').clientWidth < 600;
@@ -1281,7 +1295,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     // Newest generations are drawn last (on top) at full color; earlier ones are faded.
     const circles = points.map((p, i) => [p, i]).sort((a, b) => a[0].latest - b[0].latest).map(([p, i]) => `<circle data-point="${i}" data-model="${esc(p.name)}" class="${p.kind === 'all' ? 'all-point' : p.kind + '-point'}${p.latest ? '' : ' older'}${p.selfRun ? ' self-run' : ''}${frontier.includes(p) ? '' : ' dominated'}" fill="${companyColor(p.company)}" cx="${p.px}" cy="${p.py}" r="${pointR}" ${p.m && partialOpacity(p.m) ? ` fill-opacity="${partialOpacity(p.m)}"` : ''} tabindex="0" aria-label="${esc(pointLabel(p))}" aria-describedby="graph-tooltip" data-company="${esc(p.company)}"></circle>`).join('')
       + older.map((p, k) => `<circle data-older="${k}" data-line="${esc(p.m.line)}" data-model="${esc(p.name)}" class="${p.kind === 'all' ? 'all-point' : p.kind + '-point'} older" fill="${companyColor(p.company)}" cx="${p.px}" cy="${p.py}" r="${pointR}" aria-hidden="true" data-company="${esc(p.company)}"></circle>`).join('')
-      + hubs.map((h, k) => `<circle class="hub" data-hub="${k}" cx="${h.px}" cy="${h.py}" r="${narrow ? 4 : 5}" fill="${companyColor(h.company)}" tabindex="0" aria-label="${esc(h.company)}: average of ${h.own.length} setups; ${xLabel}: ${axisFormat(h.x, axes.x)}, ${yLabel}: ${axisFormat(h.y, axes.y)}" aria-describedby="graph-tooltip" data-company="${esc(h.company)}"></circle>`).join('');
+      + hubs.map((h, k) => `<circle class="hub" data-hub="${k}" cx="${h.px}" cy="${h.py}" r="${narrow ? 4 : 5}" fill="${companyColor(h.company)}" tabindex="0" aria-label="${esc(h.company)}: average over ${h.own.length} ${byModel ? 'harnesses' : 'models'}; ${xLabel}: ${axisFormat(h.x, axes.x)}, ${yLabel}: ${axisFormat(h.y, axes.y)}" aria-describedby="graph-tooltip" data-company="${esc(h.company)}"></circle>`).join('');
     // All labels share a fixed CSS-pixel offset from the actual point.
     const overlays = [];
     const labelled = grouped ? hubs : points;
@@ -1290,17 +1304,19 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       const text = p.hub ? p.company : (p.m.short_name || shortRelease(p.name)) + (p.offscale ? ' (off-scale)' : '');
       overlays.push(`<span class="point-label${p.hub ? ' hub-label' : ''}${p.latest ? '' : ' older-label'}${p.selfRun ? ' self-run-label' : ''}${p.hub || frontier.includes(p) ? '' : ' dominated'}" data-point="${k}" data-company="${esc(p.company)}" style="left:${p.px / W * 100}%;top:${p.py / H * 100}%">${esc(text)}</span>`);
     });
+    // Harness boards: each setup's label (the model, or in the model view the harness) shows with its average's hover.
+    if (grouped) points.forEach((p, k) => overlays.push(`<span class="point-label setup-label" data-setup="${k}" data-company="${esc(p.company)}" aria-hidden="true" style="left:${p.px / W * 100}%;top:${p.py / H * 100}%">${esc(byModel ? p.m.color_group : p.m.short_name)}</span>`));
     older.forEach((p, k) => overlays.push(`<span class="point-label older-label" data-older="${k}" data-line="${esc(p.m.line)}" data-company="${esc(p.company)}" aria-hidden="true" style="left:${p.px / W * 100}%;top:${p.py / H * 100}%">${esc(p.name)}</span>`));
     const scale = ($('graph').clientWidth || W) / W;
-    // Room below (and on harness boards above) for points drawn beyond the plot; harness outliers are
-    // cut off at a quarter of the chart height past the plot, so they never reach far into the page.
+    // Points drawn beyond the plot: room below on model boards; harness-board setups are cut off a quarter of the chart height past the plot.
     const spill = grouped ? H * 0.25 * scale : Infinity;
     const overflow = Math.min(spill, Math.max(0, ...points.map(p => (p.py + 7 - H) * scale), ...labelled.map(p => (p.py - H) * scale + 5)));
     const overTop = grouped ? Math.min(spill, Math.max(0, ...points.map(p => (7 - p.py) * scale))) : 0;
-    $('graph').style.marginBottom = `${overflow > 0 ? overflow + 16 : 0}px`;
-    $('graph').style.marginTop = `${overTop > 0 ? overTop + 8 : 0}px`;
+    // Harness boards show setups only while their average is hovered, so they may briefly overlap the page instead of reserving room.
+    $('graph').style.marginBottom = `${!grouped && overflow > 0 ? overflow + 16 : 0}px`;
+    $('graph').style.marginTop = '0px';
     $('graph').style.overflowX = grouped ? 'visible' : '';
-    $('graph').innerHTML = `<svg${grouped ? ` class="grouped" style="clip-path: inset(${-overTop - 8}px -100vw ${-overflow - 16}px -100vw)"` : ''} viewBox="0 0 ${W} ${H}" data-x-domain="${xmin},${xmax}" data-y-domain="${ymin},${ymax}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}" aria-describedby="plot-desc"><desc id="plot-desc">${grouped ? 'One small point per setup (model and effort), colored by harness; the larger labelled point is each harness\'s average.' : `One point per model, colored by its ${data.models.some(m => m.color_group) ? 'harness' : 'company'}.`} Each model line's newest generation is labelled; hovering a point shows that line's older generations, lighter, and Show older generations adds them all. Axes use the selected numeric table values. Hover, focus or tap a point for its name, attempt status and both selected values; other ${data.models.some(m => m.color_group) ? 'harnesses' : 'companies'} fade. ${grouped ? 'Axes fit the harness averages; setups beyond them are drawn to scale outside the plot.' : 'Points outside fitted axes are plotted to scale.'}</desc><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/><line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>${decoration}${ticks(xmin,xmax,'x')}${ticks(ymin,ymax,'y')}${circles}<text class="tick" text-anchor="middle" x="${(L+W-R)/2}" y="${H-8}">${xLabel}</text><text class="tick" text-anchor="middle" transform="translate(${Math.max(16, L - 20 - 7 * yTickChars)} ${(T+H-B)/2}) rotate(-90)">${yLabel}</text></svg>${overlays.join('')}`;
+    $('graph').innerHTML = `<svg${grouped ? ` class="grouped" style="clip-path: inset(${-overTop - 8}px -100vw ${-overflow - 16}px -100vw)"` : ''} viewBox="0 0 ${W} ${H}" data-x-domain="${xmin},${xmax}" data-y-domain="${ymin},${ymax}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}" aria-describedby="plot-desc"><desc id="plot-desc">${grouped ? `One labelled point per ${byModel ? 'model, its average over the harnesses' : 'harness, its average over the models'}; hovering or tapping it shows its setups.` : `One point per model, colored by its ${data.models.some(m => m.color_group) ? 'harness' : 'company'}.`} Each model line's newest generation is labelled; hovering a point shows that line's older generations, lighter, and Show older generations adds them all. Axes use the selected numeric table values. Hover, focus or tap a point for its name, attempt status and both selected values; other ${data.models.some(m => m.color_group) ? 'harnesses' : 'companies'} fade. ${grouped ? 'Axes fit the harness averages; setups beyond them are drawn to scale outside the plot.' : 'Points outside fitted axes are plotted to scale.'}</desc><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/><line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>${decoration}${ticks(xmin,xmax,'x')}${ticks(ymin,ymax,'y')}${circles}<text class="tick" text-anchor="middle" x="${(L+W-R)/2}" y="${H-8}">${xLabel}</text><text class="tick" text-anchor="middle" transform="translate(${Math.max(16, L - 20 - 7 * yTickChars)} ${(T+H-B)/2}) rotate(-90)">${yLabel}</text></svg>${overlays.join('')}`;
     // Labels sit near their point without covering other labels or points; ranked, current models choose first.
     const graphWidth = $('graph').clientWidth, graphHeight = $('graph').clientHeight;
     const labels = [...document.querySelectorAll('#graph .point-label[data-point]')];
@@ -1315,6 +1331,13 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       order.forEach((i, k) => { labels[i].style.transform = `translate(${offsets[k].dx}px, ${offsets[k].dy}px)`; });
       // Each line's older labels are placed around the visible labels, since they only appear with them.
       const taken = order.map((i, k) => { const a = xy(at(labels[i])); return {x: a.x + offsets[k].dx, y: a.y + offsets[k].dy, w: labels[i].offsetWidth, h: labels[i].offsetHeight}; });
+      const setupLabels = [...document.querySelectorAll('#graph .point-label[data-setup]')];
+      for (const company of new Set(setupLabels.map(l => l.dataset.company))) {
+        const group = setupLabels.filter(l => l.dataset.company === company), own = points.filter(p => p.company === company);
+        const groupOffsets = placeLabelBoxes(group.map(l => xy(points[Number(l.dataset.setup)])), group.map(l => ({w: l.offsetWidth, h: l.offsetHeight})),
+          own.map(xy).concat(hubs.filter(h => h.company === company).map(xy)), 4 * graphWidth / W, graphWidth, graphHeight, taken);
+        group.forEach((l, k) => { l.style.transform = `translate(${groupOffsets[k].dx}px, ${groupOffsets[k].dy}px)`; });
+      }
       const olderLabels = [...document.querySelectorAll('#graph .point-label[data-older]')];
       for (const line of new Set(older.map(p => p.m.line))) {
         const group = olderLabels.filter(l => l.dataset.line === line);
@@ -1342,16 +1365,21 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       circle.addEventListener('mouseleave', () => { hideTooltip(); focusCompany(null); leaveLine(); });
     });
     // Hovering a harness's average shows its setups at full color and fades the other harnesses.
-    const lightUp = company => grouped && document.querySelectorAll('#graph circle[data-point]').forEach(el =>
-      el.classList.toggle('lit', company !== null && el.dataset.company === company));
+    let unlight = null;
+    const lightUp = company => {
+      if (!grouped) return;
+      clearTimeout(unlight);
+      document.querySelectorAll('#graph circle[data-point], #graph .setup-label').forEach(el => el.classList.toggle('lit', company !== null && el.dataset.company === company));
+    };
+    const lightDown = () => { clearTimeout(unlight); unlight = setTimeout(() => lightUp(null), 300); };
     document.querySelectorAll('#graph circle[data-hub]').forEach(circle => {
       const h = hubs[Number(circle.dataset.hub)];
       const show = event => {
-        showTooltipAt(circle, event, `${h.company}\nAverage of ${h.own.length} setups\n${xLabel}: ${axisFormat(h.x, axes.x)}\n${yLabel}: ${axisFormat(h.y, axes.y)}`);
+        showTooltipAt(circle, event, `${h.company}\nAverage over ${h.own.length} ${byModel ? 'harnesses' : 'models'}\n${xLabel}: ${axisFormat(h.x, axes.x)}\n${yLabel}: ${axisFormat(h.y, axes.y)}`);
         focusCompany(h.company); lightUp(h.company);
       };
       ['mouseenter', 'mousemove', 'focus', 'click'].forEach(event => circle.addEventListener(event, show));
-      ['mouseleave', 'blur'].forEach(event => circle.addEventListener(event, () => { hideTooltip(); focusCompany(null); lightUp(null); }));
+      ['mouseleave', 'blur'].forEach(event => circle.addEventListener(event, () => { hideTooltip(); focusCompany(null); lightDown(); }));
     });
     document.querySelectorAll('#graph circle[data-point]').forEach(circle => {
       const show = event => {
@@ -1362,7 +1390,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
         focusCompany(p.company); if (grouped) lightUp(p.company);
       };
       ['mouseenter', 'mousemove', 'focus', 'click'].forEach(event => circle.addEventListener(event, show));
-      ['mouseleave', 'blur'].forEach(event => circle.addEventListener(event, () => { hideTooltip(); focusCompany(null); lightUp(null); leaveLine(); }));
+      ['mouseleave', 'blur'].forEach(event => circle.addEventListener(event, () => { hideTooltip(); focusCompany(null); lightDown(); leaveLine(); }));
     });
   }
   // label-placement:start
