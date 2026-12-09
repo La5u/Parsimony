@@ -187,7 +187,7 @@ class SiteTests(unittest.TestCase):
             parser = Structure()
             parser.feed(page)
             self.assertEqual(parser.metadata, [('meta', True), ('meta', True), ('title', True),
-                                                ('meta', True)] + [('meta', True)] * 10 + [('style', True)])
+                                                ('meta', True)] + [('meta', True)] * 10 + [('style', True)] * 2)
             self.assertIn(f'<title>Parsimony: {expected}</title>', page)
             self.assertIn('<nav id="nav" aria-label="Leaderboards"', page)
             self.assertIn('<noscript>', page)

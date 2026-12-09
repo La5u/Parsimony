@@ -33,6 +33,7 @@ h1 { font-size: 1.6rem; margin: 0 0 6px; }
 h2 { font-size: 1.1rem; margin: 40px 0 10px; }
 p { margin: 0 0 10px; }
 .muted { color: var(--muted); }
+#theme-toggle { float: right; font-size: 0.8rem; padding: 3px 9px; color: var(--muted); }
 #nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 4px; }
 #nav .nav-title { flex-basis: 100%; font-weight: 600; font-size: 0.85rem; color: var(--muted); }
 #nav .board { padding: 8px 14px; border: 1px solid #c4c8cc; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 0.95rem; line-height: 1.2; }
@@ -167,8 +168,11 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   #graph circle { stroke: transparent; stroke-width: 14px; }
   #board td.left, #board th.left { position: sticky; left: 0; z-index: 1; background: var(--bg); }
 }
-@media (prefers-color-scheme: dark) {
+</style>
+<!-- Dark colors follow the OS unless the visitor picks a theme (the button by the title). -->
+<style id="dark-theme" media="(prefers-color-scheme: dark)">
   :root {
+    color-scheme: dark;
     --bg: #111317;
     --ink: #e6eaf0;
     --muted: #9aa3b2;
@@ -183,10 +187,11 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   #graph text, #graph .tick { fill: var(--ink); }
   #graph-legend, #graph .point-label, #graph .bars, #graph-tooltip { color: var(--ink); }
   #graph-tooltip { border: 1px solid var(--rule); }
-}
 </style>
+<script>(function () { let t; try { t = localStorage.getItem("theme"); } catch (e) { return; } if (t) { document.getElementById("dark-theme").media = t === "dark" ? "all" : "not all"; document.documentElement.style.colorScheme = t; } })();</script>
 <!-- BODY -->
 <main>
+  <button id="theme-toggle" type="button" hidden></button>
   <h1>Parsimony</h1>
   <p>Existing benchmarks measure solve rate and cost, but don't punish excess code, which makes a codebase harder to work with in the long term. Parsimony measures how much code AI models add.</p>
   <noscript><p class="small">The charts and leaderboard need JavaScript. The data is on <a href="https://github.com/La5u/Parsimony/tree/main/examples">GitHub</a>.</p></noscript>
@@ -335,6 +340,18 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
 <script id="parsimony-data" type="application/json">__PARSIMONY_DATA__</script>
 <script>
 (function () {
+  // Light/dark switch: overrides the OS preference and is remembered in localStorage.
+  const themeCss = document.getElementById('dark-theme'), themeButton = document.getElementById('theme-toggle');
+  const isDark = () => themeCss.media === 'all' || (themeCss.media !== 'not all' && !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches);
+  const labelTheme = () => { themeButton.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  themeButton.hidden = false; labelTheme();
+  themeButton.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    themeCss.media = next === 'dark' ? 'all' : 'not all';
+    document.documentElement.style.colorScheme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: applies to this page only */ }
+    labelTheme();
+  });
   const data = JSON.parse(document.getElementById('parsimony-data').textContent);
   const $ = (id) => document.getElementById(id);
   const fmt = (v, d = 1) => (v === null || v === undefined) ? '—' : Number(v).toFixed(d).replace('-', '−');
@@ -1031,19 +1048,25 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const W = narrow ? Math.max(300, $('graph').clientWidth) : 720, H = narrow ? Math.round(W * 1.15) : 440, R = narrow ? 12 : 30, T = 18, B = 52;
     let L;
     const excludedAxes = [];
+    // Harness boards fit the axes to the harness averages, so a few outlier setups don't squash the rest;
+    // setups outside the axes are drawn to scale beyond the plot while they are still on screen.
+    const hubMeans = grouped ? [...new Set(points.map(p => p.company))].map(company => {
+      const own = points.filter(p => p.company === company);
+      return {x: own.reduce((a, p) => a + p.x, 0) / own.length, y: own.reduce((a, p) => a + p.y, 0) / own.length};
+    }) : [];
     function extent(axis, key) {
       if (key === 'coverage') return [0, 100];
       if (!points.length) return key === 'resolve_rate' ? [0, 100] : [0, 1];
       const others = points.filter(p => !/^Gemini 3\.1 Pro(?: Preview)?(?: \([^)]*\))?(?: · .*)?$/i.test(p.name));
-      const exclude = !selected && others.length >= 2 && others.length < points.length;
-      const samples = exclude ? others : points;
+      const exclude = !grouped && !selected && others.length >= 2 && others.length < points.length;
+      const samples = grouped ? hubMeans : exclude ? others : points;
       const values = samples.map(p => p[axis]);
       const changed = exclude && (Math.min(...values) !== Math.min(...points.map(p => p[axis])) || Math.max(...values) !== Math.max(...points.map(p => p[axis])));
       if (changed) excludedAxes.push(axis);
       const low = Math.min(...values), high = Math.max(...values);
       // Solved spans the 5% steps around the models shown, not an empty 0% or an unreached 100%.
       if (key === 'resolve_rate') return [Math.max(0, (Math.ceil(low / 5) - 1) * 5), Math.min(100, (Math.floor(high / 5) + 1) * 5)];
-      const padding = high > low ? (high - low) * 0.05 : Math.max(Math.abs(low) * 0.05, 1);
+      const padding = high > low ? (high - low) * (grouped ? 0.15 : 0.05) : Math.max(Math.abs(low) * 0.05, 1);
       return [low - padding, high + padding];
     }
     const [xmin, xmax] = extent('x', axes.x), [ymin, ymax] = extent('y', axes.y);
@@ -1060,7 +1083,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     // when a point left of the fitted x range is plotted to scale so it stays inside the chart.
     const yTickChars = (({values, digits}) => Math.max(2, ...values.map(v => tickLabel(v, axes.y, digits).length)))(roundTicks(ymin, ymax));
     L = 34 + 7 * yTickChars;
-    const beyond = Math.max(0, ...points.map(p => (xmin - p.x) / (xmax - xmin)));
+    const beyond = grouped ? 0 : Math.max(0, ...points.map(p => (xmin - p.x) / (xmax - xmin)));
     L = Math.max(L, (8 + beyond * (W - R)) / (1 + beyond));
     const sx = x => L + (x - xmin) / (xmax - xmin) * (W - L - R), sy = y => H - B - (y - ymin) / (ymax - ymin) * (H - T - B);
     if (excludedAxes.length) $('graph-legend').textContent += ' Gemini 3.1 Pro is off the scale.';
@@ -1109,9 +1132,15 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     });
     older.forEach((p, k) => overlays.push(`<span class="point-label older-label" data-older="${k}" data-line="${esc(p.m.line)}" data-company="${esc(p.company)}" aria-hidden="true" style="left:${p.px / W * 100}%;top:${p.py / H * 100}%">${esc(p.name)}</span>`));
     const scale = ($('graph').clientWidth || W) / W;
-    const overflow = Math.max(0, ...points.map(p => (p.py + 7 - H) * scale), ...labelled.map(p => (p.py - H) * scale + 5));
+    // Room below (and on harness boards above) for points drawn beyond the plot; harness outliers are
+    // cut off at a quarter of the chart height past the plot, so they never reach far into the page.
+    const spill = grouped ? H * 0.25 * scale : Infinity;
+    const overflow = Math.min(spill, Math.max(0, ...points.map(p => (p.py + 7 - H) * scale), ...labelled.map(p => (p.py - H) * scale + 5)));
+    const overTop = grouped ? Math.min(spill, Math.max(0, ...points.map(p => (7 - p.py) * scale))) : 0;
     $('graph').style.marginBottom = `${overflow > 0 ? overflow + 16 : 0}px`;
-    $('graph').innerHTML = `<svg${grouped ? ' class="grouped"' : ''} viewBox="0 0 ${W} ${H}" data-x-domain="${xmin},${xmax}" data-y-domain="${ymin},${ymax}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}" aria-describedby="plot-desc"><desc id="plot-desc">${grouped ? 'One small point per setup (model and effort), colored by harness; the larger labelled point is each harness\'s average.' : `One point per model, colored by its ${data.models.some(m => m.color_group) ? 'harness' : 'company'}.`} Each model line's newest generation is labelled; hovering a point shows that line's older generations, lighter, and Show older generations adds them all. Axes use the selected numeric table values. Hover, focus or tap a point for its name, attempt status and both selected values; other ${data.models.some(m => m.color_group) ? 'harnesses' : 'companies'} fade. Points outside fitted axes are plotted to scale.</desc><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/><line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>${decoration}${ticks(xmin,xmax,'x')}${ticks(ymin,ymax,'y')}${circles}<text class="tick" text-anchor="middle" x="${(L+W-R)/2}" y="${H-8}">${xLabel}</text><text class="tick" text-anchor="middle" transform="translate(${Math.max(16, L - 20 - 7 * yTickChars)} ${(T+H-B)/2}) rotate(-90)">${yLabel}</text></svg>${overlays.join('')}`;
+    $('graph').style.marginTop = `${overTop > 0 ? overTop + 8 : 0}px`;
+    $('graph').style.overflowX = grouped ? 'visible' : '';
+    $('graph').innerHTML = `<svg${grouped ? ` class="grouped" style="clip-path: inset(${-overTop - 8}px -100vw ${-overflow - 16}px -100vw)"` : ''} viewBox="0 0 ${W} ${H}" data-x-domain="${xmin},${xmax}" data-y-domain="${ymin},${ymax}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}" aria-describedby="plot-desc"><desc id="plot-desc">${grouped ? 'One small point per setup (model and effort), colored by harness; the larger labelled point is each harness\'s average.' : `One point per model, colored by its ${data.models.some(m => m.color_group) ? 'harness' : 'company'}.`} Each model line's newest generation is labelled; hovering a point shows that line's older generations, lighter, and Show older generations adds them all. Axes use the selected numeric table values. Hover, focus or tap a point for its name, attempt status and both selected values; other ${data.models.some(m => m.color_group) ? 'harnesses' : 'companies'} fade. ${grouped ? 'Axes fit the harness averages; setups beyond them are drawn to scale outside the plot.' : 'Points outside fitted axes are plotted to scale.'}</desc><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/><line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>${decoration}${ticks(xmin,xmax,'x')}${ticks(ymin,ymax,'y')}${circles}<text class="tick" text-anchor="middle" x="${(L+W-R)/2}" y="${H-8}">${xLabel}</text><text class="tick" text-anchor="middle" transform="translate(${Math.max(16, L - 20 - 7 * yTickChars)} ${(T+H-B)/2}) rotate(-90)">${yLabel}</text></svg>${overlays.join('')}`;
     // Labels sit near their point without covering other labels or points; ranked, current models choose first.
     const graphWidth = $('graph').clientWidth, graphHeight = $('graph').clientHeight;
     const labels = [...document.querySelectorAll('#graph .point-label[data-point]')];

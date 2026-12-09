@@ -163,7 +163,8 @@ const tooltipCSS = html.match(/#graph-tooltip \{([\s\S]*?)\}/)[1];
 assert.match(tooltipCSS, /color: #000/);
 assert.doesNotMatch(tooltipCSS, /(?:^|;)\s*(?:border(?:-[\w-]+)?|[\w-]*shadow)\s*:/);
 assert.match(html, /color-scheme: light dark/);
-assert.match(html, /@media \(prefers-color-scheme: dark\)/);
+assert.match(html, /<style id="dark-theme" media="\(prefers-color-scheme: dark\)">/);
+assert.match(html, /id="theme-toggle"/);
 const rows = () => [...element('#board tbody').innerHTML.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => m[1]);
 const names = () => rows().map(row => row.match(/<td class="left">(.*?)<\/td>/)?.[1]);
 const graph = () => {
