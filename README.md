@@ -1,10 +1,12 @@
 # Parsimony
 
-How much code do AI coding models add? Parsimony measures published patches from public benchmarks. It parses code before and after each patch and counts **coding units** added and removed. It does not run the patches, so anyone can recompute the numbers from the published data.
+**Same models, 17 coding harnesses, very different amounts of code.** Run the same model in mini-SWE-agent and it adds about 10% more code than in other harnesses on the same DeepSWE tasks; in Mistral Vibe or Qwen Code, about 6% less. Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
 
-**[Explore the leaderboard](https://parsimony.lasu.dev)**
+**[See the harness comparison](https://parsimony.lasu.dev)** · [model leaderboards](https://parsimony.lasu.dev/models)
 
-[![Parsimony leaderboard: net syntax units added vs. other models on DeepSWE](site/og.png)](https://parsimony.lasu.dev)
+[![Parsimony: net code added by the same models in 17 coding harnesses on DeepSWE](site/og-harnesses.png)](https://parsimony.lasu.dev)
+
+Solve rate and cost are measured everywhere; excess code isn't, though every extra line is something to review and maintain. Parsimony parses code before and after each patch and counts **coding units** added and removed. It does not run the patches, so anyone can recompute the numbers from the published data.
 
 ## How to read it
 
@@ -16,7 +18,7 @@ A coding unit is a syntax element such as a statement, call, comparison, name or
 
 ## Boards
 
-Each benchmark and language has its own board: unit counts cannot be compared across them. The [front page](https://parsimony.lasu.dev/) combines the four DeepSWE language ratios, weighted by shared tasks per language; it does not add units across languages. Browse all boards on the site and find their data and reproduction notes in [examples](examples/README.md). Each data directory has per-attempt measurements, artifact hashes and a frozen task population. A few [self-runs](examples/self-run/README.md) appear faded and unranked on the front page and DeepSWE Python board.
+Each benchmark and language has its own board: unit counts cannot be compared across them. The [front page](https://parsimony.lasu.dev/) compares harnesses: six model setups from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard), each run in 17 harnesses. The [model leaderboard](https://parsimony.lasu.dev/models) combines the four DeepSWE language ratios, weighted by shared tasks per language; it does not add units across languages. Browse all boards on the site and find their data and reproduction notes in [examples](examples/README.md). Each data directory has per-attempt measurements, artifact hashes and a frozen task population. A few [self-runs](examples/self-run/README.md) appear faded and unranked on the model leaderboard and DeepSWE Python board.
 
 ## Quick start
 
@@ -25,10 +27,10 @@ Python 3.12 or newer is required; the Python analyzer has no dependencies.
 ```sh
 git clone --depth 1 https://github.com/La5u/Parsimony && cd Parsimony
 scripts/check.sh                    # tests and page checks, offline
-scripts/rebuild-site.sh --offline   # rebuild all except index.html and DeepSWE go.html
+scripts/rebuild-site.sh --offline   # rebuild all except the pages that need Go data
 ```
 
-The offline rebuild leaves `site/index.html` and `site/go.html` unchanged or absent. Omit `--offline` to rebuild them too; this downloads a checksum-bound DeepSWE Go data asset. JavaScript and TypeScript tests need Node.js and `npm ci`; Go tests need `pip install '.[languages]'` and a C compiler. Missing extras skip those tests.
+The offline rebuild leaves the Go-dependent pages (`site/index.html`, `models.html`, `go.html`, `harnesses-go.html`, `multilingual-go.html`) unchanged or absent. Omit `--offline` to rebuild them too; this downloads a checksum-bound DeepSWE Go data asset. JavaScript and TypeScript tests need Node.js and `npm ci`; Go tests need `pip install '.[languages]'` and a C compiler. Missing extras skip those tests.
 
 Measure a published SWE-bench submission:
 

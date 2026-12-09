@@ -67,7 +67,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(source['report_url'], source['manifest_url'].rsplit('/', 1)[0] + '/README.md')
 
     def test_codex_self_runs_share_their_pi_runs_external_scores(self):
-        page = (Path(__file__).resolve().parents[1] / 'site' / 'index.html').read_text()
+        page = (Path(__file__).resolve().parents[1] / 'site' / 'models.html').read_text()
         raw = page.split('<script id="parsimony-data" type="application/json">', 1)[1].split('</script>', 1)[0]
         models = {m['agent']: m for m in json.loads(raw)['self_run_models']}
         codex = [a for a in models if '_codex_' in a]
@@ -200,8 +200,11 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('<!-- BODY -->', fragment)
             self.assertIn(f'<title>Parsimony: {expected}</title>', fragment)
         index = render(data, page_name='site/index.html')
-        self.assertIn('<title>Parsimony: which AI coding agent changes the least code?</title>', index)
-        self.assertIn('property="og:title" content="Parsimony: which AI coding agent changes the least code?"', index)
+        self.assertIn('<title>Parsimony: which AI coding harness changes the least code?</title>', index)
+        self.assertIn('property="og:title" content="Parsimony: which AI coding harness changes the least code?"', index)
+        models = render(data, page_name='site/models.html')
+        self.assertIn('<title>Parsimony: which AI coding model changes the least code?</title>', models)
+        self.assertIn('rel="canonical" href="https://parsimony.lasu.dev/models"', models)
         other = render(data, page_name='go.html')
         self.assertIn('rel="canonical" href="https://parsimony.lasu.dev/go"', other)
         self.assertIn('property="og:url" content="https://parsimony.lasu.dev/go"', other)

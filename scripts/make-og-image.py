@@ -1,6 +1,6 @@
 """Render a page's chart as a 1200x630 link-preview card (needs Playwright with Chromium).
 
-    python scripts/make-og-image.py site/harnesses.html site/og-harnesses.png "same model, nine coding harnesses"
+    python scripts/make-og-image.py site/index.html site/og-harnesses.png "same models, seventeen coding harnesses"
 """
 import sys
 from pathlib import Path

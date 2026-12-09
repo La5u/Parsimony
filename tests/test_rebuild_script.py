@@ -26,7 +26,7 @@ class RebuildScriptTests(unittest.TestCase):
                 with self.subTest(existing=existing):
                     output = tmp / ('existing' if existing else 'fresh')
                     output.mkdir()
-                    skipped = [output / 'index.html', output / 'go.html']
+                    skipped = [output / 'models.html', output / 'go.html', output / 'index.html']
                     if existing:
                         for page in skipped:
                             page.write_text('keep this published page\n')
@@ -34,7 +34,7 @@ class RebuildScriptTests(unittest.TestCase):
                     result = subprocess.run(
                         ['bash', str(root / 'scripts/rebuild-site.sh'), str(output), '--offline'],
                         cwd=root, env=env, text=True, capture_output=True, check=True)
-                    self.assertIn('skipping DeepSWE go.html and index.html', result.stderr)
+                    self.assertIn('skipping DeepSWE go.html and models.html', result.stderr)
                     self.assertIn('existing copies are left unchanged', result.stderr)
                     for page in skipped:
                         if existing:
@@ -45,12 +45,12 @@ class RebuildScriptTests(unittest.TestCase):
                     self.assertNotIn('fetch-go-v2-release.py', commands)
                     # Only the DeepSWE combined page (which needs Go) is skipped; SWE-Milestone merges local boards.
                     self.assertNotIn('--merge python=examples/deepswe-python', commands)
-                    self.assertNotIn('--output ' + str(output / 'index.html'), commands)
+                    self.assertNotIn('--output ' + str(output / 'models.html'), commands)
                     for name in ('python', 'javascript', 'typescript', 'verified', 'live',
                                  'sweeper-php', 'live-javascript', 'live-typescript', 'live-go', 'swe-milestone',
                                  'polybench-python', 'harnesses-python', 'harnesses-javascript', 'harnesses-typescript',
                                  'multilingual-javascript', 'multilingual-typescript', 'multilingual-php'):
                         self.assertIn('--output ' + str(output / (name + '.html')), commands)
-                    for name in ('harnesses-go', 'harnesses', 'multilingual-go'):  # Go pages need the Go grammar
+                    for name in ('harnesses-go', 'index', 'multilingual-go'):  # Go pages need the Go grammar
                         self.assertNotIn('--output ' + str(output / (name + '.html')), commands)
                     self.assertEqual(len(commands.splitlines()), 17)

@@ -155,11 +155,11 @@ BENCHMARKS = {
                 task_url='https://github.com/datacurve-ai/deep-swe/tree/main/tasks/{task}', task_link='Task on GitHub',
                 results="the Harness Leaderboard's published results", attempts=3,
                 task_name='DeepSWE', compare_heading='Compare harnesses', credit="Joel Niklaus's Harness Leaderboard",
-                og_image='og-harnesses.png?v=2026-12-02',
-                og_alt='Scatterplot of three models in thirteen coding harnesses on DeepSWE tasks: net code added vs. the human fix, '
+                og_image='og-harnesses.png?v=2026-12-09',
+                og_alt='Scatterplot of six model setups in seventeen coding harnesses on DeepSWE tasks: net code added vs. the human fix, '
                        'versus solve rate, one logo per harness',
-                setups='65 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, and Ripple-65B Preview, '
-                       'each in 13 harnesses)',
+                setups='102 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, Ripple-65B Preview and '
+                       'Inkling 2 Mini (max), each in 17 harnesses)',
                 harness_note='Each row is one model in one harness, so the ratio compares harnesses as much as models.',
                 notice="From Joel Niklaus's Harness Leaderboard (its pass/fail and exclusions), not rechecked. "
                        'Separate from the DeepSWE boards, which use mini-SWE-agent only.'),
@@ -228,7 +228,7 @@ def published_sources(benchmark, language='python', root=None):
         sources.append(dict(name='My runs · DeepSWE Python tasks', benchmark='self-run', language=plan['language'],
                             tasks=len(plan['tasks']), attempts_per_task=plan['attempts'],
                             population_per_model=f'{planned[0]}–{planned[-1]}' if len(planned) > 1 else planned[0],
-                            active=False, self_run=True, board_url='index.html',
+                            active=False, self_run=True, board_url='models.html',
                             report_url=github + 'examples/self-run/README.md', manifest_url=github + plan_path,
                             manifest_sha256=hashlib.sha256(raw).hexdigest(), deepswe_commit=plan['deepswe_commit']))
     return sources
@@ -893,8 +893,10 @@ def render(data, standalone=True, page_name=None):
     benchmark_name = bench.get('name', 'SWE-bench Verified')
     title = f'Parsimony: {benchmark_name} · {language_name}'
     stem = Path(page_name).stem if page_name else None
-    if stem == 'index':
-        title = 'Parsimony: which AI coding agent changes the least code?'
+    if stem == 'index':  # the front page is the harness comparison: same models, different harnesses
+        title = 'Parsimony: which AI coding harness changes the least code?'
+    elif stem == 'models':
+        title = 'Parsimony: which AI coding model changes the least code?'
     url = SITE_URL + ('/' if stem in (None, 'index') else f'/{stem}')
     page = (TEMPLATE.read_text().replace('__CUSTOM_BENCHMARK_JS__', custom_js)
             .replace('__DOCUMENT_TITLE__', escape(title))
