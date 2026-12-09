@@ -13,7 +13,6 @@ import statistics
 from .benchmark import read_jsonl
 from .scoring import measured, out_of_scope, score_records
 from .site import label, same_task_pairs, solved_by_task, typical_by_task
-from . import storage
 
 VERSION = 'same-task-net-diagnostics-v1'
 
@@ -197,6 +196,7 @@ def main():
     parser.add_argument('records', nargs='+')
     parser.add_argument('--output', required=True, help='JSON report; Markdown is written alongside it')
     args = parser.parse_args()
+    from . import storage
     try:
         paths = [Path(args.panel), *(Path(p) for p in args.records)]
         report = diagnose(json.loads(storage.read_text(paths[0])),
