@@ -212,6 +212,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   <nav id="nav" aria-label="Leaderboards" hidden></nav>
   <section aria-labelledby="complexity">
   <h2 id="complexity">Compare models</h2>
+  <p class="small muted" id="chart-source" hidden></p>
   <details id="chart-controls"><summary>Change chart</summary>
   <p><label for="chart-type">Chart</label> <select id="chart-type" aria-label="Chart type">
        <option value="scatter">Scatter: compare two metrics</option><option value="bar">Bars: one metric</option></select>
@@ -555,6 +556,11 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   const items = bench.attempts > 1 ? `${taskCount} ${bench.task_name || bench.name} tasks (${data.population_count || data.task_count} attempts per model)` : `${data.population_count || data.task_count} ${bench.name} tasks`;
   $('board-intro').textContent = `${n} models on ${items}.`;
   if (bench.compare_heading) $('complexity').textContent = bench.compare_heading;
+  // Outside sources are named up front, not only in the leaderboard notes further down.
+  if (bench.credit) {
+    $('chart-source').hidden = false;
+    $('chart-source').innerHTML = `Source: <a href="${esc(safeUrl(bench.url))}">${esc(bench.credit)}</a>${bench.task_name ? `, on ${esc(bench.task_name)} tasks` : ''} (its pass/fail, not rechecked).`;
+  }
   // Small boards say so, and point to the 500-task board when it is in the switcher.
   $('task-picker').hidden = !!merged;
   if (merged) {
