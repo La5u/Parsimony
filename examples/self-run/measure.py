@@ -10,10 +10,41 @@ counted against the planned population on the page, never as zero. Afterwards ru
 """
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def git_head(repo: Path) -> str:
+    result = subprocess.run(['git', '-C', str(repo), 'rev-parse', 'HEAD'],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        raise ValueError(f'{repo}: not a git checkout: {result.stderr.strip()}')
+    return result.stdout.strip()
+
+
+def validate_commits(analyzer: Path, checkout: Path, plan: dict, loaded_commit: str | None,
+                     *, population_path: Path | None = None, allow_analyzer_mismatch: bool = False) -> None:
+    """Verify DeepSWE checkout, analyzer worktree, and published board analyzer commit align."""
+    if loaded_commit is None:
+        raise ValueError('analyzer checkout is dirty or not a git worktree')
+    analyzer_head = git_head(analyzer)
+    if analyzer_head != loaded_commit:
+        raise ValueError(f'loaded analyzer commit {loaded_commit} differs from {analyzer} HEAD {analyzer_head}')
+    deepswe_head = git_head(checkout)
+    if deepswe_head != plan['deepswe_commit']:
+        raise ValueError(f'DeepSWE checkout is at {deepswe_head}, plan requires {plan["deepswe_commit"]}')
+    if population_path is None:
+        population_path = HERE.parent / f"deepswe-{plan['language']}" / 'population.json'
+    if population_path.exists():
+        expected_analyzer = json.loads(population_path.read_text()).get('analyzer_commit')
+        if expected_analyzer and loaded_commit != expected_analyzer and not allow_analyzer_mismatch:
+            raise ValueError(
+                f'analyzer commit {loaded_commit} differs from published board {population_path.name} '
+                f'commit {expected_analyzer} (pass --allow-analyzer-mismatch to override)'
+            )
 
 
 def main():
@@ -22,6 +53,8 @@ def main():
     parser.add_argument('checkout', type=Path, help='datacurve-ai/deep-swe checkout at the pinned commit')
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, default=HERE / 'results')
+    parser.add_argument('--allow-analyzer-mismatch', action='store_true',
+                        help='allow measuring with an analyzer commit different from the published board')
     args = parser.parse_args()
     sys.path.insert(0, str(args.analyzer.resolve()))
     from parsimony.artifacts import Cache
@@ -30,8 +63,11 @@ def main():
 
     plan = json.loads((HERE / 'plan.json').read_text())
     commit, source = analyzer_identity()
-    if commit is None:
-        parser.exit(1, 'error: analyzer checkout is dirty or not a git worktree\n')
+    try:
+        validate_commits(args.analyzer, args.checkout, plan, commit,
+                         allow_analyzer_mismatch=args.allow_analyzer_mismatch)
+    except ValueError as exc:
+        parser.exit(1, f'error: {exc}\n')
     tasks = {t['task']: t for t in read_tasks(args.checkout, plan['language'])}
     cache = Cache(args.cache)
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -59,6 +95,8 @@ def main():
         with out.open('w') as handle:
             for record in analyze_submission(submission, cache, dataset=rows, include_failed=True):
                 meta = metas[record['task_id']][0]
+                if record['provenance']['patch_sha256'] != meta['patch_sha256']:
+                    parser.exit(1, f"error: {config['id']} {record['task_id']}: patch.diff hash differs from meta.json\n")
                 record.update(resolved=False, published_result_categories=['not_graded'], evaluation_result='not_graded',
                               published_resolved_count=None, resolve_rate=None, benchmark_tasks=population, self_run=True)
                 record['provenance'].update(harness_version=meta['harness_version'], run_status=meta['status'],

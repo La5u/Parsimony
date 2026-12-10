@@ -111,21 +111,27 @@ def outcome(result):
     return 'pass' if result['reward']['reward'] == 1 else 'fail'
 
 
-def apply_grades():
+EMPTY_PATCH_SHA256 = hashlib.sha256(b'').hexdigest()
+
+
+def apply_grades(root=HERE):
     """Set each measured record's outcome from its grade.json; measurements are unchanged."""
     results = {'pass': 'resolved', 'fail': 'unresolved', 'timeout': 'unknown'}
-    for path in sorted((HERE / 'results').glob('*.jsonl')):
+    for path in sorted((root / 'results').glob('*.jsonl')):
         records = [json.loads(line) for line in path.read_text().splitlines()]
         missing = [r['task_id'] for r in records
-                   if not (HERE / 'runs' / path.stem / r['task_id'].replace('#', '__') / 'grade.json').exists()]
+                   if not (root / 'runs' / path.stem / r['task_id'].replace('#', '__') / 'grade.json').exists()]
         if missing:  # a configuration is graded all at once, never partly
             print(f"{path}: {len(missing)} attempts not graded yet; left not_graded")
             continue
         for record in records:
-            grade = json.loads((HERE / 'runs' / path.stem / record['task_id'].replace('#', '__') / 'grade.json').read_text())
+            grade = json.loads((root / 'runs' / path.stem / record['task_id'].replace('#', '__') / 'grade.json').read_text())
             if grade['outcome'] not in results:
                 sys.exit(f"{path.stem} {record['task_id']}: cannot apply outcome {grade['outcome']}")
-            if grade['patch_sha256'] not in (None, record['provenance']['run_patch_sha256']):
+            measured_hash = record['provenance'].get('patch_sha256')
+            run_hash = record['provenance'].get('run_patch_sha256')
+            expected_hash = EMPTY_PATCH_SHA256 if grade['patch_sha256'] is None else grade['patch_sha256']
+            if measured_hash != expected_hash or run_hash != expected_hash:
                 sys.exit(f"{path.stem} {record['task_id']}: graded patch differs from the measured one")
             record.update(resolved=grade['outcome'] == 'pass', evaluation_result=results[grade['outcome']],
                           published_result_categories=[results[grade['outcome']]])

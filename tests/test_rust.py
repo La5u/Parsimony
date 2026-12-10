@@ -66,8 +66,10 @@ class RustScopeTests(unittest.TestCase):
 
     def test_existing_language_scope_unchanged(self):
         for language, suffix in (('go', 'go'), ('php', 'php'), ('javascript', 'js'), ('typescript', 'ts')):
-            for path in (f'benches/lib.{suffix}', f'target/lib.{suffix}', f'src/tests.{suffix}'):
+            for path in (f'benches/lib.{suffix}', f'target/lib.{suffix}'):
                 self.assertTrue(implementation(path, language), (language, path))
+            if language != 'php':  # PHP excludes tests.php/tests.phtml per docs/language-tracks.md
+                self.assertTrue(implementation(f'src/tests.{suffix}', language), (language, f'src/tests.{suffix}'))
 
 
 @unittest.skipUnless(HAS_RUST, 'install parsimony-benchmark[languages] for Rust grammar tests')

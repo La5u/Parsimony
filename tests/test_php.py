@@ -25,7 +25,9 @@ class PHPScopeTests(unittest.TestCase):
             self.assertTrue(implementation(path, 'php'))
             self.assertFalse(implementation(path))
         self.assertIsNone(extension_language('src/calc.inc'))
-        for path in ('tests/Calc.php', 'test/Calc.php', 'src/CalcTest.php', 'Test.php',
+        for path in ('tests/Calc.php', 'test/Calc.php', 'src/CalcTest.php', 'src/CalcTest.phtml',
+                     'src/CalcTest.PHP', 'src/CALCTEST.PHP', 'Test.php', 'src/test.php', 'src/Test.phtml',
+                     'src/tests.php', 'src/Tests.php', 'src/tests.phtml',
                      'src/test_calc.php', 'src/calc.test.php', 'vendor/lib/Calc.php', 'vendored/Calc.php',
                      'third_party/Calc.php', 'docs/Calc.php', 'generated/Calc.php', 'src/calc.generated.php',
                      'migrations/Calc.php', 'src/calc.inc'):

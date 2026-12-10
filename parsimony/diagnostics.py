@@ -11,8 +11,9 @@ from pathlib import Path
 import statistics
 
 from .benchmark import read_jsonl
+from .deepswe import cluster
 from .scoring import measured, out_of_scope, score_records
-from .site import label, same_task_pairs, solved_by_task, typical_by_task
+from .site import label, min_rank_tasks, ranked_peers, same_task_pairs, solved_by_task
 
 VERSION = 'same-task-net-diagnostics-v1'
 
@@ -22,14 +23,14 @@ def ratio(pairs):
     return sum(a for a, _ in pairs) / denominator if pairs and denominator > 0 else None
 
 
-def evaluate(per_model):
+def evaluate(per_model, minimum=0):
     """Use website eligibility and displayed (three-decimal) ratios for competition ranks."""
-    typical = typical_by_task(per_model)
+    eligible, typical = ranked_peers(per_model, minimum)
     pairs = {a: {t: p[0] for t, v in own.items()
-                 if (p := same_task_pairs({t: v}, typical, 0))}
+                 if (p := same_task_pairs({t: v}, typical, 0, leave_out=a in eligible))}
              for a, own in per_model.items()}
     values = {a: ratio(list(p.values())) for a, p in pairs.items()}
-    displayed = {a: round(v, 3) for a, v in values.items() if v is not None}
+    displayed = {a: round(v, 3) for a, v in values.items() if v is not None and a in eligible}
     ranks = {a: 1 + sum(x < displayed[a] for x in displayed.values()) if a in displayed else None
              for a in per_model}
     return values, ranks, pairs
@@ -63,16 +64,16 @@ def coverage(records, own):
                 excluded_success_reasons=dict(sorted(reasons.items())))
 
 
-def perturbations(per_model, baseline, cases, *, drop_peer=False):
+def perturbations(per_model, baseline, cases, *, drop_peer=False, minimum=0):
     """Summarize rank/ratio changes; retain top three influences, not a second leaderboard."""
     results = {a: [] for a in per_model}
-    _, baseline_ranks, _ = evaluate(per_model)
+    _, baseline_ranks, _ = evaluate(per_model, minimum)
     for name, removed in cases:
         if drop_peer:
             subset = {a: ts for a, ts in per_model.items() if a != name}
             # Compare against the original ratios with the removed candidate absent:
             # merely removing a competitor must not count as a baseline shift.
-            reference_values = {a: baseline[a] for a in subset}
+            reference_values = {a: baseline[a] for a in subset if baseline_ranks[a] is not None}
             displayed = {a: round(v, 3) for a, v in reference_values.items() if v is not None}
             reference_ranks = {a: 1 + sum(x < displayed[a] for x in displayed.values())
                                if a in displayed else None for a in subset}
@@ -80,7 +81,7 @@ def perturbations(per_model, baseline, cases, *, drop_peer=False):
             subset = {a: {t: v for t, v in ts.items() if t not in removed}
                       for a, ts in per_model.items()}
             reference_ranks = baseline_ranks
-        values, ranks, pairs = evaluate(subset)
+        values, ranks, pairs = evaluate(subset, minimum)
         for a in subset:
             before, after = baseline[a], values[a]
             results[a].append(dict(removed=name, ratio=after, rank=ranks[a],
@@ -118,13 +119,15 @@ def diagnose(panel, records):
             repos.setdefault(task, None)
     repos = {task: repo or '(unknown repository)' for task, repo in repos.items()}
     per_model = {a: solved_by_task(rs) for a, rs in sorted(groups.items())}
-    values, ranks, pairs = evaluate(per_model)
+    minimum = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
+    values, ranks, pairs = evaluate(per_model, minimum)
     tasks = sorted({t for ts in per_model.values() for t in ts})
     repositories = sorted({repos[t] for t in tasks})
-    task_drops = perturbations(per_model, values, [(t, {t}) for t in tasks])
+    task_drops = perturbations(per_model, values, [(t, {t}) for t in tasks], minimum=minimum)
     repo_drops = perturbations(per_model, values,
-                               [(repo, {t for t in tasks if repos[t] == repo}) for repo in repositories])
-    peer_drops = perturbations(per_model, values, [(a, set()) for a in per_model], drop_peer=True)
+                               [(repo, {t for t in tasks if repos[t] == repo}) for repo in repositories],
+                               minimum=minimum)
+    peer_drops = perturbations(per_model, values, [(a, set()) for a in per_model], drop_peer=True, minimum=minimum)
     models = {}
     for a, own in per_model.items():
         p = pairs[a]

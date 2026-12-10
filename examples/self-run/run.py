@@ -152,6 +152,7 @@ def summarize(config, transcript):
         elif config['harness'] == 'codex':
             if event.get('type') == 'turn.completed':
                 stop = 'completed'
+                error = None  # clear any earlier transient error once a turn completes
                 for key, value in (event.get('usage') or {}).items():
                     if isinstance(value, (int, float)):
                         usage[key] = usage.get(key, 0) + value
@@ -160,8 +161,7 @@ def summarize(config, transcript):
                 error = (event.get('error') or {}).get('message') or event.get('message') or 'codex error'
         elif event.get('type') == 'result':
             stop = event.get('subtype')
-            if event.get('is_error'):
-                error = str(event.get('result') or event.get('subtype'))
+            error = str(event.get('result') or event.get('subtype')) if event.get('is_error') else None
             usage = event.get('usage') or {}
     return stop, error, usage
 

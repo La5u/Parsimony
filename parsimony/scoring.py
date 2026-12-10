@@ -115,6 +115,8 @@ def freeze_population(records, name, population):
 def quantile(values, p):
     """Linearly interpolated sample quantile (numpy's default); index flooring biased upper bounds low."""
     ordered = sorted(values)
+    if not ordered:
+        raise ValueError('quantile requires at least one value')
     position = p * (len(ordered) - 1)
     low = int(position)
     high = min(low + 1, len(ordered) - 1)

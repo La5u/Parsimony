@@ -175,3 +175,8 @@ class ScoringTests(unittest.TestCase):
         r['python_version'] = 'different'
         with self.assertRaises(ValueError):
             score_records(self.panel, [r])
+
+    def test_quantile_rejects_empty_sequence(self):
+        from parsimony.scoring import quantile
+        with self.assertRaisesRegex(ValueError, 'at least one value'):
+            quantile([], 0.5)
