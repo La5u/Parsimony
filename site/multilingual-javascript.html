@@ -1083,7 +1083,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       // Scatter: beside the point, on the side that covers the fewest other points and labels.
       const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, r = rect.width / 2;
       const obstacles = [...document.querySelectorAll('#graph circle, #graph .point-label')]
-        .filter(el => el !== target).map(el => el.getBoundingClientRect());
+        .filter(el => el !== target && getComputedStyle(el).opacity !== '0').map(el => el.getBoundingClientRect());
       const spots = [[cx + r + gap, cy - h / 2], [cx - r - gap - w, cy - h / 2], [cx - w / 2, cy - r - gap - h], [cx - w / 2, cy + r + gap],
                           [cx + r + gap, cy - r - gap - h], [cx - r - gap - w, cy - r - gap - h], [cx + r + gap, cy + r + gap], [cx - r - gap - w, cy + r + gap]]
         .map(([left, top]) => fit(left, top));
@@ -1325,7 +1325,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       const order = labels.map((l, i) => i).sort((a, b) => (!!at(labels[a]).selfRun - !!at(labels[b]).selfRun) || (at(labels[b]).latest - at(labels[a]).latest));
       const xy = p => ({x: p.px / W * graphWidth, y: p.py / H * graphHeight});
       const offsets = placeLabelBoxes(order.map(i => xy(at(labels[i]))), order.map(i => ({w: labels[i].offsetWidth, h: labels[i].offsetHeight})),
-        points.concat(hubs).map(xy), (grouped ? 5 : 6) * graphWidth / W, graphWidth, graphHeight,
+        // Grouped setups stay hidden until hovered, so only the averages are in the way.
+        (grouped ? hubs : points.concat(hubs)).map(xy), (grouped ? 5 : 6) * graphWidth / W, graphWidth, graphHeight,
         // The rotated Y axis title.
         [{x: 0, y: T / H * graphHeight, w: (Math.max(16, L - 20 - 7 * yTickChars) + 8) * graphWidth / W, h: (H - T - B) / H * graphHeight}]);
       order.forEach((i, k) => { labels[i].style.transform = `translate(${offsets[k].dx}px, ${offsets[k].dy}px)`; });
