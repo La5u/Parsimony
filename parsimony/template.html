@@ -205,7 +205,6 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   <nav id="nav" aria-label="Leaderboards" hidden></nav>
   <section aria-labelledby="complexity">
   <h2 id="complexity">Compare models</h2>
-  <p class="small muted" id="chart-source" hidden></p>
   <details id="chart-controls"><summary>Change chart</summary>
   <p><label for="chart-type">Chart</label> <select id="chart-type" aria-label="Chart type">
        <option value="scatter">Scatter: compare two metrics</option><option value="bar">Bars: one metric</option></select>
@@ -400,7 +399,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       if (!navGroups.length || navGroups[navGroups.length - 1][0] !== group) navGroups.push([group, []]);
       navGroups[navGroups.length - 1][1].push(l);
     });
-    $('nav').innerHTML = navGroups.map(([group, links]) => `<span class="nav-title">${esc(group)}</span>` + links.map((l) => l.current
+    // Outside data sources are named in their group's heading.
+    const navSources = {'Harness comparison': ["Joel Niklaus's Harness Leaderboard", 'https://huggingface.co/spaces/joelniklaus/harness-leaderboard']};
+    $('nav').innerHTML = navGroups.map(([group, links]) => `<span class="nav-title">${esc(group)}${navSources[group] ? ` · <a href="${navSources[group][1]}">${esc(navSources[group][0])}</a>` : ''}</span>` + links.map((l) => l.current
       ? `<a class="board current" href="${esc(l.url)}" aria-current="page">${esc(l.label)}</a>`
       : `<a class="board" href="${esc(l.url)}">${esc(l.label)}</a>`).join('')).join('')
       + `<select id="nav-select" aria-label="Leaderboard">${navGroups.map(([group, links]) => `<optgroup label="${esc(group)}">${links.map(l => `<option value="${esc(l.url)}"${l.current ? ' selected' : ''}>${esc(l.label)}</option>`).join('')}</optgroup>`).join('')}</select>`;
@@ -411,11 +412,6 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   const items = bench.attempts > 1 ? `${taskCount} ${bench.task_name || bench.name} tasks (${data.population_count || data.task_count} attempts per model)` : `${data.population_count || data.task_count} ${bench.name} tasks`;
   $('board-intro').textContent = `${n} models on ${items}.`;
   if (bench.compare_heading) $('complexity').textContent = bench.compare_heading;
-  // Outside sources are named up front, not only in the leaderboard notes further down.
-  if (bench.credit) {
-    $('chart-source').hidden = false;
-    $('chart-source').innerHTML = `Source: <a href="${esc(safeUrl(bench.url))}">${esc(bench.credit)}</a>${bench.task_name ? `, on ${esc(bench.task_name)} tasks` : ''} (its pass/fail, not rechecked).`;
-  }
   // Small boards say so, and point to the 500-task board when it is in the switcher.
   $('task-picker').hidden = !!merged;
   if (merged) {
