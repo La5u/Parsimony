@@ -451,7 +451,7 @@ def ranked_peers(per_model, minimum):
     """
     eligible = set(per_model)
     while True:
-        typical = typical_by_task({a: per_model[a] for a in eligible})
+        typical = typical_by_task({a: per_model[a] for a in per_model if a in eligible})  # stable float sums
         next_eligible = set()
         for agent in eligible:
             pairs = same_task_pairs(per_model[agent], typical, 0, leave_out=True)
