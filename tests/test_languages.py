@@ -59,7 +59,8 @@ class GoSourceBindingTests(unittest.TestCase):
         direct = self.direct_url()
         legacy = {'url': languages.GO_GRAMMAR_URL,
                   'archive_info': {'hash': 'sha256=' + languages.GO_GRAMMAR_SHA256}}
-        for value in (direct, legacy):
+        old_fork = dict(direct, url=languages.GO_GRAMMAR_URLS[1])
+        for value in (direct, legacy, old_fork):
             dist = Mock()
             dist.read_text.return_value = json.dumps(value)
             with patch.object(languages.metadata, 'version', side_effect=languages._PINS.get), \

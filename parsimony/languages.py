@@ -21,7 +21,9 @@ SUPPORTED = ("python", "javascript", "typescript", "go", "php", "rust")
 UNIT_VERSION = "tree-sitter-go-units-v2"
 PHP_UNIT_VERSION = "tree-sitter-php-units-v1"
 RUST_UNIT_VERSION = "tree-sitter-rust-units-v1"
-GO_GRAMMAR_URL = "https://codeload.github.com/botanica-consulting/tree-sitter-go/tar.gz/97cacdcb9e1e699f7b3dfed21386da60ed6e63cd"
+GO_GRAMMAR_URL = "https://codeload.github.com/tree-sitter/tree-sitter-go/tar.gz/97cacdcb9e1e699f7b3dfed21386da60ed6e63cd"
+# Same archive bytes; the original fork (botanica-consulting) was deleted, so installs now fetch upstream.
+GO_GRAMMAR_URLS = (GO_GRAMMAR_URL, "https://codeload.github.com/botanica-consulting/tree-sitter-go/tar.gz/97cacdcb9e1e699f7b3dfed21386da60ed6e63cd")
 GO_GRAMMAR_SHA256 = "c653dd381ce89f883393f6d4db7aa1f27772dad79cc932c0f3aff5b15dc9b588"
 GO_EOF_POLICY = "append-one-lf-if-nonempty-without-final-lf-v1"
 TYPESCRIPT_UNIT_VERSION = "typescript-compiler-units-v1"
@@ -96,7 +98,7 @@ def _versions():
         archive = direct["archive_info"]
         hashes = archive.get("hashes", {})
         sha256 = hashes.get("sha256") or archive.get("hash", "").removeprefix("sha256=")
-        bound = direct["url"] == GO_GRAMMAR_URL and sha256 == GO_GRAMMAR_SHA256
+        bound = direct["url"] in GO_GRAMMAR_URLS and sha256 == GO_GRAMMAR_SHA256
     except (metadata.PackageNotFoundError, OSError, ValueError, TypeError, KeyError, AttributeError):
         bound = False
     if not bound:

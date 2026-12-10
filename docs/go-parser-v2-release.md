@@ -5,8 +5,8 @@
 The [seven-error investigation](go-parser-investigation.md) identified six parser-limited attempts and one invalid submitted patch in the frozen Go v1 cohort. Analyzer **0.8.0-beta** implements a distinct **`tree-sitter-go-units-v2`** track:
 
 - Runtime: `tree-sitter==0.26.0`.
-- Grammar: immutable upstream PR #190 source, `botanica-consulting/tree-sitter-go@97cacdcb9e1e699f7b3dfed21386da60ed6e63cd`.
-- Source URL: `https://codeload.github.com/botanica-consulting/tree-sitter-go/tar.gz/97cacdcb9e1e699f7b3dfed21386da60ed6e63cd`.
+- Grammar: immutable upstream PR #190 source, `tree-sitter/tree-sitter-go@97cacdcb9e1e699f7b3dfed21386da60ed6e63cd` (fetched from the upstream repository; the original fork was deleted, same bytes).
+- Source URL: `https://codeload.github.com/tree-sitter/tree-sitter-go/tar.gz/97cacdcb9e1e699f7b3dfed21386da60ed6e63cd`.
 - Archive SHA256: `c653dd381ce89f883393f6d4db7aa1f27772dad79cc932c0f3aff5b15dc9b588`.
 - Explicit EOF policy: `append-one-lf-if-nonempty-without-final-lf-v1`.
 
