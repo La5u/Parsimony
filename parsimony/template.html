@@ -521,6 +521,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   const fadeLegend = (older, selfRun) =>
     (older ? '<span><span class="company-swatch fade-swatch" style="opacity:0.7" aria-hidden="true"></span>Lighter: older generation</span>' : '')
     + (selfRun ? '<span><span class="company-swatch fade-swatch" style="opacity:0.35" aria-hidden="true"></span>Faintest: ' + runsLabel.toLowerCase() + ', not ranked</span>' : '');
+  const percentKeys = ['resolve_rate', 'coverage', 'hlb_macro', 'hlb_all3'];
   const ratioKeys = ['same_net', 'same_cx', 'human_net', ...langKeys], footprintKeys = ['net', 'solved_net', 'churn', 'solved_cx', 'cx', ...ratioKeys];
   const primaryKey = humanFix ? 'human_net' : 'same_net', primaryName = humanFix ? 'Vs. human fix' : 'Vs. others';
   const defaultKey = humanFix || sameTask ? primaryKey : 'solved_net';
@@ -560,6 +561,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
         churn: model.measured_churn_mean, net: model.measured_net_mean, solved_net: model.measured_solved_net_mean,
         solved_cx: model.measured_solved_complexity_mean, same_net: model.same_task_net, same_cx: model.same_task_complexity,
         human_net: model.human_task_net,
+        hlb_macro: model.hlb_macro ?? null, hlb_all3: model.hlb_all3 ?? null, hlb_cost: model.hlb_cost ?? null,
         aa_coding: model.aa_coding, aa_intelligence: model.aa_intelligence, aa_intelligence_latest: model.aa_intelligence_latest,
         ...Object.fromEntries(languages.map(l => ['lang_' + l.key, model.languages?.[l.key]?.[humanFix ? 'human' : 'net'] ?? null]))}[key];
     }
@@ -693,6 +695,10 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const complexity = data.models.some(m => Number.isFinite(m.measured_solved_complexity_mean));
     if (selected) return [{key: 'net', label: 'Net syntax units added'}, {key: 'churn', label: 'Churn'},
       ...(complexity ? [{key: 'cx', label: 'Decision points added'}] : [])];
+    // Harness boards: our size measure against the Harness Leaderboard's own scores.
+    if (data.models.some(m => m.hlb_macro != null)) return [{key: 'human_net', label: 'Net syntax units vs. human fix, same tasks (×)'},
+      {key: 'resolve_rate', label: 'Solved (%)'}, {key: 'hlb_macro', label: 'Harness Leaderboard score (%)'},
+      {key: 'hlb_all3', label: 'Solved in all 3 attempts (%)'}, {key: 'hlb_cost', label: 'Cost per solved task (US cents)'}];
     if (merged) return [{key: 'same_net', label: 'Net syntax units vs. other models (×)'},
       {key: 'same_cx', label: 'Decision points vs. other models (×)'},
       ...(humanFix ? [{key: 'human_net', label: 'Net syntax units vs. human fix (×)'}] : []),
@@ -734,6 +740,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       coverage: 'Share of solved attempts whose patch could be measured (fetched, applied to the task\'s base commit and parsed). Data coverage, not quality.',
       aa_intelligence: table ? '' : 'Outside capability score from Artificial Analysis, matched by model and reasoning effort. Does not affect rank.',
       aa_intelligence_latest: 'The newer version of the Artificial Analysis Intelligence Index, matched the same way. Its tests differ from the previous version, so the two scales are not comparable. Models it has not scored yet are left off. Does not affect rank.',
+      hlb_macro: "The Harness Leaderboard's headline score: mean pass rate over DeepSWE and Terminal-Bench, from its published results. Does not affect rank.",
+      hlb_all3: "Share of DeepSWE tasks solved in all 3 attempts, all languages, from the Harness Leaderboard. Rewards reliability. Does not affect rank.",
+      hlb_cost: 'DeepSWE API cost divided by solved attempts, all languages, in US cents, from the Harness Leaderboard. Does not affect rank.',
       release_date: 'First public release (API or preview) of the underlying model, from vendor announcements. Does not affect rank.',
       aa_coding: 'Outside coding score from Artificial Analysis, matched by model and reasoning effort. Does not affect rank.',
     }[key] || '';
@@ -998,7 +1007,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     // Bars show the X-axis metric; footprints smallest first, percentages and indices largest first.
     const key = currentAxes().x, footprint = footprintKeys.includes(key);
     const units = v => key === 'release_date' ? dateFormat(v) : v.toLocaleString('en-US', {maximumFractionDigits: ratioKeys.includes(key) ? 2 : 1}).replace('-', '−');
-    const percent = ['resolve_rate', 'coverage'].includes(key) ? '%' : ratioKeys.includes(key) ? '×' : '';
+    const percent = percentKeys.includes(key) ? '%' : ratioKeys.includes(key) ? '×' : '';
     let rows = data.models.map((m, i) => ({m, i, v: metricValue(m, i, key), latest: m.latest !== false}))
       .concat(selected ? [] : activeSelfRun().map(m => ({m, i: -1, v: metricValue(m, -1, key), latest: true, selfRun: true})))
       .filter(r => matchesWeight(r.m) && Number.isFinite(r.v));
@@ -1050,7 +1059,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     if (chartType === 'bar') return renderBars();
     const axes = currentAxes(), options = axisOptions();
     const xLabel = options.find(o => o.key === axes.x).label, yLabel = options.find(o => o.key === axes.y).label;
-    const axisFormat = (value, key) => key === 'release_date' ? dateFormat(value) : ratioKeys.includes(key) ? fmt(value, 2) + '×' : fmt(value) + (['resolve_rate', 'coverage'].includes(key) ? '%' : '');
+    const axisFormat = (value, key) => key === 'release_date' ? dateFormat(value) : ratioKeys.includes(key) ? fmt(value, 2) + '×' : fmt(value) + (percentKeys.includes(key) ? '%' : '');
     const shown = data.models.map((m, i) => ({x: metricValue(m, i, axes.x), y: metricValue(m, i, axes.y),
       name: m.name, company: chartGroupOf(m), count: measuredCount(m), match: m.aa_match, latest: m.latest !== false,
       kind: selected ? ((selected[2][i][6] || selected[2][i][0]) === 'f' ? 'failed' : (selected[2][i][6] || selected[2][i][0]) === 'r' ? 'resolved' : 'unknown') : 'all', i, m}))
@@ -1109,7 +1118,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       for (let k = Math.ceil(lo / step - 1e-9); k * step <= hi + step * 1e-9; k++) out.push(+(k * step).toFixed(digits));
       return {values: out, digits};
     };
-    const tickLabel = (v, key, digits) => key === 'release_date' ? dateFormat(v) : v.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits}).replace('-', '−') + (['resolve_rate', 'coverage'].includes(key) ? '%' : ratioKeys.includes(key) ? '×' : '');
+    const tickLabel = (v, key, digits) => key === 'release_date' ? dateFormat(v) : v.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits}).replace('-', '−') + (percentKeys.includes(key) ? '%' : ratioKeys.includes(key) ? '×' : '');
     // The left margin fits the widest y tick label (about 7 units per 12px character), widened
     // when a point left of the fitted x range is plotted to scale so it stays inside the chart.
     const yTickChars = (({values, digits}) => Math.max(2, ...values.map(v => tickLabel(v, axes.y, digits).length)))(roundTicks(ymin, ymax));

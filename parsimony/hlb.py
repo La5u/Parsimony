@@ -53,6 +53,19 @@ def harness_name(agent):
     return HARNESSES.get(harness, harness)
 
 
+BOARD_SCORES = Path(__file__).resolve().parents[1] / 'examples/hlb-deepswe/board-scores.json'
+
+
+def board_scores(agent):
+    """The leaderboard's own scores for a setup, as chart axes (percent and US cents); {} when it has none."""
+    try:
+        s = json.loads(BOARD_SCORES.read_text())['setups'][agent.removeprefix(PREFIX)]
+    except (OSError, KeyError):
+        return {}
+    scaled = lambda v: None if v is None else round(v * 100, 2)
+    return dict(hlb_macro=scaled(s['macro']), hlb_all3=scaled(s['deepswe_pass_all3']), hlb_cost=scaled(s['deepswe_cost_per_pass']))
+
+
 def short_name(agent):
     """Chart label without the harness, which the color shows: 'GLM high', 'DeepSeek low'."""
     model, effort, _ = agent.removeprefix(PREFIX).split('_')

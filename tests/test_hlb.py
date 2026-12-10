@@ -28,7 +28,7 @@ class HarnessLeaderboardTests(unittest.TestCase):
 
     def test_rows_are_colored_by_harness_with_a_short_chart_label(self):
         self.assertEqual(color_group('hlb-deepswe_deepseek-v4.1-flash_low_mini-swe-agent'),
-                         dict(color_group='mini-SWE-agent', short_name='DeepSeek low'))
+                         dict(color_group='mini-SWE-agent', short_name='DeepSeek low', hlb_macro=68.0, hlb_all3=34.23, hlb_cost=15.43))
         self.assertEqual(color_group('deepswe-python_claude-opus'), {})
 
     def test_pages_embed_only_the_logos_of_their_color_groups(self):

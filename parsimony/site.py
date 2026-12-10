@@ -249,7 +249,7 @@ def label(agent):
 def color_group(agent):
     """Harness comparison rows are colored by harness, with a short chart label (the model and effort)."""
     if agent.startswith(hlb.PREFIX):
-        return dict(color_group=hlb.harness_name(agent), short_name=hlb.short_name(agent))
+        return dict(color_group=hlb.harness_name(agent), short_name=hlb.short_name(agent), **hlb.board_scores(agent))
     return {}
 
 
