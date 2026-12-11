@@ -9,7 +9,7 @@ delete data.self_run_models; // Likewise for self-run points.
 delete data.merged; // The all-languages DeepSWE page is checked on its own fixture at the end.
 delete data.icons; // Logos (tests/test_hlb.py) would prefix every name cell.
 // Same-task fields are tested on their own fixture below; the base fixture is the plain-mean board.
-const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['latest', 'line', 'color_group', 'short_name', 'few_tasks', 'partial'].includes(key)));
+const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['latest', 'line', 'color_group', 'short_name', 'few_tasks', 'partial', 'hlb_macro', 'hlb_all3', 'hlb_cost'].includes(key)));
 data.models = [
   {...base, agent: 'alpha', footprint_population_count: 4, measured_churn_mean: 4, name: 'Alpha', score: 10, lower: 4, upper: 16, ci: [1, 90], resolve_rate: .8,
     company: 'Anthropic', latest: true, measured_net_mean: -2, measured_solved_net_mean: 7, measured_attempts: 4, measured_solved_attempts: 2, upstream_solved_attempts: 4, rank_range: [1, 2]},
@@ -1025,11 +1025,20 @@ assert.equal(element('task-picker').hidden, false);
   assert.match(element('show-frontier').title, /release date has none/);
   task('org__repo-1');
   assert.doesNotMatch(element('graph-x').innerHTML, /release_date/);
-  for (const fixture of [mergedPage, {...dated, models: dated.models.map(m => ({...m, color_group: 'Codex'}))}]) {
-    const board = structuredClone(fixture);
+  {
+    const board = structuredClone(mergedPage);
     board.models[0].release_date = '2026-03-12'; board.models[1].release_date = '2025-01-01';
     load(board);
     assert.match(element('graph-y').innerHTML, /value="release_date"/);
+  }
+  // Harness boards chart the Harness Leaderboard's own scores instead; model release dates say nothing about harnesses.
+  {
+    const board = structuredClone({...dated, models: dated.models.map((m, i) => ({...m, color_group: 'Codex', hlb_macro: 50 + i, hlb_all3: 20 + i, hlb_cost: 10 + i}))});
+    board.models[0].release_date = '2026-03-12'; board.models[1].release_date = '2025-01-01';
+    load(board);
+    assert.deepEqual([...element('graph-y').innerHTML.matchAll(/value="([^"]+)"/g)].map(m => m[1]), ['solved_net', 'resolve_rate', 'hlb_macro', 'hlb_all3', 'hlb_cost']);
+    axis('x', 'hlb_cost');
+    assert.match(graph(), /Cost per solved task \(US cents\): 1[012]/);
   }
   dated.models[1].release_date = null;
   load(dated);

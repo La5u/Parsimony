@@ -696,7 +696,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     if (selected) return [{key: 'net', label: 'Net syntax units added'}, {key: 'churn', label: 'Churn'},
       ...(complexity ? [{key: 'cx', label: 'Decision points added'}] : [])];
     // Harness boards: our size measure against the Harness Leaderboard's own scores.
-    if (data.models.some(m => m.hlb_macro != null)) return [{key: 'human_net', label: 'Net syntax units vs. human fix, same tasks (×)'},
+    if (data.models.some(m => m.color_group && m.hlb_macro != null)) return [humanFix ? {key: 'human_net', label: 'Net syntax units vs. human fix, same tasks (×)'}
+        : sameTask ? {key: 'same_net', label: 'Net syntax units vs. other models, same tasks (×)'} : {key: 'solved_net', label: 'Net syntax units added, solved (mean)'},
       {key: 'resolve_rate', label: 'Solved (%)'}, {key: 'hlb_macro', label: 'Harness Leaderboard score (%)'},
       {key: 'hlb_all3', label: 'Solved in all 3 attempts (%)'}, {key: 'hlb_cost', label: 'Cost per solved task (US cents)'}];
     if (merged) return [{key: 'same_net', label: 'Net syntax units vs. other models (×)'},
