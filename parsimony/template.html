@@ -762,8 +762,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   async function chartCanvas() {
     const scale = 2, pad = 16, graph = $('graph');
     const parts = ['release-missing', 'ratio-note', 'graph-legend', 'company-legend', 'graph'].map($).filter(el => !el.hidden && el.offsetHeight);
-    // Hidden older generations and the hover hint are interactive only, so they stay out of the image.
-    const skip = el => getComputedStyle(el).visibility === 'hidden' || !!el.closest('.hover-hint');
+    // Hidden older generations, unlit harness setups and the hover hint are interactive only, so they stay out of the image.
+    const skip = el => { const cs = getComputedStyle(el); return cs.visibility === 'hidden' || Number(cs.opacity) === 0 || !!el.closest('.hover-hint'); };
     const rects = parts.flatMap(el => [el, ...el.querySelectorAll('*')]).filter(el => !skip(el)).map(el => el.getBoundingClientRect()).filter(r => r.width || r.height);
     const g = graph.getBoundingClientRect();
     const left = Math.min(g.left, ...rects.map(r => r.left)), right = Math.max(g.right, ...rects.map(r => r.right));
