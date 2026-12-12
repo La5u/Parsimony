@@ -6,7 +6,7 @@ from pathlib import Path
 import statistics
 
 from .deepswe import cluster
-from .merged_diagnostics import board_directories, load_language
+from .merged_diagnostics import board_directories, load_board
 from .scoring import measured, out_of_scope, score_records
 from .site import human_by_task, label, merged_ratio, min_rank_tasks, solved_by_task, human_pairs, usable_language_pairs
 
@@ -156,6 +156,25 @@ def markdown(report):
     return '\n'.join(lines) + '\n'
 
 
+def write_report(board, boards, inputs, output):
+    """Report on a board whose records have passed score_records validation."""
+    languages, population = {}, 0
+    pairwise = {k: {} for k in METRICS[1:]}
+    for lang, (panel, records) in boards.items():
+        population += len({cluster(t) for t in panel['tasks']} | {cluster(r['task_id']) for r in records})
+        languages[lang] = language_pairs(records)
+        for key, subset in pairwise.items():
+            subset[lang] = pair_support(records, languages[lang], key)
+    report = dict(version='merged-metric-robustness-v1', board=board, inputs=inputs,
+                  **compare(languages, min_rank_tasks(population)))
+    for key, subset in pairwise.items():
+        pair = compare(subset, report['min_rank_tasks'], ('net_units', key))
+        report['metrics'][key]['pairwise'] = dict(ranked=pair['ranked'], **pair['metrics'][key])
+    path = output / f'metric-{board}'
+    path.with_suffix('.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
+    path.with_suffix('.md').write_text(markdown(report))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -163,23 +182,11 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for board, directories in board_directories(args.go_dir).items():
-        languages, inputs, population = {}, {}, 0
-        pairwise = {k: {} for k in METRICS[1:]}
-        for lang, directory in directories.items():
-            panel, records, inputs[lang] = load_language(directory)
+        boards, inputs = load_board(directories)
+        for panel, records in boards.values():
             score_records(panel, records)
-            population += len({cluster(t) for t in panel['tasks']} | {cluster(r['task_id']) for r in records})
-            languages[lang] = language_pairs(records)
-            for key, subset in pairwise.items():
-                subset[lang] = pair_support(records, languages[lang], key)
-        report = dict(version='merged-metric-robustness-v1', board=board, inputs=inputs,
-                      **compare(languages, min_rank_tasks(population)))
-        for key, subset in pairwise.items():
-            pair = compare(subset, report['min_rank_tasks'], ('net_units', key))
-            report['metrics'][key]['pairwise'] = dict(ranked=pair['ranked'], **pair['metrics'][key])
-        path = args.output / f'metric-{board}'
-        path.with_suffix('.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
-        path.with_suffix('.md').write_text(markdown(report))
+        write_report(board, boards, inputs, args.output)
+        del boards
 
 
 if __name__ == '__main__':

@@ -57,6 +57,4 @@ done
 # Milestone boards use local Go inputs even during offline rebuilds.
 merged_args=(--output "$OUT")
 if [ -n "$GO" ]; then merged_args+=(--go-dir "$GO"); fi
-python -m parsimony.merged_diagnostics "${merged_args[@]}"
-python -m parsimony.metric_robustness "${merged_args[@]}"
-python -m parsimony.harness_effects --output "$OUT"
+python -m parsimony.merged_diagnostics --all-reports "${merged_args[@]}"

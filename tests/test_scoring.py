@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from parsimony.scoring import freeze, score_records, task_score
+from parsimony.scoring import freeze, indexed_percentile, percentile, score_records, task_score
 
 
 def record(agent='a', task='task', net=10, churn=10, resolved=True):
@@ -22,6 +22,11 @@ class ScoringTests(unittest.TestCase):
     def setUp(self):
         self.panel = freeze([record('a', net=5, churn=9), record('b'),
                              record('c', net=10, churn=30)], 'test-panel')
+
+    def test_indexed_percentile_matches_linear_scan_with_ties(self):
+        for refs in [[0], [-4, 0, 0, 2, 4], [3] * 100]:
+            for value in range(-5, 6):
+                self.assertEqual(indexed_percentile(value, refs), percentile(value, refs))
 
     def test_iterators_match_lists(self):
         rows = [record('a'), record('b')]

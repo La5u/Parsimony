@@ -4,6 +4,8 @@ from datetime import date
 import hashlib
 from html import escape
 import json
+from math import fsum
+from operator import itemgetter
 import random
 import re
 import statistics
@@ -372,8 +374,15 @@ def bootstrap(board, draws, seed):
     """
     tasks = list(board[0]['tasks'])
     groups = {}
-    for t in tasks:  # items task#attempt of one task are resampled together
-        groups.setdefault(t.split('#', 1)[0], []).append(t)
+    for i, t in enumerate(tasks):  # items task#attempt of one task are resampled together
+        groups.setdefault(t.split('#', 1)[0], []).append(i)
+    # Gather numeric columns once. itemgetter performs each draw in C, and
+    # fsum preserves the original fmean arithmetic even for repeated tasks.
+    columns = {}
+    for entry in board:
+        lower = tuple(entry['tasks'][t]['lower'] for t in tasks)
+        upper = tuple(entry['tasks'][t]['upper'] for t in tasks)
+        columns[entry['agent']] = lower, None if lower == upper else upper
     groups = list(groups.values())
     rng = random.Random(seed)
     lows = {e['agent']: [] for e in board}
@@ -381,8 +390,12 @@ def bootstrap(board, draws, seed):
     top = dict.fromkeys(lows, 0.0)
     for _ in range(draws):
         drawn = [t for g in rng.choices(groups, k=len(groups)) for t in g]
-        low = {e['agent']: statistics.fmean(e['tasks'][t]['lower'] for t in drawn) for e in board}
-        high = {e['agent']: statistics.fmean(e['tasks'][t]['upper'] for t in drawn) for e in board}
+        get = itemgetter(*drawn)
+        n = len(drawn)
+        low, high = {}, {}
+        for agent, (lower, upper) in columns.items():
+            low[agent] = fsum(get(lower)) / n if n > 1 else float(get(lower))
+            high[agent] = low[agent] if upper is None else (fsum(get(upper)) / n if n > 1 else float(get(upper)))
         mid = {a: low[a] + high[a] for a in low}
         best = max(mid.values())
         winners = [a for a, v in mid.items() if abs(v - best) < 1e-12]
@@ -462,7 +475,7 @@ def ranked_peers(per_model, minimum):
         eligible = next_eligible
 
 
-def same_task(own, typical, seed, leave_out=True):
+def same_task(own, typical, seed, leave_out=True, *, intervals=True):
     """Code a model wrote relative to the other models on the same solved tasks (1 = the same as them).
 
     Ratio of sums over the shared tasks: the model's own per-task means over the other models' per-task
@@ -475,7 +488,7 @@ def same_task(own, typical, seed, leave_out=True):
         denominator = sum(b for _, b in pairs)
         ratio = sum(a for a, _ in pairs) / denominator if pairs and denominator > 0 else None
         interval = None
-        if ratio is not None and len(pairs) >= SAME_TASK_MIN_INTERVAL:
+        if intervals and ratio is not None and len(pairs) >= SAME_TASK_MIN_INTERVAL:
             rng, draws = random.Random(f'{seed}:{key}'), []
             for _ in range(1000):
                 drawn = rng.choices(pairs, k=len(pairs))
@@ -505,7 +518,7 @@ def human_pairs(own, human):
     return [(values[0], human[t]) for t, values in own.items() if t in human]
 
 
-def human_task(own, human, seed):
+def human_task(own, human, seed, *, intervals=True):
     """Net units a model added relative to the human fix on the same solved tasks (1 = the same as the human).
 
     Ratio of sums like same_task, so a human fix with net ≈ 0 (many delete or replace code) cannot blow it up.
@@ -514,7 +527,7 @@ def human_task(own, human, seed):
     denominator = sum(b for _, b in pairs)
     ratio = sum(a for a, _ in pairs) / denominator if pairs and denominator > 0 else None
     interval = None
-    if ratio is not None and len(pairs) >= SAME_TASK_MIN_INTERVAL:
+    if intervals and ratio is not None and len(pairs) >= SAME_TASK_MIN_INTERVAL:
         rng, draws = random.Random(f'{seed}:human'), []
         for _ in range(1000):
             drawn = rng.choices(pairs, k=len(pairs))
@@ -577,7 +590,7 @@ def human_rank_ranges(models, panels, seed, draws=1000):
             m['human_rank_range'] = [history[int(q * (len(history) - 1))] for q in (.025, .975)]
 
 
-def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
+def build(panel, records, draws=2000, seed=42, *, include_intervals=True):
     # Archived score diagnostics only; footprint means below determine the published order.
     board = sorted(score_records(panel, records),
                    key=lambda e: -(e['score'] if e['score'] is not None else (e['lower'] + e['upper']) / 2))
@@ -592,7 +605,11 @@ def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
             if r['task_id'] in task_urls and task_urls[r['task_id']] != url:
                 raise ValueError(f"conflicting task URLs: {r['task_id']}")
             task_urls[r['task_id']] = url
-    common, intervals = bootstrap(board, draws, seed)
+    # Combined boards resample their own ratios and never use single-language intervals.
+    if include_intervals:
+        common, intervals = bootstrap(board, draws, seed)
+    else:
+        common, intervals = len(panel['tasks']), {}
     population_tasks = set(panel['tasks']) | {t for group in groups.values() for t in group}
     models = []
     for entry in board:
@@ -629,8 +646,8 @@ def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
             measured_solved_net_mean=statistics.fmean(solved_footprints) if solved_footprints else None,
             measured_solved_complexity_mean=mean_complexity(r for r in footprint_records if r['resolved']),
             measured_churn_mean=statistics.fmean(m['churn'] for m in measured_metrics) if measured_metrics else None,
-            lower=entry['lower'], upper=entry['upper'], ci=intervals[entry['agent']]['ci'],
-            top=intervals[entry['agent']]['top'],
+            lower=entry['lower'], upper=entry['upper'], ci=intervals[entry['agent']]['ci'] if include_intervals else None,
+            top=intervals[entry['agent']]['top'] if include_intervals else None,
             success_credit=entry['success_credit'], failure_penalty=entry['failure_penalty'],
             known_failure_penalty=known_penalty,
             solved_mean=statistics.fmean(solved_scores) if solved_scores else None,
@@ -650,9 +667,9 @@ def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
     human_net = human_by_task(records)
     for m in models:
         m.update(same_task(per_model[m['agent']], typical, f"{seed}:{m['agent']}",
-                           leave_out=m['agent'] in eligible_peers))
+                           leave_out=m['agent'] in eligible_peers, intervals=include_intervals))
         if human_net:
-            m.update(human_task(per_model[m['agent']], human_net, f"{seed}:{m['agent']}"))
+            m.update(human_task(per_model[m['agent']], human_net, f"{seed}:{m['agent']}", intervals=include_intervals))
     # Align the minimum-task gate with the active ranking metric (human-fix ratio when present, else peer ratio).
     has_human = any(m.get('human_task_net') is not None for m in models)
     rank_field = 'human_task_net' if has_human else 'same_task_net'
@@ -717,7 +734,7 @@ def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
             cells.append(cell)
         footprint_tasks.append([task, (scored_tasks.get(task) or [None, None])[1], cells])
     # Pooled panels label references agent#attempt; count models, not attempts.
-    if has_human and include_ranks:
+    if has_human and include_intervals:
         human_rank_ranges(models, [reference_panel(per_model, human_net)], seed)
     references = {r['agent'].split('#', 1)[0] for refs in panel['tasks'].values() for r in refs}
     versions = sorted({m.group(1) for a in order if (m := VERSION_OF.match(a))},
@@ -771,7 +788,7 @@ def build_merged(boards, draws=2000, seed=42):
     languages, models, self_run_typical = [], {}, {}
     panels = {}
     for language, panel, records in boards:
-        board = build(panel, records, draws=draws, seed=seed, include_ranks=False)
+        board = build(panel, records, draws=draws, seed=seed, include_intervals=False)
         groups = {}
         for r in records:
             groups.setdefault(r['agent'], []).append(r)

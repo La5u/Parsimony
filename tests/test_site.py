@@ -12,7 +12,7 @@ from unittest import mock
 
 from parsimony.scoring import freeze
 from parsimony.benchmark import read_jsonl
-from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation, generation_ranks, human_rank_ranges, human_task, label, main, merged_ratio, min_rank_tasks,
+from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, bootstrap, build, build_merged, company, generation, generation_ranks, human_rank_ranges, human_task, label, main, merged_ratio, min_rank_tasks,
                             newest_generation, open_weight, published_sources, render, same_task)
 from tests.test_scoring import record
 from parsimony import storage
@@ -26,6 +26,16 @@ class SiteTests(unittest.TestCase):
                                               c=[30] * 5, d=[0] * 5))
         human_rank_ranges(models, [panel], 42, draws=100)
         self.assertEqual([m.get('human_rank_range') for m in models], [[1, 1], [1, 1], [3, 3], None])
+
+    def test_bootstrap_groups_attempts_and_handles_single_drawn_value(self):
+        tasks = {'a#1': dict(lower=1, upper=3), 'a#2': dict(lower=5, upper=7)}
+        point = {t: dict(lower=4, upper=4) for t in tasks}
+        n, result = bootstrap([dict(agent='bounds', tasks=tasks), dict(agent='point', tasks=point)], 10, 42)
+        self.assertEqual(n, 2)
+        self.assertEqual(result['bounds'], dict(ci=[3, 5], top=.5))
+        self.assertEqual(result['point'], dict(ci=[4, 4], top=.5))
+        _, single = bootstrap([dict(agent='one', tasks={'t': tasks['a#1']})], 10, 42)
+        self.assertEqual(single['one'], dict(ci=[1, 3], top=1))
 
     def test_release_dates(self):
         for name in ['Claude Opus 4.6 (max) · DeepSWE 1.0', 'Claude Opus 4.6 (high)', 'Claude Opus 4.6']:
@@ -607,7 +617,9 @@ class MergedDeepSWETests(unittest.TestCase):
             records = [r for path in sorted(directory.glob('*.jsonl*')) for r in read_jsonl(path)]
             boards.append((language, panel, records))
             expected[language] = {m['agent']: m['same_task_net'] for m in build(panel, records, draws=20)['models']}
-        data = build_merged(boards, draws=20)
+        with mock.patch('parsimony.site.bootstrap', side_effect=AssertionError('unused per-language bootstrap')):
+            data = build_merged(boards, draws=20)
+        self.assertTrue(any(m['human_task_net_ci'] for m in data['models']))
         self.assertEqual([(l['key'], l['tasks'], l['attempts']) for l in data['merged']['languages']],
                          [('javascript', 5, 4), ('typescript', 35, 4)])
         self.assertEqual(len(data['models']), 38)  # 26 v1.1 configurations + 12 DeepSWE 1.0

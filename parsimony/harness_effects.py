@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import fmean
 
 from . import hlb
-from .merged_diagnostics import board_directories, load_language, repositories
+from .merged_diagnostics import board_directories, load_board, repositories
 from .scoring import measured, out_of_scope, score_records
 
 METRICS = {'net_units': 'Net units', 'units_added': 'Units added', 'churn': 'Churn',
@@ -16,13 +16,11 @@ METRICS = {'net_units': 'Net units', 'units_added': 'Units added', 'churn': 'Chu
 FACTORS = ('harness', 'model', 'effort')
 
 
-def collect(directories):
+def collect(boards):
     """One equally weighted observation per task, model, effort and harness."""
-    tasks, inputs = {}, {}
+    tasks = {}
     attempts = 0
-    for language, directory in directories.items():
-        panel, records, inputs[language] = load_language(directory)
-        score_records(panel, records)
+    for language, (_, records) in boards.items():
         repos = repositories(records)
         pooled = defaultdict(list)
         for r in records:
@@ -39,7 +37,7 @@ def collect(directories):
             key = language, task, repos[task].casefold()
             tasks.setdefault(key, {})[model, effort, harness] = {
                 k: fmean(m[k] for m in rows) for k in METRICS}
-    return tasks, attempts, inputs
+    return tasks, attempts
 
 
 def paired(tasks, metric, models):
@@ -226,14 +224,22 @@ def markdown(data):
     return '\n'.join(lines) + '\n'
 
 
+def write_report(boards, inputs, output):
+    """Report on the validated harness board."""
+    data = report(*collect(boards), inputs)
+    (output / 'harness-effects.json').write_text(json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + '\n')
+    (output / 'harness-effects.md').write_text(markdown(data))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    data = report(*collect(board_directories()['index']))
+    boards, inputs = load_board(board_directories()['index'])
+    for panel, records in boards.values():
+        score_records(panel, records)
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / 'harness-effects.json').write_text(json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + '\n')
-    (args.output / 'harness-effects.md').write_text(markdown(data))
+    write_report(boards, inputs, args.output)
 
 
 if __name__ == '__main__':

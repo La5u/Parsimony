@@ -1,5 +1,6 @@
 """Offline 80/20 task-normalized scoring of existing full-file measurements."""
 import argparse
+from bisect import bisect_left, bisect_right
 import hashlib
 import json
 import math
@@ -127,7 +128,18 @@ def percentile(value, references):
     return sum((value < ref) + 0.5 * (value == ref) for ref in references) / len(references)
 
 
-def task_score(record, refs):
+def reference_index(refs):
+    churns = sorted(r['metrics']['churn'] for r in refs)
+    return (sorted(r['metrics']['net_units'] for r in refs), churns,
+            max(1, statistics.median(churns)) if churns else None)
+
+
+def indexed_percentile(value, ordered):
+    # Same strict wins and half-credit ties as percentile(), without a scan per candidate.
+    return (len(ordered) - .5 * (bisect_left(ordered, value) + bisect_right(ordered, value))) / len(ordered)
+
+
+def task_score(record, refs, *, index=None):
     """Return a point or conservative bounds; missing data never means zero."""
     if record is None:
         return dict(status='unknown', score=None, lower=-25, upper=100)
@@ -163,13 +175,13 @@ def task_score(record, refs):
     actual = record['provenance']
     require((actual.get('repo'), actual.get('base_commit')) == (expected['repo'], expected['base_commit']),
             'candidate base repository/commit differs from frozen reference')
+    nets, churns, scale = index if index is not None else reference_index(refs)
     if resolved:
-        net = percentile(m['net_units'], [r['metrics']['net_units'] for r in refs])
-        churn = percentile(m['churn'], [r['metrics']['churn'] for r in refs])
+        net = indexed_percentile(m['net_units'], nets)
+        churn = indexed_percentile(m['churn'], churns)
         score = 1 + 99 * (0.8 * net + 0.2 * churn)
         details = dict(net_percentile=net, churn_percentile=churn)
     else:
-        scale = max(1, statistics.median(r['metrics']['churn'] for r in refs))
         growth = max(m['net_units'], 0)
         burden = 0.8 * growth / (scale + growth) + 0.2 * m['churn'] / (scale + m['churn'])
         score = -25 * burden
@@ -219,8 +231,9 @@ def score_records(panel, records):
                     (expected['repo'], expected['base_commit']), 'candidate base differs from frozen population')
         groups.setdefault(r['agent'], {})[r['task_id']] = r
     results = []
+    indices = {t: reference_index(refs) for t, refs in panel['tasks'].items()}
     for agent, group in sorted(groups.items()):
-        tasks = {t: task_score(group.get(t), refs) for t, refs in panel['tasks'].items()}
+        tasks = {t: task_score(group.get(t), refs, index=indices[t]) for t, refs in panel['tasks'].items()}
         n = len(tasks)
         known = [v['score'] for v in tasks.values() if v['score'] is not None]
         complete = len(known) == n

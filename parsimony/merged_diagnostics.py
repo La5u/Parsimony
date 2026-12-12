@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 from . import site, storage
-from .benchmark import read_jsonl
 from .deepswe import cluster
 from .scoring import score_records
 
@@ -31,9 +30,23 @@ def board_directories(go_dir=None):
 def load_language(directory):
     panel = directory / 'score-panel.json'
     paths = [p for p in sorted(directory.glob('*.jsonl*')) if p.name.removesuffix('.gz') != 'population.jsonl']
-    inputs = [dict(file=p.name.removesuffix('.gz'), sha256=hashlib.sha256(storage.read_bytes(p)).hexdigest())
-              for p in [panel, *paths]]
-    return json.loads(storage.read_text(panel)), [r for p in paths for r in read_jsonl(p)], inputs
+    inputs = []
+
+    def read(path):
+        raw = storage.read_bytes(path)
+        inputs.append(dict(file=path.name.removesuffix('.gz'), sha256=hashlib.sha256(raw).hexdigest()))
+        return raw
+
+    return json.loads(read(panel)), [json.loads(line) for p in paths for line in read(p).split(b'\n')
+                                     if line.strip()], inputs
+
+
+def load_board(directories):
+    boards, inputs = {}, {}
+    for lang, directory in directories.items():
+        panel, records, inputs[lang] = load_language(directory)
+        boards[lang] = panel, records
+    return boards, inputs
 
 
 def repositories(records):
@@ -188,13 +201,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--go-dir', type=Path, help='DeepSWE Go scalars including release 1.0, required for models')
+    parser.add_argument('--all-reports', action='store_true',
+                        help='Reuse the validated board inputs for metric and harness reports')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for board, directories in board_directories(args.go_dir).items():
-        boards, inputs = {}, {}
-        for lang, directory in directories.items():
-            panel, records, inputs[lang] = load_language(directory)
-            boards[lang] = panel, records
+        boards, inputs = load_board(directories)
         html = (ROOT / 'site' / f'{board}.html').read_text()
         page = json.loads(html.split('id="parsimony-data" type="application/json">')[1].split('</script>')[0])
         report = dict(board=board, inputs=inputs, **diagnose(boards, page))
@@ -203,6 +215,13 @@ def main():
         path.with_suffix('.md').write_text(markdown(board, report))
         print(f"{board}: verified {len(report['models'])} entries, {report['leader_changes']} "
               f"leader changes in {report['repositories']} omissions")
+
+        if args.all_reports:
+            from . import harness_effects, metric_robustness
+            metric_robustness.write_report(board, boards, inputs, args.output)
+            if board == 'index':
+                harness_effects.write_report(boards, inputs, args.output)
+        del boards  # release the large reference panels before loading the next board
 
 
 if __name__ == '__main__':
