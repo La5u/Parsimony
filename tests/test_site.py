@@ -12,13 +12,21 @@ from unittest import mock
 
 from parsimony.scoring import freeze
 from parsimony.benchmark import read_jsonl
-from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation, generation_ranks, human_task, label, main, merged_ratio, min_rank_tasks,
+from parsimony.site import (add_rank_ranges, attach_release_dates, base_model_name, build, build_merged, company, generation, generation_ranks, human_rank_ranges, human_task, label, main, merged_ratio, min_rank_tasks,
                             newest_generation, open_weight, published_sources, render, same_task)
 from tests.test_scoring import record
 from parsimony import storage
 
 
 class SiteTests(unittest.TestCase):
+    def test_joint_ranks_preserve_ties_and_exclude_unranked_setups(self):
+        models = [dict(agent=a, human_task_net=1, human_task_net_tasks=5) for a in 'abcd']
+        models[-1]['few_tasks'] = True
+        panel = dict(human=[10] * 5, net=dict(a=[1, 2, 20, 1, 2], b=[1, 2, 20, 1, 2],
+                                              c=[30] * 5, d=[0] * 5))
+        human_rank_ranges(models, [panel], 42, draws=100)
+        self.assertEqual([m.get('human_rank_range') for m in models], [[1, 1], [1, 1], [3, 3], None])
+
     def test_release_dates(self):
         for name in ['Claude Opus 4.6 (max) · DeepSWE 1.0', 'Claude Opus 4.6 (high)', 'Claude Opus 4.6']:
             self.assertEqual(base_model_name(name), 'Claude Opus 4.6')

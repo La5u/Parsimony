@@ -1,0 +1,3000 @@
+{
+  "diagnostic_version": "same-task-net-diagnostics-v2",
+  "panel": "swe-bench-multilingual-typescript-17",
+  "min_rank_tasks": 8,
+  "ranking_metric": "human-task-net-ratio-v1",
+  "limitations": [
+    "Descriptive sensitivity, not confidence intervals or a replacement ranking.",
+    "Successful measured repairs only; missing footprints are not imputed.",
+    "Omissions keep the original board metric and minimum task count.",
+    "Human fixes are independent of competitors, so peer omission is inapplicable.",
+    "Pairwise comparisons use all shared solved measured base tasks, without the three-peer gate.",
+    "Repository omission tests influence; it is not a repository-cluster bootstrap.",
+    "Harness, retry policy and upstream outcome validity are not inferred from model labels.",
+    "Combined-language ranking is not evaluated; run this separately for each language board."
+  ],
+  "base_tasks": 12,
+  "repositories": 3,
+  "models": {
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku": {
+      "name": "Claude Haiku 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.7027027027027026,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 7,
+        "published_resolved_attempts": 7,
+        "eligible_solved_attempts": 6,
+        "eligible_solved_base_tasks": 6,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 6,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 74,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5,
+      "nonpositive_comparison_tasks": 1,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.7623762376237624,
+          4.405405405405405
+        ],
+        "max_abs_ratio_change": 1.9403264650789402,
+        "top_influences": [
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.7623762376237624,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -1.9403264650789402,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 4.405405405405405,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 1.7027027027027026,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 4.315789473684211,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 1.613086770981508,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          1.0119047619047619,
+          127.0
+        ],
+        "max_abs_ratio_change": 124.29729729729729,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 127.0,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 124.29729729729729,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 1.0119047619047619,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": -1.6907979407979408,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 2.984126984126984,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 0.28142428142428155,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus": {
+      "name": "Claude Opus 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 0.527027027027027,
+      "rank": 1,
+      "coverage": {
+        "resolved_records": 9,
+        "published_resolved_attempts": 9,
+        "eligible_solved_attempts": 8,
+        "eligible_solved_base_tasks": 8,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 8,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 74,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 8,
+        "rank_range": [
+          1,
+          2
+        ],
+        "ratio_range": [
+          0.02631578947368421,
+          1.1891891891891893
+        ],
+        "max_abs_ratio_change": 0.6621621621621623,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 1.1891891891891893,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.6621621621621623,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 0.02631578947368421,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.5007112375533428,
+            "rank_change": null
+          },
+          {
+            "removed": "babel__babel-14532",
+            "ratio": 0.3492063492063492,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.17782067782067779,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.3492063492063492,
+          6.0
+        ],
+        "max_abs_ratio_change": 5.472972972972973,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 6.0,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 5.472972972972973,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 0.3492063492063492,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.17782067782067779,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.5952380952380952,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 0.06821106821106826,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet": {
+      "name": "Claude Sonnet 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.6081081081081081,
+      "rank": 6,
+      "coverage": {
+        "resolved_records": 9,
+        "published_resolved_attempts": 9,
+        "eligible_solved_attempts": 8,
+        "eligible_solved_base_tasks": 8,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 8,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 74,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 8,
+        "rank_range": [
+          5,
+          6
+        ],
+        "ratio_range": [
+          0.7425742574257426,
+          3.189189189189189
+        ],
+        "max_abs_ratio_change": 1.581081081081081,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 3.189189189189189,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 1.581081081081081,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.7425742574257426,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.8655338506823655,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 1.894736842105263,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.28662873399715494,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.6904761904761905,
+          71.0
+        ],
+        "max_abs_ratio_change": 69.39189189189189,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 71.0,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 69.39189189189189,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.6904761904761905,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -0.9176319176319176,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.7301587301587302,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.12205062205062212,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus": {
+      "name": "Claude Opus 4.6 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.1419753086419753,
+      "rank": 3,
+      "coverage": {
+        "resolved_records": 10,
+        "published_resolved_attempts": 10,
+        "eligible_solved_attempts": 9,
+        "eligible_solved_base_tasks": 9,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 9,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 162,
+      "largest_abs_comparison_task": "babel__babel-15649",
+      "largest_abs_comparison_share": 0.46296296296296297,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          2,
+          4
+        ],
+        "ratio_range": [
+          0.8095238095238095,
+          1.472
+        ],
+        "max_abs_ratio_change": 0.33245149911816574,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 1.472,
+            "rank": 2,
+            "comparison_tasks": 8,
+            "ratio_change": 0.3300246913580247,
+            "rank_change": -1
+          },
+          {
+            "removed": "babel__babel-16130",
+            "ratio": 1.2080536912751678,
+            "rank": 4,
+            "comparison_tasks": 8,
+            "ratio_change": 0.06607838263319255,
+            "rank_change": 1
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 1.1825396825396826,
+            "rank": 2,
+            "comparison_tasks": 8,
+            "ratio_change": 0.040564373897707284,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.7965116279069767,
+          1.6629213483146068
+        ],
+        "max_abs_ratio_change": 0.5209460396726315,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 1.6629213483146068,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.5209460396726315,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.7965116279069767,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.34546368073499856,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.3492063492063493,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 0.20723104056437402,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2": {
+      "name": "DeepSeek V3.2 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.130434782608696,
+      "rank": 7,
+      "coverage": {
+        "resolved_records": 8,
+        "published_resolved_attempts": 8,
+        "eligible_solved_attempts": 8,
+        "eligible_solved_base_tasks": 8,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 8,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 138,
+      "largest_abs_comparison_task": "babel__babel-15649",
+      "largest_abs_comparison_share": 0.5434782608695652,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 8,
+        "rank_range": [
+          5,
+          8
+        ],
+        "ratio_range": [
+          1.412121212121212,
+          3.2698412698412698
+        ],
+        "max_abs_ratio_change": 1.139406487232574,
+        "top_influences": [
+          {
+            "removed": "babel__babel-15649",
+            "ratio": 3.2698412698412698,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 1.139406487232574,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 1.412121212121212,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.7183135704874837,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 2.633663366336634,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.503228583727938,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          1.4662162162162162,
+          3.1746031746031744
+        ],
+        "max_abs_ratio_change": 1.0441683919944786,
+        "top_influences": [
+          {
+            "removed": "babel/babel",
+            "ratio": 3.1746031746031744,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 1.0441683919944786,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 1.4662162162162162,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -0.6642185663924796,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 2.6307692307692307,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 0.500334448160535,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash": {
+      "name": "Gemini 3 Flash \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.3783783783783783,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 8,
+        "published_resolved_attempts": 8,
+        "eligible_solved_attempts": 7,
+        "eligible_solved_base_tasks": 7,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 7,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 74,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.9801980198019802,
+          2.72972972972973
+        ],
+        "max_abs_ratio_change": 1.3513513513513515,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 2.72972972972973,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 1.3513513513513515,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 1.9473684210526316,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.5689900426742533,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.9801980198019802,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.3981803585763981,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.7857142857142857,
+          65.0
+        ],
+        "max_abs_ratio_change": 63.62162162162162,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 65.0,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 63.62162162162162,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.7857142857142857,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": -0.5926640926640926,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.1587301587301588,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.21964821964821946,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro": {
+      "name": "Gemini 3 Pro \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.6891891891891893,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 8,
+        "published_resolved_attempts": 8,
+        "eligible_solved_attempts": 7,
+        "eligible_solved_base_tasks": 7,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 7,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 74,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.7128712871287128,
+          3.2972972972972974
+        ],
+        "max_abs_ratio_change": 1.6081081081081081,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 3.2972972972972974,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 1.6081081081081081,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.7128712871287128,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.9763179020604764,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 2.3421052631578947,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.6529160739687054,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.6428571428571429,
+          86.0
+        ],
+        "max_abs_ratio_change": 84.3108108108108,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 86.0,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 84.3108108108108,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.6428571428571429,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": -1.0463320463320462,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.746031746031746,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.05684255684255679,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_glm-5": {
+      "name": "GLM-5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 0.7583892617449665,
+      "rank": 2,
+      "coverage": {
+        "resolved_records": 10,
+        "published_resolved_attempts": 10,
+        "eligible_solved_attempts": 9,
+        "eligible_solved_base_tasks": 9,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 9,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 149,
+      "largest_abs_comparison_task": "babel__babel-15649",
+      "largest_abs_comparison_share": 0.5033557046979866,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          2
+        ],
+        "ratio_range": [
+          0.4594594594594595,
+          1.0
+        ],
+        "max_abs_ratio_change": 0.298929802285507,
+        "top_influences": [
+          {
+            "removed": "babel__babel-15649",
+            "ratio": 0.4594594594594595,
+            "rank": 1,
+            "comparison_tasks": 8,
+            "ratio_change": -0.298929802285507,
+            "rank_change": -1
+          },
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 1.0,
+            "rank": 1,
+            "comparison_tasks": 8,
+            "ratio_change": 0.24161073825503354,
+            "rank_change": -1
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 0.7168141592920354,
+            "rank": 1,
+            "comparison_tasks": 8,
+            "ratio_change": -0.041575102452931056,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.38095238095238093,
+          1.0526315789473684
+        ],
+        "max_abs_ratio_change": 0.3774368807925855,
+        "top_influences": [
+          {
+            "removed": "babel/babel",
+            "ratio": 0.38095238095238093,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.3774368807925855,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 1.0526315789473684,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.2942423172024019,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.7672955974842768,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.008906335739310323,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high": {
+      "name": "GPT-5.2 (high) \u00b7 mini-SWE-agent 2.0",
+      "ratio": 0.868421052631579,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 8,
+        "published_resolved_attempts": 8,
+        "eligible_solved_attempts": 7,
+        "eligible_solved_base_tasks": 7,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 7,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 114,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.32456140350877194,
+      "nonpositive_comparison_tasks": 1,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.7051282051282052,
+          1.2727272727272727
+        ],
+        "max_abs_ratio_change": 0.4043062200956937,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 1.2727272727272727,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.4043062200956937,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 0.7051282051282052,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.1632928475033738,
+            "rank_change": null
+          },
+          {
+            "removed": "babel__babel-16130",
+            "ratio": 0.7524752475247525,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": -0.1159458051068265,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.7,
+          1.3170731707317074
+        ],
+        "max_abs_ratio_change": 0.4486521181001284,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 1.3170731707317074,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 0.4486521181001284,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 0.7,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -0.16842105263157903,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.8350515463917526,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -0.033369506239826374,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini": {
+      "name": "GPT-5 mini \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.1764705882352942,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 5,
+        "published_resolved_attempts": 5,
+        "eligible_solved_attempts": 4,
+        "eligible_solved_base_tasks": 4,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 4,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 51,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.7254901960784313,
+      "nonpositive_comparison_tasks": 1,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.44871794871794873,
+          4.071428571428571
+        ],
+        "max_abs_ratio_change": 2.894957983193277,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 4.071428571428571,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": 2.894957983193277,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 2.2,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": 1.023529411764706,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.44871794871794873,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": -0.7277526395173455,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 1,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.410958904109589,
+          1.1764705882352942
+        ],
+        "max_abs_ratio_change": 0.7655116841257051,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": null,
+            "rank": null,
+            "comparison_tasks": 2,
+            "ratio_change": null,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.410958904109589,
+            "rank": null,
+            "comparison_tasks": 2,
+            "ratio_change": -0.7655116841257051,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.1764705882352942,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 0.0,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5": {
+      "name": "Kimi K2.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.2419354838709675,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 6,
+        "published_resolved_attempts": 6,
+        "eligible_solved_attempts": 5,
+        "eligible_solved_base_tasks": 5,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 5,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 62,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.5967741935483871,
+      "nonpositive_comparison_tasks": 1,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          0.42696629213483145,
+          5.52
+        ],
+        "max_abs_ratio_change": 3.278064516129032,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 5.52,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 3.278064516129032,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 4.5,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 2.2580645161290325,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.42696629213483145,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": -1.8149691917361361,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 1,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.39285714285714285,
+          2.5294117647058822
+        ],
+        "max_abs_ratio_change": 1.8490783410138247,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": null,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": null,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.39285714285714285,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": -1.8490783410138247,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 2.5294117647058822,
+            "rank": null,
+            "comparison_tasks": 4,
+            "ratio_change": 0.2874762808349147,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260216_mini-v2.0.0a0_minimax-2-5": {
+      "name": "MiniMax M2.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 3.44,
+      "rank": 10,
+      "coverage": {
+        "resolved_records": 9,
+        "published_resolved_attempts": 9,
+        "eligible_solved_attempts": 8,
+        "eligible_solved_base_tasks": 8,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 8,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 50,
+      "largest_abs_comparison_task": "facebook__docusaurus-10130",
+      "largest_abs_comparison_share": 0.72,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 8,
+        "rank_range": [
+          5,
+          10
+        ],
+        "ratio_range": [
+          1.4935064935064934,
+          10.714285714285714
+        ],
+        "max_abs_ratio_change": 7.274285714285714,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 10.714285714285714,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 7.274285714285714,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 1.4935064935064934,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -1.9464935064935065,
+            "rank_change": null
+          },
+          {
+            "removed": "babel__babel-16130",
+            "ratio": 4.513513513513513,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 1.0735135135135132,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          1.65,
+          10.714285714285714
+        ],
+        "max_abs_ratio_change": 7.274285714285714,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 10.714285714285714,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 7.274285714285714,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 1.65,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -1.79,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 3.6538461538461537,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 0.2138461538461538,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex": {
+      "name": "GPT-5.2 Codex \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.6551724137931036,
+      "rank": 9,
+      "coverage": {
+        "resolved_records": 9,
+        "published_resolved_attempts": 9,
+        "eligible_solved_attempts": 8,
+        "eligible_solved_base_tasks": 8,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 8,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 87,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.42528735632183906,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 8,
+        "rank_range": [
+          6,
+          9
+        ],
+        "ratio_range": [
+          1.3596491228070176,
+          4.16
+        ],
+        "max_abs_ratio_change": 1.5048275862068965,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 4.16,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 1.5048275862068965,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 1.3596491228070176,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -1.295523290986086,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 3.1176470588235294,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.4624746450304258,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          1.4123711340206186,
+          9.714285714285714
+        ],
+        "max_abs_ratio_change": 7.05911330049261,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 9.714285714285714,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": 7.05911330049261,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 1.4123711340206186,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -1.242801279772485,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 3.0,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 0.34482758620689635,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash": {
+      "name": "Gemini 3.5 Flash \u00b7 mini-SWE-agent 2.4.6",
+      "ratio": 1.7083333333333333,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 4,
+        "published_resolved_attempts": 4,
+        "eligible_solved_attempts": 3,
+        "eligible_solved_base_tasks": 3,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 3,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 24,
+      "largest_abs_comparison_task": "babel__babel-16130",
+      "largest_abs_comparison_share": 0.5416666666666666,
+      "nonpositive_comparison_tasks": 1,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 12,
+        "rank_range": null,
+        "ratio_range": [
+          1.5454545454545454,
+          1.8461538461538463
+        ],
+        "max_abs_ratio_change": 0.16287878787878785,
+        "top_influences": [
+          {
+            "removed": "babel__babel-16130",
+            "ratio": 1.5454545454545454,
+            "rank": null,
+            "comparison_tasks": 2,
+            "ratio_change": -0.16287878787878785,
+            "rank_change": null
+          },
+          {
+            "removed": "babel__babel-14532",
+            "ratio": 1.8461538461538463,
+            "rank": null,
+            "comparison_tasks": 2,
+            "ratio_change": 0.137820512820513,
+            "rank_change": null
+          },
+          {
+            "removed": "babel__babel-15445",
+            "ratio": 1.7083333333333333,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": 0.0,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 1,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          1.7083333333333333,
+          1.7083333333333333
+        ],
+        "max_abs_ratio_change": 0.0,
+        "top_influences": [
+          {
+            "removed": "babel/babel",
+            "ratio": null,
+            "rank": null,
+            "comparison_tasks": 1,
+            "ratio_change": null,
+            "rank_change": null
+          },
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 1.7083333333333333,
+            "rank": null,
+            "comparison_tasks": 2,
+            "ratio_change": 0.0,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 1.7083333333333333,
+            "rank": null,
+            "comparison_tasks": 3,
+            "ratio_change": 0.0,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-deepseek": {
+      "name": "DeepSeek V4.1 Flash (max) \u00b7 Rusta 1.0.0",
+      "ratio": 1.4634146341463414,
+      "rank": 5,
+      "coverage": {
+        "resolved_records": 12,
+        "published_resolved_attempts": 12,
+        "eligible_solved_attempts": 11,
+        "eligible_solved_base_tasks": 11,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 11,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 123,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.3008130081300813,
+      "nonpositive_comparison_tasks": 3,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          6
+        ],
+        "ratio_range": [
+          0.9066666666666666,
+          2.058139534883721
+        ],
+        "max_abs_ratio_change": 0.5947249007373796,
+        "top_influences": [
+          {
+            "removed": "facebook__docusaurus-10309",
+            "ratio": 2.058139534883721,
+            "rank": 3,
+            "comparison_tasks": 10,
+            "ratio_change": 0.5947249007373796,
+            "rank_change": -2
+          },
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.9066666666666666,
+            "rank": 4,
+            "comparison_tasks": 10,
+            "ratio_change": -0.5567479674796748,
+            "rank_change": -1
+          },
+          {
+            "removed": "vuejs__core-11870",
+            "ratio": 1.7027027027027026,
+            "rank": 4,
+            "comparison_tasks": 10,
+            "ratio_change": 0.2392880685563612,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 2,
+        "rank_range": [
+          1,
+          1
+        ],
+        "ratio_range": [
+          0.9609375,
+          4.631578947368421
+        ],
+        "max_abs_ratio_change": 3.16816431322208,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 4.631578947368421,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 3.16816431322208,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.9609375,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.5024771341463414,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.505050505050505,
+            "rank": 1,
+            "comparison_tasks": 8,
+            "ratio_change": 0.04163587090416354,
+            "rank_change": -4
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-glm": {
+      "name": "GLM-5.3 (max) \u00b7 Rusta 1.0.0",
+      "ratio": 1.2282608695652173,
+      "rank": 4,
+      "coverage": {
+        "resolved_records": 10,
+        "published_resolved_attempts": 10,
+        "eligible_solved_attempts": 9,
+        "eligible_solved_base_tasks": 9,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 9,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 92,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.40217391304347827,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          4
+        ],
+        "ratio_range": [
+          0.7310924369747899,
+          2.090909090909091
+        ],
+        "max_abs_ratio_change": 0.8626482213438735,
+        "top_influences": [
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 0.7310924369747899,
+            "rank": 1,
+            "comparison_tasks": 8,
+            "ratio_change": -0.4971684325904274,
+            "rank_change": -3
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 1.5357142857142858,
+            "rank": 3,
+            "comparison_tasks": 8,
+            "ratio_change": 0.3074534161490685,
+            "rank_change": -1
+          },
+          {
+            "removed": "babel__babel-16130",
+            "ratio": 1.0253164556962024,
+            "rank": 3,
+            "comparison_tasks": 8,
+            "ratio_change": -0.20294441386901485,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.7216494845360825,
+          4.631578947368421
+        ],
+        "max_abs_ratio_change": 3.403318077803204,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 4.631578947368421,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 3.403318077803204,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.7216494845360825,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -0.5066113850291348,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 1.0,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": -0.2282608695652173,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-kimi": {
+      "name": "Kimi K2.8 Preview (max) \u00b7 Rusta 1.0.0",
+      "ratio": 2.2282608695652173,
+      "rank": 8,
+      "coverage": {
+        "resolved_records": 10,
+        "published_resolved_attempts": 10,
+        "eligible_solved_attempts": 9,
+        "eligible_solved_base_tasks": 9,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "error": 1
+        }
+      },
+      "comparison_tasks": 9,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 92,
+      "largest_abs_comparison_task": "facebook__docusaurus-10309",
+      "largest_abs_comparison_share": 0.40217391304347827,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 12,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          5,
+          8
+        ],
+        "ratio_range": [
+          1.2016806722689075,
+          3.672727272727273
+        ],
+        "max_abs_ratio_change": 1.4444664031620555,
+        "top_influences": [
+          {
+            "removed": "vuejs__core-11589",
+            "ratio": 1.2016806722689075,
+            "rank": 5,
+            "comparison_tasks": 8,
+            "ratio_change": -1.0265801972963098,
+            "rank_change": -3
+          },
+          {
+            "removed": "facebook__docusaurus-10130",
+            "ratio": 3.017857142857143,
+            "rank": 5,
+            "comparison_tasks": 8,
+            "ratio_change": 0.7895962732919255,
+            "rank_change": -3
+          },
+          {
+            "removed": "vuejs__core-11870",
+            "ratio": 2.425,
+            "rank": 5,
+            "comparison_tasks": 8,
+            "ratio_change": 0.19673913043478253,
+            "rank_change": -3
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 3,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 3,
+        "rank_range": null,
+        "ratio_range": [
+          0.7319587628865979,
+          8.736842105263158
+        ],
+        "max_abs_ratio_change": 6.508581235697941,
+        "top_influences": [
+          {
+            "removed": "facebook/docusaurus",
+            "ratio": 8.736842105263158,
+            "rank": null,
+            "comparison_tasks": 6,
+            "ratio_change": 6.508581235697941,
+            "rank_change": null
+          },
+          {
+            "removed": "vuejs/core",
+            "ratio": 0.7319587628865979,
+            "rank": null,
+            "comparison_tasks": 5,
+            "ratio_change": -1.4963021066786193,
+            "rank_change": null
+          },
+          {
+            "removed": "babel/babel",
+            "ratio": 2.5441176470588234,
+            "rank": null,
+            "comparison_tasks": 7,
+            "ratio_change": 0.3158567774936061,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    }
+  },
+  "pairwise": [
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 6.5,
+      "mean_difference_a_minus_b": 26.833333333333332,
+      "ratio_a_over_b": 5.128205128205129
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 19.833333333333332,
+      "mean_difference_a_minus_b": 13.5,
+      "ratio_a_over_b": 1.680672268907563
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 15.833333333333334,
+      "mean_difference_a_minus_b": 17.5,
+      "ratio_a_over_b": 2.1052631578947367
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 37.6,
+      "b_net_mean": 40.0,
+      "mean_difference_a_minus_b": -2.4,
+      "ratio_a_over_b": 0.94
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 15.666666666666666,
+      "mean_difference_a_minus_b": 17.666666666666668,
+      "ratio_a_over_b": 2.127659574468085
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 20.833333333333332,
+      "mean_difference_a_minus_b": 12.5,
+      "ratio_a_over_b": 1.6
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 5.666666666666667,
+      "mean_difference_a_minus_b": 27.666666666666668,
+      "ratio_a_over_b": 5.882352941176471
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 15.4,
+      "b_net_mean": 15.2,
+      "mean_difference_a_minus_b": 0.2,
+      "ratio_a_over_b": 1.013157894736842
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 50.25,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 35.25,
+      "ratio_a_over_b": 3.35
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 42.6,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": 14.8,
+      "ratio_a_over_b": 1.5323741007194245
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 32.6,
+      "b_net_mean": 33.4,
+      "mean_difference_a_minus_b": -0.8,
+      "ratio_a_over_b": 0.9760479041916168
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 33.666666666666664,
+      "mean_difference_a_minus_b": -0.3333333333333333,
+      "ratio_a_over_b": 0.9900990099009901
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 1,
+      "a_net_mean": 12.0,
+      "b_net_mean": 17.0,
+      "mean_difference_a_minus_b": -5.0,
+      "ratio_a_over_b": 0.7058823529411765
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 15.833333333333334,
+      "mean_difference_a_minus_b": 17.5,
+      "ratio_a_over_b": 2.1052631578947367
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": 20.666666666666668,
+      "ratio_a_over_b": 2.6315789473684212
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 21.5,
+      "mean_difference_a_minus_b": 11.833333333333334,
+      "ratio_a_over_b": 1.550387596899225
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 4.875,
+      "b_net_mean": 14.875,
+      "mean_difference_a_minus_b": -10.0,
+      "ratio_a_over_b": 0.3277310924369748
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 13.571428571428571,
+      "mean_difference_a_minus_b": -8.0,
+      "ratio_a_over_b": 0.4105263157894737
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 3.142857142857143,
+      "b_net_mean": 29.428571428571427,
+      "mean_difference_a_minus_b": -26.285714285714285,
+      "ratio_a_over_b": 0.10679611650485436
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 14.571428571428571,
+      "mean_difference_a_minus_b": -9.0,
+      "ratio_a_over_b": 0.38235294117647056
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 17.857142857142858,
+      "mean_difference_a_minus_b": -12.285714285714286,
+      "ratio_a_over_b": 0.312
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 4.875,
+      "b_net_mean": 4.25,
+      "mean_difference_a_minus_b": 0.625,
+      "ratio_a_over_b": 1.1470588235294117
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 11.0,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": -1.6666666666666667,
+      "ratio_a_over_b": 0.868421052631579
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 2.75,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": -12.25,
+      "ratio_a_over_b": 0.18333333333333332
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 5.6,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -22.2,
+      "ratio_a_over_b": 0.2014388489208633
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 6.285714285714286,
+      "b_net_mean": 23.857142857142858,
+      "mean_difference_a_minus_b": -17.571428571428573,
+      "ratio_a_over_b": 0.2634730538922156
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 28.857142857142858,
+      "mean_difference_a_minus_b": -23.285714285714285,
+      "ratio_a_over_b": 0.19306930693069307
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 8.5,
+      "b_net_mean": 8.5,
+      "mean_difference_a_minus_b": 0.0,
+      "ratio_a_over_b": 1.0
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 4.875,
+      "b_net_mean": 14.5,
+      "mean_difference_a_minus_b": -9.625,
+      "ratio_a_over_b": 0.33620689655172414
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 10.857142857142858,
+      "mean_difference_a_minus_b": -5.285714285714286,
+      "ratio_a_over_b": 0.5131578947368421
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 5.571428571428571,
+      "b_net_mean": 18.428571428571427,
+      "mean_difference_a_minus_b": -12.857142857142858,
+      "ratio_a_over_b": 0.3023255813953488
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 13.571428571428571,
+      "mean_difference_a_minus_b": 3.4285714285714284,
+      "ratio_a_over_b": 1.2526315789473683
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 15.571428571428571,
+      "b_net_mean": 29.428571428571427,
+      "mean_difference_a_minus_b": -13.857142857142858,
+      "ratio_a_over_b": 0.529126213592233
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 14.571428571428571,
+      "mean_difference_a_minus_b": 2.4285714285714284,
+      "ratio_a_over_b": 1.1666666666666667
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 17.857142857142858,
+      "mean_difference_a_minus_b": -0.8571428571428571,
+      "ratio_a_over_b": 0.952
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 14.875,
+      "b_net_mean": 4.25,
+      "mean_difference_a_minus_b": 10.625,
+      "ratio_a_over_b": 3.5
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 12.5,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": -0.16666666666666666,
+      "ratio_a_over_b": 0.9868421052631579
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 24.25,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 9.25,
+      "ratio_a_over_b": 1.6166666666666667
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 21.4,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -6.4,
+      "ratio_a_over_b": 0.7697841726618705
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 16.857142857142858,
+      "b_net_mean": 23.857142857142858,
+      "mean_difference_a_minus_b": -7.0,
+      "ratio_a_over_b": 0.7065868263473054
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 28.857142857142858,
+      "mean_difference_a_minus_b": -11.857142857142858,
+      "ratio_a_over_b": 0.5891089108910891
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 5.0,
+      "b_net_mean": 8.5,
+      "mean_difference_a_minus_b": -3.5,
+      "ratio_a_over_b": 0.5882352941176471
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 14.875,
+      "b_net_mean": 14.5,
+      "mean_difference_a_minus_b": 0.375,
+      "ratio_a_over_b": 1.0258620689655173
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 10.857142857142858,
+      "mean_difference_a_minus_b": 6.142857142857143,
+      "ratio_a_over_b": 1.5657894736842106
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.0,
+      "b_net_mean": 18.428571428571427,
+      "mean_difference_a_minus_b": -1.4285714285714286,
+      "ratio_a_over_b": 0.9224806201550387
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 24.285714285714285,
+      "b_net_mean": 42.0,
+      "mean_difference_a_minus_b": -17.714285714285715,
+      "ratio_a_over_b": 0.5782312925170068
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 15.833333333333334,
+      "b_net_mean": 15.666666666666666,
+      "mean_difference_a_minus_b": 0.16666666666666666,
+      "ratio_a_over_b": 1.0106382978723405
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 15.833333333333334,
+      "b_net_mean": 20.833333333333332,
+      "mean_difference_a_minus_b": -5.0,
+      "ratio_a_over_b": 0.76
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 22.5,
+      "b_net_mean": 14.125,
+      "mean_difference_a_minus_b": 8.375,
+      "ratio_a_over_b": 1.592920353982301
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 11.333333333333334,
+      "b_net_mean": 16.5,
+      "mean_difference_a_minus_b": -5.166666666666667,
+      "ratio_a_over_b": 0.6868686868686869
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 18.5,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 3.5,
+      "ratio_a_over_b": 1.2333333333333334
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 16.8,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -11.0,
+      "ratio_a_over_b": 0.60431654676259
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.142857142857142,
+      "b_net_mean": 24.571428571428573,
+      "mean_difference_a_minus_b": -10.428571428571429,
+      "ratio_a_over_b": 0.5755813953488372
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.285714285714286,
+      "b_net_mean": 33.0,
+      "mean_difference_a_minus_b": -18.714285714285715,
+      "ratio_a_over_b": 0.4329004329004329
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 7.5,
+      "b_net_mean": 20.5,
+      "mean_difference_a_minus_b": -13.0,
+      "ratio_a_over_b": 0.36585365853658536
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 12.5,
+      "b_net_mean": 14.125,
+      "mean_difference_a_minus_b": -1.625,
+      "ratio_a_over_b": 0.8849557522123894
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.285714285714286,
+      "b_net_mean": 15.428571428571429,
+      "mean_difference_a_minus_b": -1.1428571428571428,
+      "ratio_a_over_b": 0.9259259259259259
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.285714285714286,
+      "b_net_mean": 21.285714285714285,
+      "mean_difference_a_minus_b": -7.0,
+      "ratio_a_over_b": 0.6711409395973155
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 12.166666666666666,
+      "mean_difference_a_minus_b": 21.166666666666668,
+      "ratio_a_over_b": 2.73972602739726
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 18.333333333333332,
+      "mean_difference_a_minus_b": 15.0,
+      "ratio_a_over_b": 1.8181818181818181
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 36.75,
+      "b_net_mean": 12.875,
+      "mean_difference_a_minus_b": 23.875,
+      "ratio_a_over_b": 2.854368932038835
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 27.8,
+      "b_net_mean": 12.6,
+      "mean_difference_a_minus_b": 15.2,
+      "ratio_a_over_b": 2.2063492063492065
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 47.25,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 32.25,
+      "ratio_a_over_b": 3.15
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 47.25,
+      "b_net_mean": 32.25,
+      "mean_difference_a_minus_b": 15.0,
+      "ratio_a_over_b": 1.4651162790697674
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 29.666666666666668,
+      "b_net_mean": 15.833333333333334,
+      "mean_difference_a_minus_b": 13.833333333333334,
+      "ratio_a_over_b": 1.8736842105263158
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 31.5,
+      "mean_difference_a_minus_b": 1.8333333333333333,
+      "ratio_a_over_b": 1.0582010582010581
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 1,
+      "a_net_mean": 0.0,
+      "b_net_mean": 0.0,
+      "mean_difference_a_minus_b": 0.0,
+      "ratio_a_over_b": null
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 29.428571428571427,
+      "b_net_mean": 14.714285714285714,
+      "mean_difference_a_minus_b": 14.714285714285714,
+      "ratio_a_over_b": 2.0
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 10.5,
+      "mean_difference_a_minus_b": 22.833333333333332,
+      "ratio_a_over_b": 3.1746031746031744
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 33.333333333333336,
+      "b_net_mean": 19.5,
+      "mean_difference_a_minus_b": 13.833333333333334,
+      "ratio_a_over_b": 1.7094017094017093
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 17.857142857142858,
+      "mean_difference_a_minus_b": -3.2857142857142856,
+      "ratio_a_over_b": 0.816
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 4.857142857142857,
+      "mean_difference_a_minus_b": 9.714285714285714,
+      "ratio_a_over_b": 3.0
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 16.5,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": 3.8333333333333335,
+      "ratio_a_over_b": 1.3026315789473684
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 9.25,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": -5.75,
+      "ratio_a_over_b": 0.6166666666666667
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 13.2,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -14.6,
+      "ratio_a_over_b": 0.4748201438848921
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 16.833333333333332,
+      "b_net_mean": 27.833333333333332,
+      "mean_difference_a_minus_b": -11.0,
+      "ratio_a_over_b": 0.6047904191616766
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 28.857142857142858,
+      "mean_difference_a_minus_b": -14.285714285714286,
+      "ratio_a_over_b": 0.504950495049505
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 18.5,
+      "b_net_mean": 8.5,
+      "mean_difference_a_minus_b": 10.0,
+      "ratio_a_over_b": 2.176470588235294
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 16.571428571428573,
+      "mean_difference_a_minus_b": -2.0,
+      "ratio_a_over_b": 0.8793103448275862
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 10.857142857142858,
+      "mean_difference_a_minus_b": 3.7142857142857144,
+      "ratio_a_over_b": 1.3421052631578947
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.571428571428571,
+      "b_net_mean": 18.428571428571427,
+      "mean_difference_a_minus_b": -3.857142857142857,
+      "ratio_a_over_b": 0.7906976744186046
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.857142857142858,
+      "b_net_mean": 4.857142857142857,
+      "mean_difference_a_minus_b": 13.0,
+      "ratio_a_over_b": 3.676470588235294
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 12.0,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": -0.6666666666666666,
+      "ratio_a_over_b": 0.9473684210526315
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 24.25,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 9.25,
+      "ratio_a_over_b": 1.6166666666666667
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 22.4,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -5.4,
+      "ratio_a_over_b": 0.8057553956834532
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 20.333333333333332,
+      "b_net_mean": 27.833333333333332,
+      "mean_difference_a_minus_b": -7.5,
+      "ratio_a_over_b": 0.7305389221556886
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.857142857142858,
+      "b_net_mean": 28.857142857142858,
+      "mean_difference_a_minus_b": -11.0,
+      "ratio_a_over_b": 0.6188118811881188
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 7.5,
+      "b_net_mean": 8.5,
+      "mean_difference_a_minus_b": -1.0,
+      "ratio_a_over_b": 0.8823529411764706
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.857142857142858,
+      "b_net_mean": 16.571428571428573,
+      "mean_difference_a_minus_b": 1.2857142857142858,
+      "ratio_a_over_b": 1.0775862068965518
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.857142857142858,
+      "b_net_mean": 10.857142857142858,
+      "mean_difference_a_minus_b": 7.0,
+      "ratio_a_over_b": 1.644736842105263
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 17.857142857142858,
+      "b_net_mean": 18.428571428571427,
+      "mean_difference_a_minus_b": -0.5714285714285714,
+      "ratio_a_over_b": 0.9689922480620154
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 10.166666666666666,
+      "b_net_mean": 12.666666666666666,
+      "mean_difference_a_minus_b": -2.5,
+      "ratio_a_over_b": 0.8026315789473685
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 2.75,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": -12.25,
+      "ratio_a_over_b": 0.18333333333333332
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 4.2,
+      "b_net_mean": 27.8,
+      "mean_difference_a_minus_b": -23.6,
+      "ratio_a_over_b": 0.1510791366906475
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 4.714285714285714,
+      "b_net_mean": 23.857142857142858,
+      "mean_difference_a_minus_b": -19.142857142857142,
+      "ratio_a_over_b": 0.19760479041916168
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 4.857142857142857,
+      "b_net_mean": 28.857142857142858,
+      "mean_difference_a_minus_b": -24.0,
+      "ratio_a_over_b": 0.16831683168316833
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 2,
+      "a_net_mean": 5.0,
+      "b_net_mean": 8.5,
+      "mean_difference_a_minus_b": -3.5,
+      "ratio_a_over_b": 0.5882352941176471
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 4.25,
+      "b_net_mean": 14.5,
+      "mean_difference_a_minus_b": -10.25,
+      "ratio_a_over_b": 0.29310344827586204
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 4.857142857142857,
+      "b_net_mean": 10.857142857142858,
+      "mean_difference_a_minus_b": -6.0,
+      "ratio_a_over_b": 0.4473684210526316
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 4.857142857142857,
+      "b_net_mean": 18.428571428571427,
+      "mean_difference_a_minus_b": -13.571428571428571,
+      "ratio_a_over_b": 0.26356589147286824
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 16.666666666666668,
+      "b_net_mean": 11.666666666666666,
+      "mean_difference_a_minus_b": 5.0,
+      "ratio_a_over_b": 1.4285714285714286
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.75,
+      "b_net_mean": 9.5,
+      "mean_difference_a_minus_b": 6.25,
+      "ratio_a_over_b": 1.6578947368421053
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 6,
+      "a_net_mean": 16.333333333333332,
+      "b_net_mean": 19.166666666666668,
+      "mean_difference_a_minus_b": -2.8333333333333335,
+      "ratio_a_over_b": 0.8521739130434782
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.142857142857142,
+      "b_net_mean": 22.142857142857142,
+      "mean_difference_a_minus_b": -8.0,
+      "ratio_a_over_b": 0.6387096774193548
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 12.0,
+      "b_net_mean": 13.666666666666666,
+      "mean_difference_a_minus_b": -1.6666666666666667,
+      "ratio_a_over_b": 0.8780487804878049
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.142857142857142,
+      "b_net_mean": 12.857142857142858,
+      "mean_difference_a_minus_b": 1.2857142857142858,
+      "ratio_a_over_b": 1.1
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.142857142857142,
+      "b_net_mean": 11.714285714285714,
+      "mean_difference_a_minus_b": 2.4285714285714284,
+      "ratio_a_over_b": 1.2073170731707317
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 14.142857142857142,
+      "b_net_mean": 12.428571428571429,
+      "mean_difference_a_minus_b": 1.7142857142857142,
+      "ratio_a_over_b": 1.1379310344827587
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.0,
+      "b_net_mean": 32.25,
+      "mean_difference_a_minus_b": -17.25,
+      "ratio_a_over_b": 0.46511627906976744
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 19.0,
+      "b_net_mean": 28.0,
+      "mean_difference_a_minus_b": -9.0,
+      "ratio_a_over_b": 0.6785714285714286
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.0,
+      "b_net_mean": 44.0,
+      "mean_difference_a_minus_b": -29.0,
+      "ratio_a_over_b": 0.3409090909090909
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 0,
+      "a_net_mean": null,
+      "b_net_mean": null,
+      "mean_difference_a_minus_b": null,
+      "ratio_a_over_b": null
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.0,
+      "b_net_mean": 22.75,
+      "mean_difference_a_minus_b": -7.75,
+      "ratio_a_over_b": 0.6593406593406593
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.0,
+      "b_net_mean": 14.0,
+      "mean_difference_a_minus_b": 1.0,
+      "ratio_a_over_b": 1.0714285714285714
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 15.0,
+      "b_net_mean": 26.5,
+      "mean_difference_a_minus_b": -11.5,
+      "ratio_a_over_b": 0.5660377358490566
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 4,
+      "a_net_mean": 34.5,
+      "b_net_mean": 39.0,
+      "mean_difference_a_minus_b": -4.5,
+      "ratio_a_over_b": 0.8846153846153846
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 27.8,
+      "b_net_mean": 37.8,
+      "mean_difference_a_minus_b": -10.0,
+      "ratio_a_over_b": 0.7354497354497355
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 1,
+      "a_net_mean": 10.0,
+      "b_net_mean": 17.0,
+      "mean_difference_a_minus_b": -7.0,
+      "ratio_a_over_b": 0.5882352941176471
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 27.8,
+      "b_net_mean": 20.8,
+      "mean_difference_a_minus_b": 7.0,
+      "ratio_a_over_b": 1.3365384615384615
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 27.8,
+      "b_net_mean": 13.8,
+      "mean_difference_a_minus_b": 14.0,
+      "ratio_a_over_b": 2.0144927536231885
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 5,
+      "a_net_mean": 27.8,
+      "b_net_mean": 23.6,
+      "mean_difference_a_minus_b": 4.2,
+      "ratio_a_over_b": 1.1779661016949152
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 24.571428571428573,
+      "b_net_mean": 29.714285714285715,
+      "mean_difference_a_minus_b": -5.142857142857143,
+      "ratio_a_over_b": 0.8269230769230769
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 25.666666666666668,
+      "b_net_mean": 13.666666666666666,
+      "mean_difference_a_minus_b": 12.0,
+      "ratio_a_over_b": 1.8780487804878048
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 21.5,
+      "b_net_mean": 16.375,
+      "mean_difference_a_minus_b": 5.125,
+      "ratio_a_over_b": 1.3129770992366412
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 24.571428571428573,
+      "b_net_mean": 15.714285714285714,
+      "mean_difference_a_minus_b": 8.857142857142858,
+      "ratio_a_over_b": 1.5636363636363637
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 7,
+      "a_net_mean": 24.571428571428573,
+      "b_net_mean": 20.857142857142858,
+      "mean_difference_a_minus_b": 3.7142857142857144,
+      "ratio_a_over_b": 1.178082191780822
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 14.0,
+      "b_net_mean": 13.666666666666666,
+      "mean_difference_a_minus_b": 0.3333333333333333,
+      "ratio_a_over_b": 1.024390243902439
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 28.875,
+      "b_net_mean": 16.75,
+      "mean_difference_a_minus_b": 12.125,
+      "ratio_a_over_b": 1.7238805970149254
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 28.875,
+      "b_net_mean": 13.5,
+      "mean_difference_a_minus_b": 15.375,
+      "ratio_a_over_b": 2.138888888888889
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 8,
+      "a_net_mean": 28.875,
+      "b_net_mean": 18.625,
+      "mean_difference_a_minus_b": 10.25,
+      "ratio_a_over_b": 1.5503355704697988
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 13.666666666666666,
+      "b_net_mean": 17.333333333333332,
+      "mean_difference_a_minus_b": -3.6666666666666665,
+      "ratio_a_over_b": 0.7884615384615384
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 13.666666666666666,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": -1.3333333333333333,
+      "ratio_a_over_b": 0.9111111111111111
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 3,
+      "a_net_mean": 13.666666666666666,
+      "b_net_mean": 10.666666666666666,
+      "mean_difference_a_minus_b": 3.0,
+      "ratio_a_over_b": 1.28125
+    },
+    {
+      "a": "multilingual_rusta-deepseek",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 9,
+      "a_net_mean": 16.77777777777778,
+      "b_net_mean": 12.555555555555555,
+      "mean_difference_a_minus_b": 4.222222222222222,
+      "ratio_a_over_b": 1.336283185840708
+    },
+    {
+      "a": "multilingual_rusta-deepseek",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 9,
+      "a_net_mean": 16.77777777777778,
+      "b_net_mean": 22.77777777777778,
+      "mean_difference_a_minus_b": -6.0,
+      "ratio_a_over_b": 0.7365853658536585
+    },
+    {
+      "a": "multilingual_rusta-glm",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 9,
+      "a_net_mean": 12.555555555555555,
+      "b_net_mean": 22.77777777777778,
+      "mean_difference_a_minus_b": -10.222222222222221,
+      "ratio_a_over_b": 0.551219512195122
+    }
+  ],
+  "inputs": [
+    {
+      "file": "score-panel.json",
+      "sha256": "b1e46d08f8706230a08e1e99d7bbc1191bdf4213aee6fa637deaebc3cf076e1f"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-haiku.jsonl",
+      "sha256": "87869fbd34f8024a7f8d4b1612364de370ade6736b69f9df664e3b01a850dacd"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-opus.jsonl",
+      "sha256": "62c76834e4430fc4c416b3c8035ba722c2a9b6b8b098eae62c82ebc8399c859e"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-sonnet.jsonl",
+      "sha256": "e40f723eb853e6d272e51709d66dd6eae3b92ec9bc5bee4b5b3a816470e645ec"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-6-opus.jsonl",
+      "sha256": "6700ec9c6e4583b4ffa569d6fc1d3a346e27900d939553538dd47fbbff1da465"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_deepseek-3-2.jsonl",
+      "sha256": "8cfd502bd84a1c69e923ec2d7ca0d9a4235ba7e4ccf91ee535e7b7f1af2a8a19"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gemini-3-flash.jsonl",
+      "sha256": "ee0cfa18f739a6fc12103d07ddd6c68f930c4d60ea0053137858ee55f51dc2e2"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gemini-3-pro.jsonl",
+      "sha256": "27e70df8c412a2999b08d4a6fb14f3e5249c9a3db2c413f28d448174389358aa"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_glm-5.jsonl",
+      "sha256": "a1e01cb9f2411424cc41f5f53ed4507623f163a274a73dce38fc5ed44137b4bb"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gpt-5-2-high.jsonl",
+      "sha256": "646baedd7889bbeb8d1cdd4d2c9633bb5208c608d86ba05755fa038f691f1017"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gpt-5-mini.jsonl",
+      "sha256": "abf5df24ab6793e96c6c287f3490d5557dbe876b8061539706fcc0fbe3ad7331"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_kimi-k2-5.jsonl",
+      "sha256": "3bfa44eed31ae18099b9b7d74a10e2d387fa4c049df7c0d737d3656eca14a0ab"
+    },
+    {
+      "file": "20260216_mini-v2.0.0a0_minimax-2-5.jsonl",
+      "sha256": "b2a8d9f5851d87134ce12fb22b0f76e8d8b705b9f382d9022b6c5660d610d131"
+    },
+    {
+      "file": "20260220_mini-v2.0.0_gpt-5-2-codex.jsonl",
+      "sha256": "9fb7c98cb87cde7ea6469039cd897ce5fdca915b855a2ec1aac140931614f729"
+    },
+    {
+      "file": "20260902_mini-v2.4.6_gemini-3-5-flash.jsonl",
+      "sha256": "2a68f10a5000f9fb32d2d5498398e5ed459393f9145a7f12962e246ef54cb10f"
+    },
+    {
+      "file": "rusta-deepseek.jsonl",
+      "sha256": "6ccb8b7f77045f97dd22134c402d33ad4ccedd8977bb3513c2fa5fd140d51ba3"
+    },
+    {
+      "file": "rusta-glm.jsonl",
+      "sha256": "4b52162e13971310f2bdf434b419cbf3ae07c76d21f901dc0f0386190390bf9c"
+    },
+    {
+      "file": "rusta-kimi.jsonl",
+      "sha256": "97ac9b2fe72e7a5ba9acbdd0fdfb46fcc378eba7bed921476c232225e41c250b"
+    }
+  ]
+}

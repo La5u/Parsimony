@@ -42,6 +42,34 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual((panel, rows), before)
         self.assertIn('not 95% intervals', markdown(report))
 
+    def test_human_metric_uses_fixed_baseline_and_gate_during_repo_omission(self):
+        rows = cohort()
+        for r in rows:
+            r['human_metrics'] = dict(mode='full_file', net_units=4 if r['task_id'] == 't1' else -1)
+        report = diagnose(freeze(rows, 'fixture'), rows)
+        self.assertEqual(report['ranking_metric'], 'human-task-net-ratio-v1')
+        self.assertIn('human fix', markdown(report))
+        a = report['models']['a']
+        self.assertEqual((a['ratio'], a['rank']), (3, 1))
+        self.assertIsNone(a['leave_one_peer_out'])
+        repo = a['leave_one_repository_out']
+        self.assertEqual(repo['unranked_scenarios'], 2)
+        self.assertEqual(repo['unavailable_scenarios'], 1)
+        self.assertEqual(repo['ratio_range'], [0.5, 0.5])
+        self.assertIsNone(repo['rank_range'])
+
+    def test_human_comparator_applies_board_wide_only_with_usable_ratio(self):
+        rows = cohort()
+        panel = freeze(rows, 'fixture')
+        rows[0]['human_metrics'] = dict(mode='full_file', net_units=0)
+        self.assertEqual(diagnose(panel, rows)['ranking_metric'], 'same-task-net-ratio-v1')
+        rows[0]['human_metrics']['net_units'] = 1
+        rows[3].update(analysis_status='fetch_error', metrics=None)
+        report = diagnose(panel, rows)
+        a, b = (report['models'][agent] for agent in 'ab')
+        self.assertEqual((a['ratio'], a['rank']), (1, None))
+        self.assertEqual((b['ratio'], b['comparison_tasks']), (None, 0))
+
     def test_peer_removal_recomputes_three_other_model_gate(self):
         rows = cohort(4)
         report = diagnose(freeze(rows, 'fixture'), rows)
@@ -179,17 +207,30 @@ class DiagnosticTests(unittest.TestCase):
                  'verified': 'verified', 'live-python': 'live', 'live-javascript': 'live-javascript',
                  'live-typescript': 'live-typescript', 'live-go': 'live-go', 'sweeper-php': 'sweeper-php',
                  'polybench-python': 'polybench-python'}
+        for lang in ('python', 'javascript', 'typescript', 'go'):
+            pages[f'hlb-deepswe-{lang}'] = f'harnesses-{lang}'
+        for lang in ('javascript', 'typescript', 'php', 'go'):
+            pages[f'multilingual-{lang}'] = f'multilingual-{lang}'
         for name, page in pages.items():
             with self.subTest(board=name):
                 report = json.loads(storage.read_text((root / 'examples/ranking-diagnostics' / (name + '.json'))))
                 html = storage.read_text((root / 'site' / (page + '.html')))
                 data = json.loads(html.split('<script id="parsimony-data" type="application/json">', 1)[1].split('</script>', 1)[0])
                 self.assertEqual(set(report['models']), {m['agent'] for m in data['models']})
+                field = 'human_task_net' if any(m.get('human_task_net') is not None
+                                                for m in data['models']) else 'same_task_net'
+                self.assertEqual(report['ranking_metric'], field.replace('_', '-') + '-ratio-v1')
+                self.assertEqual(report['min_rank_tasks'], data['min_rank_tasks'])
+                ranked = {m['agent']: m[field] for m in data['models']
+                          if not m.get('few_tasks') and m.get(field) is not None}
                 for model in data['models']:
                     diagnostic = report['models'][model['agent']]
                     value = diagnostic['ratio']
-                    self.assertEqual(None if value is None else round(value, 3), model['same_task_net'])
-                    self.assertEqual(diagnostic['comparison_tasks'], model['same_task_net_tasks'])
+                    self.assertEqual(None if value is None else round(value, 3), model.get(field))
+                    self.assertEqual(diagnostic['comparison_tasks'], model.get(field + '_tasks', 0))
+                    rank = ranked.get(model['agent'])
+                    self.assertEqual(diagnostic['rank'], None if rank is None else
+                                     1 + sum(v < rank for v in ranked.values()))
                     self.assertEqual(diagnostic['coverage']['eligible_solved_attempts'], model['measured_solved_attempts'])
                     self.assertEqual(diagnostic['coverage']['published_resolved_attempts'], model['upstream_solved_attempts'])
                 if name != 'deepswe-go':  # this board's inputs are an external checksum-bound release

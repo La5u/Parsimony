@@ -1,12 +1,13 @@
 {
-  "diagnostic_version": "same-task-net-diagnostics-v1",
-  "ranking_metric": "same-task-net-ratio-v1",
+  "diagnostic_version": "same-task-net-diagnostics-v2",
   "panel": "live-lite-python-300-80-20-v0.5",
+  "min_rank_tasks": 15,
+  "ranking_metric": "same-task-net-ratio-v1",
   "limitations": [
     "Descriptive sensitivity, not confidence intervals or a replacement ranking.",
     "Successful measured repairs only; missing footprints are not imputed.",
-    "Each task/repository deletion preserves peer eligibility rules; peer deletion recomputes them.",
-    "Peer rank changes exclude the mechanical effect of removing a competing candidate.",
+    "Omissions keep the original board metric and minimum task count.",
+    "Peer eligibility is recomputed. Rank changes from peer omission exclude the removed competitor.",
     "Pairwise comparisons use all shared solved measured base tasks, without the three-peer gate.",
     "Repository omission tests influence; it is not a repository-cluster bootstrap.",
     "Harness, retry policy and upstream outcome validity are not inferred from model labels.",
@@ -39,6 +40,7 @@
       "leave_one_task_out": {
         "scenarios": 237,
         "unavailable_scenarios": 237,
+        "unranked_scenarios": 237,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -72,6 +74,7 @@
       "leave_one_repository_out": {
         "scenarios": 63,
         "unavailable_scenarios": 63,
+        "unranked_scenarios": 63,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -105,6 +108,7 @@
       "leave_one_peer_out": {
         "scenarios": 2,
         "unavailable_scenarios": 2,
+        "unranked_scenarios": 2,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -154,6 +158,7 @@
       "leave_one_task_out": {
         "scenarios": 237,
         "unavailable_scenarios": 237,
+        "unranked_scenarios": 237,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -187,6 +192,7 @@
       "leave_one_repository_out": {
         "scenarios": 63,
         "unavailable_scenarios": 63,
+        "unranked_scenarios": 63,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -220,6 +226,7 @@
       "leave_one_peer_out": {
         "scenarios": 2,
         "unavailable_scenarios": 2,
+        "unranked_scenarios": 2,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -270,6 +277,7 @@
       "leave_one_task_out": {
         "scenarios": 237,
         "unavailable_scenarios": 237,
+        "unranked_scenarios": 237,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -303,6 +311,7 @@
       "leave_one_repository_out": {
         "scenarios": 63,
         "unavailable_scenarios": 63,
+        "unranked_scenarios": 63,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,
@@ -336,6 +345,7 @@
       "leave_one_peer_out": {
         "scenarios": 2,
         "unavailable_scenarios": 2,
+        "unranked_scenarios": 2,
         "rank_range": null,
         "ratio_range": null,
         "max_abs_ratio_change": null,

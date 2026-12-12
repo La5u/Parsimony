@@ -19,20 +19,18 @@ The parsing and scope details below describe Python. Other language tracks have 
 
 ## Website ranking: same-task net ratio v1
 
-**Boards with human reference fixes (DeepSWE, SWE-bench Verified, SWE-Milestone and the harness comparison) now rank and open on the same calculation against the human fix instead of the other models:** the model's net units on its solved tasks divided by the human fix's net units on those tasks, as a ratio of sums. Live, PolyBench and SWEeper have no human ratio and keep the peer ratio below. Inclusion in the ranking (the minimum task count, and being present in every language) is still decided by the peer ratio. Offline diagnostics and `rank_ci_95` still describe the peer ratio. A low solve rate is not penalized: models that solve few tasks are compared only on those.
+The website measures **net growth on successful repairs**. The CLI median leaderboard and archived experimental score answer different questions. See [site.py](../parsimony/site.py) for the calculation.
 
-The website ranking is separate from the CLI median leaderboard above and the archived experimental score below. Its implementation is in `parsimony/site.py` (`solved_by_task`, `same_task_pairs`, `same_task`, and `merged_ratio`).
+First keep solved, measured, in-scope full-file attempts and average net units within each setup and base task. Then select one reference for the entire board.
 
-For each model and base task:
+- **Human reference** (`human-task-net-ratio-v1`). DeepSWE, the harness comparison, Verified, Multilingual and SWE-Milestone use the measured human fix on each of the setup’s solved tasks. No peer gate applies. A setup without a usable human comparison remains unranked.
+- **Peer reference** (`same-task-net-ratio-v1`). When no human ratio is defined on the board, each task needs at least three other eligible setups. The reference is the mean of their per-task means. Remove setups below the minimum or with a nonpositive reference total and recompute until the peer pool stops changing.
 
-1. Keep only resolved, measured, full-file, in-scope attempts. Average their net units within each model/task; DeepSWE's repeated attempts are pooled here.
-2. Keep the task for that model only if at least **3 other ranked models** have eligible measurements on it.
-3. Take the mean of those other models' per-task means as the task's comparison footprint. Each peer model has equal weight, regardless of its number of successful attempts.
-4. Divide the sum of the model's eligible per-task means by the sum of the corresponding comparison footprints. The ratio is unavailable if there are no eligible tasks or the denominator is nonpositive. Smaller ratios rank first; negative ratios can occur when a model deletes more than it adds.
+Divide the sum of setup means by the sum of reference values. Individual shrinking fixes count. A nonpositive reference total makes the ratio undefined. Larger fixes carry more weight. A human fix is one reference, never an assumed optimum.
 
-This is a **ratio of sums**, not a mean of per-task ratios: tasks with larger comparison footprints contribute more. Each model has its own eligible task set and peer mixture. Matching within tasks reduces task-size confounding but does not make the ranking a comparison on a common task population. Results describe footprint conditional on observed successful repairs, not general coding quality or a model's expected footprint on arbitrary tasks. Adding or removing peer models can change ratios and task eligibility.
+A rank needs at least 15 comparable base tasks or half the board’s tasks rounded up, whichever is smaller. Rank uses the active ratio rounded to three decimal places, smallest first, with ties sharing rank. Removing tasks or adding peers can change the comparison. A lower solve rate carries no penalty.
 
-The website also reports plain means over solved attempts and over all measured attempts; neither is the same-task ranking metric. Missing, unparseable and excluded-only attempts do not count as zero.
+Single-language tables also show mean additions and churn on measured successes alongside net growth. Additions equal (churn + net) / 2. A rewrite adding 1,000 units and deleting 993 grows by only 7 units but touches 1,993. These measures describe patch size. They do not establish readability or quality.
 
 ### Conditional 95% ranges
 
@@ -40,13 +38,19 @@ With at least **5 eligible base tasks**, each model's range uses 1,000 bootstrap
 
 These ranges cover task resampling conditional on the eligible measurements. They do **not** cover missing-measurement bias, peer-panel selection, within-task attempt variability, repository clustering, differing retry policies or incorrect upstream outcomes. Existing `parsimony.stability` reports concern the archived combined score, not this ranking.
 
-### Combined DeepSWE board
+On human-reference boards, parentheses beside ranks show the middle 95% of ranks from 1,000 joint bootstrap draws. Each draw uses the same base-task multiplicities for all ranked setups, stratified by language. The ranked cohort stays fixed. Missing observations contribute neither units nor weight. We omit the ranges if any ranked setup has fewer than five comparable tasks or fewer than 950 draws keep all ratios defined. These ranges express rank uncertainty under task resampling. They do not test pairwise significance.
 
-The front page averages each model's per-language ratios, weighted by that model's eligible task count in each usable language (positive comparison total). Raw unit counts are never pooled across languages. Ranges resample tasks within each language. Models absent from a language board are shown as partial and not ranked. Because task eligibility differs by model, language weights can differ too.
+### Combined boards
 
-### Net units vs. the human fix (chart axis, not a rank)
+Combined boards (metric suffix `-merged-v1`) average each model's per-language ratios, weighted by that model's eligible task count in each usable language (positive comparison total). Raw unit counts are never pooled across languages. Ranges resample tasks within each language. Models absent from a language board are shown as partial and not ranked. Because task eligibility differs by model, language weights can differ too.
 
-Where the benchmark's human reference fix was measured (all four DeepSWE languages, SWE-bench Verified and the self-runs; not Live, SWEeper or SWE-Milestone), `human_task_net` divides the sum of a model's per-task solved net units by the sum of the human fix's net units on those same tasks (in-scope, full-file human measurements only). Like the same-task ratio it is a ratio of sums, so human fixes with net ≤ 0 (117 of Verified's 500) do not make it undefined; it is unavailable when the human total is nonpositive. Ranges use the same 1,000-draw task bootstrap from 5 tasks. A human fix is one reference, not an optimum, and this ratio never sets rank. The task view also shows the human fix's net units (`task_human`). The combined DeepSWE page averages the per-language human-fix ratios, weighted by each model's shared tasks per language (`merged_ratio`), like its peer ratio; ranges resample tasks within each language.
+### Matched harness comparison
+
+On the front page, choose two harnesses. The [comparison](../parsimony/matched.cjs) matches ranked rows by model identifier and reasoning effort. For each matching setup it intersects solved, measured base tasks with a human reference, computes both ratios on that exact intersection and weights languages by matched task count. Languages with nonpositive reference totals and setups with no usable matches drop out. Each retained setup has equal weight in the final means. Solve rates use all attempts for those same setups, including failures.
+
+The difference is left minus right in multiples of the human reference. The win share counts each matched setup-task pair once, retaining ties in the denominator. The 95% range resamples distinct matched tasks 1,000 times within languages, keeping all setups on each sampled task together. It requires five distinct tasks and at least 950 draws with all retained setups represented. These are exploratory comparisons conditional on observed successes, without multiple-comparison adjustment.
+
+The default pair shares 403 matches over 96 distinct tasks and six settings. Inkling has no successful Vibe patch. Vibe averages 0.821× and mini-SWE-agent 0.961×, a difference of −0.140× (paired 95% range −0.166 to −0.116×). Chart averages below the comparison use each harness’s own visible ranked setups, so they can differ.
 
 ### Open-weight view filter
 
@@ -54,11 +58,11 @@ The website can hide proprietary or open-weight rows from the chart and table. R
 
 ### Pairwise matched-task view
 
-Language boards offer **On tasks both solved**: two models' mean net units on the intersection of their solved, measured, full-file, in-scope base tasks. DeepSWE's repeated attempts are averaged first. The ratio is a ratio of sums when the second model's total is positive. Unlike the ranking, this intersection does **not** require three other models. Combined-language pages omit the view because they have no per-task unit cells. `?a=` and `?b=` (agent identifiers) restore the pair. Rank is unchanged. This is the same comparison the [offline diagnostics](../examples/ranking-diagnostics/README.md) record as matched pairs.
+Language boards offer **On tasks both solved**: two models' mean net units on the intersection of their solved, measured, full-file, in-scope base tasks. DeepSWE's repeated attempts are averaged first. The ratio is a ratio of sums when the second model's total is positive. This view uses no peer gate. The combined harness comparison above instead matches settings across languages. `?a=` and `?b=` (agent identifiers) restore the pair. Rank is unchanged. This is the same comparison the [offline diagnostics](../examples/ranking-diagnostics/README.md) record as matched pairs.
 
 ### Offline ranking diagnostics
 
-[Published diagnostics](../examples/ranking-diagnostics/README.md) cover each language board separately: leave-one-task/repository/peer-out sensitivity, pairwise matched-task means, comparison-denominator concentration and missing-success coverage. These are descriptive checks, not confidence intervals or a new ranking. They do not evaluate the combined-language aggregate.
+[Published diagnostics](../examples/ranking-diagnostics/README.md) use the active reference on each single-language board. They report the impact of removing each task and repository, pairwise matched-task means, denominator concentration and missing-success coverage. Peer boards also drop each peer in turn. These are descriptive checks, not confidence intervals or a new ranking. They do not evaluate the combined-language aggregate.
 
 ```sh
 scripts/diagnose-rankings.sh /tmp/ranking-diagnostics --offline

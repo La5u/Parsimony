@@ -509,7 +509,7 @@ def human_task(own, human, seed):
     """Net units a model added relative to the human fix on the same solved tasks (1 = the same as the human).
 
     Ratio of sums like same_task, so a human fix with net ≈ 0 (many delete or replace code) cannot blow it up.
-    Diagnostic only: never sets rank."""
+    This sets rank on boards with human references."""
     pairs = human_pairs(own, human)
     denominator = sum(b for _, b in pairs)
     ratio = sum(a for a, _ in pairs) / denominator if pairs and denominator > 0 else None
@@ -527,7 +527,57 @@ def human_task(own, human, seed):
                 human_task_net_tasks=len(pairs))
 
 
-def build(panel, records, draws=2000, seed=42):
+def reference_panel(per_model, human):
+    """Align successful task means to a stable, language-local reference order."""
+    tasks = sorted(human)
+    return dict(tasks=tasks, human=[human[t] for t in tasks],
+                net={a: [own[t][0] if t in own else None for t in tasks] for a, own in per_model.items()})
+
+
+def human_rank_ranges(models, panels, seed, draws=1000):
+    """Resample the same tasks for every setup, keeping the originally ranked cohort fixed."""
+    ranked = [m for m in models if not (m.get('few_tasks') or m.get('partial'))
+              and m.get('human_task_net') is not None]
+    if len(ranked) < 2 or min(m['human_task_net_tasks'] for m in ranked) < SAME_TASK_MIN_INTERVAL:
+        return
+    rng = random.Random(f'{seed}:joint-rank')
+    ranks = [[] for _ in ranked]
+    # Precompute sparse triples. An unmeasured success is never a zero.
+    strata = []
+    for panel in panels:
+        h = panel['human']
+        rows = [[(i, a, h[i]) for i, a in enumerate(panel['net'].get(m['agent'], [])) if a is not None]
+                for m in ranked]
+        strata.append((len(h), [row if sum(b for _, _, b in row) > 0 else [] for row in rows]))
+    for _ in range(draws):
+        totals, counts = [0.] * len(ranked), [0] * len(ranked)
+        for size, rows in strata:
+            weights = [0] * size
+            for i in rng.choices(range(size), k=size):
+                weights[i] += 1
+            for j, row in enumerate(rows):
+                n = a = b = 0
+                for i, x, y in row:
+                    w = weights[i]
+                    n += w
+                    a += w * x
+                    b += w * y
+                if b > 0:
+                    totals[j] += n * a / b
+                    counts[j] += n
+        if not all(counts):
+            continue
+        ratios = [round(a / n, 3) for a, n in zip(totals, counts)]
+        positions = {x: i for i, x in reversed(list(enumerate(sorted(ratios), 1)))}
+        for history, x in zip(ranks, ratios):
+            history.append(positions[x])
+    for m, history in zip(ranked, ranks):
+        if len(history) >= .95 * draws:
+            history.sort()
+            m['human_rank_range'] = [history[int(q * (len(history) - 1))] for q in (.025, .975)]
+
+
+def build(panel, records, draws=2000, seed=42, *, include_ranks=True):
     # Archived score diagnostics only; footprint means below determine the published order.
     board = sorted(score_records(panel, records),
                    key=lambda e: -(e['score'] if e['score'] is not None else (e['lower'] + e['upper']) / 2))
@@ -667,6 +717,8 @@ def build(panel, records, draws=2000, seed=42):
             cells.append(cell)
         footprint_tasks.append([task, (scored_tasks.get(task) or [None, None])[1], cells])
     # Pooled panels label references agent#attempt; count models, not attempts.
+    if has_human and include_ranks:
+        human_rank_ranges(models, [reference_panel(per_model, human_net)], seed)
     references = {r['agent'].split('#', 1)[0] for refs in panel['tasks'].values() for r in refs}
     versions = sorted({m.group(1) for a in order if (m := VERSION_OF.match(a))},
                       key=lambda v: tuple(int(x) for x in v[1:].split('.')))
@@ -675,7 +727,8 @@ def build(panel, records, draws=2000, seed=42):
     return dict(**(dict(calibration_policy=UNCALIBRATED,
                         uncalibrated_tasks=[t for t, refs in panel['tasks'].items() if not refs]) if bounded else {}),
                 measurement_track=panel.get('measurement_track'),
-                ranking_metric='same-task-net-ratio-v1', footprint_tasks=footprint_tasks, min_rank_tasks=minimum,
+                ranking_metric='human-task-net-ratio-v1' if has_human else 'same-task-net-ratio-v1',
+                footprint_tasks=footprint_tasks, min_rank_tasks=minimum,
                 # Typical solved patch per task: mean net units, mean complexity, number of models.
                 task_typical={t: [round(net / n, 1), None if cx is None else round(cx / n, 1), n]
                               for t, (net, cx, n) in sorted(typical.items())},
@@ -716,8 +769,9 @@ def build_merged(boards, draws=2000, seed=42):
     with the languages it has but not ranked (partial). Self-runs (Python only) are compared with the
     Python board's typical patches (self_run_typical)."""
     languages, models, self_run_typical = [], {}, {}
+    panels = {}
     for language, panel, records in boards:
-        board = build(panel, records, draws=draws, seed=seed)
+        board = build(panel, records, draws=draws, seed=seed, include_ranks=False)
         groups = {}
         for r in records:
             groups.setdefault(r['agent'], []).append(r)
@@ -725,6 +779,8 @@ def build_merged(boards, draws=2000, seed=42):
         lang_min = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
         eligible_peers, typical = ranked_peers(per_model, lang_min)
         human = human_by_task(records)
+        if human:
+            panels[language] = reference_panel(per_model, human)
         if language == 'python':
             self_run_typical = board['task_typical']
         tasks = len({row[0].split('#', 1)[0] for row in board['footprint_tasks']})
@@ -785,7 +841,11 @@ def build_merged(boards, draws=2000, seed=42):
         m['line'], m['generation_rank'] = generation(m['name'])[0], ranks[m['name']]
     attach_release_dates(ordered)
     annotate_open_weight(ordered)
-    return dict(merged=dict(languages=languages), ranking_metric='same-task-net-ratio-merged-v1',
+    if has_human:
+        human_rank_ranges(ordered, panels.values(), seed)
+    return dict(merged=dict(languages=languages),
+                **(dict(matched_panels=panels) if panels and all(m.get('color_group') for m in ordered) else {}),
+                ranking_metric='human-task-net-ratio-merged-v1' if has_human else 'same-task-net-ratio-merged-v1',
                 min_rank_tasks=min_rank_tasks(sum(lang['tasks'] for lang in languages)),
                 footprint_tasks=[], task_typical={}, models=ordered, self_run_typical=self_run_typical,
                 task_count=sum(lang['tasks'] for lang in languages),
@@ -888,6 +948,7 @@ def render(data, standalone=True, page_name=None):
     # Escape '<' so no data string can close the embedding <script> element.
     payload = json.dumps(data, separators=(',', ':')).replace('<', '\\u003c')
     custom_js = CUSTOM_JS.read_text()
+    matched_js = TEMPLATE.with_name('matched.cjs').read_text() if data.get('matched_panels') else ''
     language = (data.get('measurement_track') or {}).get('language') or 'python'
     language_name = 'all languages' if data.get('merged') else LANGUAGE_NAMES.get(language, language)
     bench = data.get('benchmark') or {}
@@ -900,6 +961,7 @@ def render(data, standalone=True, page_name=None):
         title = 'Parsimony: which AI coding model changes the least code?'
     url = SITE_URL + ('/' if stem in (None, 'index') else f'/{stem}')
     page = (TEMPLATE.read_text().replace('__CUSTOM_BENCHMARK_JS__', custom_js)
+            .replace('__MATCHED_JS__', matched_js)
             .replace('__DOCUMENT_TITLE__', escape(title))
             .replace('__PAGE_URL__', escape(url))
             .replace('__OG_IMAGE__', escape(f"{SITE_URL}/{bench.get('og_image', 'og.png?v=2026-12-02')}"))
@@ -994,7 +1056,7 @@ def main():
             for m, previous in zip(everyone, kept):  # only the newer Intelligence Index is added
                 m['aa_intelligence_latest'] = m['aa_intelligence']
                 m.update(previous)
-        if args.sensitivity:
+        if args.sensitivity and not data['ranking_metric'].startswith('human-'):
             sensitivity = json.loads(storage.read_text(args.sensitivity))
             add_rank_ranges(data['models'], sensitivity)
             if sensitivity['bootstrap'].get('rank_policy'):

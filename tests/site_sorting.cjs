@@ -6,10 +6,11 @@ const html = fs.readFileSync(process.argv[2], 'utf8');
 const data = JSON.parse(html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1]);
 delete data.external; // Pages built with --external are checked separately below.
 delete data.self_run_models; // Likewise for self-run points.
+delete data.matched_panels;
 delete data.merged; // The all-languages DeepSWE page is checked on its own fixture at the end.
 delete data.icons; // Logos (tests/test_hlb.py) would prefix every name cell.
 // Same-task fields are tested on their own fixture below; the base fixture is the plain-mean board.
-const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['latest', 'line', 'color_group', 'short_name', 'few_tasks', 'partial', 'hlb_macro', 'hlb_all3', 'hlb_cost'].includes(key)));
+const base = Object.fromEntries(Object.entries(data.models[0]).filter(([key]) => !key.startsWith('same_task') && !key.startsWith('human_task') && !key.includes('complexity') && !['human_rank_range', 'measured_solved_churn_mean', 'latest', 'line', 'color_group', 'short_name', 'few_tasks', 'partial', 'hlb_macro', 'hlb_all3', 'hlb_cost'].includes(key)));
 data.models = [
   {...base, agent: 'alpha', footprint_population_count: 4, measured_churn_mean: 4, name: 'Alpha', score: 10, lower: 4, upper: 16, ci: [1, 90], resolve_rate: .8,
     company: 'Anthropic', latest: true, measured_net_mean: -2, measured_solved_net_mean: 7, measured_attempts: 4, measured_solved_attempts: 2, upstream_solved_attempts: 4, rank_range: [1, 2]},
@@ -153,7 +154,7 @@ assert.doesNotMatch(html, /best-label|class="leader"|Smaller footprint, more sol
 assert.match(html, /transform: translate\(10px,-50%\); line-height: 10px/);
 assert.match(html, /<summary>How to read this<\/summary>/);
 assert.match(html, /id="units-definition">It takes the patches that benchmarks already publish and counts <b>syntax units<\/b>/);
-assert.match(html, /\(calls, names, literals and so on\) rather than lines: net syntax units = added − removed \(<a href="https:\/\/github.com\/La5u\/Parsimony\/blob\/main\/docs\/method.md">method<\/a>\)\./);
+assert.match(html, /lines.*: net syntax units = added − removed \(<a href="https:\/\/github.com\/La5u\/Parsimony\/blob\/main\/docs\/method.md">method<\/a>\)\./);
 // Chart controls start collapsed; phones get the board dropdown.
 assert.match(html, /<details id="chart-controls"><summary>Change chart<\/summary>/);
 assert.match(html, /<select id="nav-select" aria-label="Leaderboard">/);
@@ -223,12 +224,12 @@ function task(id) {
 assert.deepEqual(names(), ['Beta', 'Alpha', 'Gamma']);
 assert.equal(element('header-solved_net').attributes['aria-sort'], 'ascending');
 assert.deepEqual([...element('#board thead').innerHTML.matchAll(/<th[^>]*>(?:<button[^>]*>)?([^<]+)/g)].map(m => m[1]),
-  ['#', 'Model', 'Net syntax units, solved (mean)', 'Net syntax units, all measured (mean)', 'Solved', 'Measured']);
-assert.match(rows()[0], /<td>1<\/td><td class="left">Beta<\/td><td>3.0<\/td><td>0.0<\/td><td>30.0%<\/td><td title="[^"]*">1\/4<\/td>/);
-assert.match(rows()[2], /<td>—<\/td><td class="left">Gamma<\/td><td>—<\/td><td>—<\/td><td>50.0%<\/td><td title="[^"]*">0\/4<\/td>/);
-assert.doesNotMatch(element('#board thead').innerHTML, /Per solve|churn|95% CI|data-sort="ci"/i);
-assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 6));
-assert.doesNotMatch(element('#board thead').innerHTML, /Score|churn|95% CI/i);
+  ['#', 'Model', 'Net syntax units, solved (mean)', 'Net syntax units, all measured (mean)', 'Added, solved', 'Churn, solved', 'Solved', 'Measured']);
+assert.match(rows()[0], /<td>1<\/td><td class="left">Beta<\/td><td>3.0<\/td><td>0.0<\/td><td>—<\/td><td>—<\/td><td>30.0%<\/td><td title="[^"]*">1\/4<\/td>/);
+assert.match(rows()[2], /<td>—<\/td><td class="left">Gamma<\/td><td>—<\/td><td>—<\/td><td>—<\/td><td>—<\/td><td>50.0%<\/td><td title="[^"]*">0\/4<\/td>/);
+assert.doesNotMatch(element('#board thead').innerHTML, /Per solve|95% CI|data-sort="ci"/i);
+assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 8));
+assert.doesNotMatch(element('#board thead').innerHTML, /Score|95% CI/i);
 assert.match(element('#board tbody').innerHTML, /2\/4/);
 assert.match(element('#board tbody').innerHTML, /1\/4/);
 assert.match(element('#board tbody').innerHTML, /0\/4/);
@@ -388,8 +389,8 @@ assert.equal(element('graph-y').value, 'resolve_rate');
 assert.equal(element('task-footer').hidden, true);
 assert.equal(element('ci-help').hidden, false);
 assert.deepEqual(names(), ['Beta', 'Alpha', 'Gamma']);
-assert.doesNotMatch(element('#board thead').innerHTML, /Score|churn|Per solve|95% CI|data-sort="ci"/i);
-assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 6));
+assert.doesNotMatch(element('#board thead').innerHTML, /Score|Per solve|95% CI|data-sort="ci"/i);
+assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 8));
 const tied = structuredClone(data);
 tied.models[1].measured_solved_net_mean = 7;
 tied.models[1].resolve_rate = 1; // Correctness must not break a footprint tie.
@@ -565,7 +566,7 @@ assert.equal(element('graph-y').value, 'resolve_rate'); // Solved is the default
 axis('y', 'aa_intelligence');
 assert.match(element('graph-y').innerHTML, /AA Coding Index/);
 assert.match(element('graph-y').innerHTML, /value="resolve_rate"/);
-assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 7));
+assert(rows().every(row => [...row.matchAll(/<td\b/g)].length === 9));
 assert.match(element('#board thead').innerHTML, /AA Intel\./);
 assert.match(element('external-note').innerHTML, /href="https:\/\/artificialanalysis.ai\/"/);
 assert.equal(element('external-help').hidden, false);
@@ -598,9 +599,9 @@ axis('x', 'net');
 element('chart-type').listeners.change({target: {value: 'bar'}});
 assert.match(graph(), /class="bar-row self-run"[^>]*aria-label="Delta \(high\) · self-run \(OpenAI\)[^"]*Run by me with pi on 2 of \d+ tasks, not graded/);
 element('chart-type').listeners.change({target: {value: 'scatter'}});
-assert.match(element('#board tbody').innerHTML, /<tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta \(high\)<\/td><td>—<\/td><td>−5.0<\/td><td>—<\/td><td title="Success coverage unavailable">—<\/td>/);
+assert.match(element('#board tbody').innerHTML, /<tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta \(high\)<\/td><td>—<\/td><td>−5.0<\/td><td>—<\/td><td>—<\/td><td>—<\/td><td title="Success coverage unavailable">—<\/td>/);
 assert.match(element('#board tbody').innerHTML, /<td>2<\/td><td class="left">Alpha/); // Self-run never takes a rank.
-assert.match(element('#board tbody').innerHTML, /Beta[\s\S]*<tr class="self-run-head"><td colspan="6">My runs · not ranked, 2 tasks<\/td><\/tr><tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta/); // after ranked rows, even with the smallest mean
+assert.match(element('#board tbody').innerHTML, /Beta[\s\S]*<tr class="self-run-head"><td colspan="8">My runs · not ranked, 2 tasks<\/td><\/tr><tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta/); // after ranked rows, even with the smallest mean
 assert.match(element('self-run-note').textContent, /^My runs: models I ran myself on 2 of these tasks\. Not ranked\./);
 assert.equal(element('self-run-help').hidden, false);
 assert.equal(element('self-run-note').hidden, false);
@@ -614,7 +615,7 @@ Object.assign(gradedSelfRun.self_run_models[0], {graded: true, upstream_solved_a
 load(gradedSelfRun);
 assert.match(graph(), /<circle[^>]*data-model="Delta \(high\)"[^>]*class="all-point self-run"/);
 assert.match(graph(), /Run by me with pi on 2 of \d+ tasks, 2 solved/);
-assert.match(element('#board tbody').innerHTML, /<tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta \(high\)<\/td><td>12.0<\/td><td>−5.0<\/td><td>50.0%<\/td><td title="[^"]*">2\/2<\/td>/);
+assert.match(element('#board tbody').innerHTML, /<tr class="self-run"[^>]*><td>—<\/td><td class="left">Delta \(high\)<\/td><td>12.0<\/td><td>−5.0<\/td><td>13.0<\/td><td>14.0<\/td><td>50.0%<\/td><td title="[^"]*">2\/2<\/td>/);
 assert.equal(element('self-run-note').hidden, false);
 // Bars use the X metric, ascending for footprints; self-run stays in a separate group.
 load(withSelfRun);
@@ -690,7 +691,7 @@ missingSolved.models[0].resolve_rate = null;
 missingSolved.models[1].resolve_rate = 0;
 load(missingSolved);
 assert.match(element('#board tbody').innerHTML, /Alpha<\/td><td>7.0<\/td><td>−2.0<\/td><td>—<\/td>/);
-assert.match(element('#board tbody').innerHTML, /Beta<\/td><td>3.0<\/td><td>0.0<\/td><td>0.0%<\/td>/);
+assert.match(element('#board tbody').innerHTML, /Beta<\/td><td>3.0<\/td><td>0.0<\/td><td>—<\/td><td>—<\/td><td>0.0%<\/td>/);
 click('resolve_rate', ['Gamma', 'Beta', 'Alpha'], 'descending');
 click('resolve_rate', ['Beta', 'Gamma', 'Alpha'], 'ascending');
 assert.doesNotMatch(graph(), /data-model="Alpha"/);
@@ -734,7 +735,7 @@ outcomes.footprint_tasks[0][2][1] = ['c', 221, 222, 20, 20, 20, 'u', true];
 outcomes.footprint_tasks[0][2][2] = ['f', 331, 332, 5, 5, 5, 'f', true];
 load(outcomes, 'https://example.org/index.html?keep=1#board');
 assert.deepEqual(names(), ['Alpha', 'Beta', 'Gamma']);
-assert.match(element('#board tbody').innerHTML, /<td>1<\/td><td class="left">Alpha<\/td><td>7.0<\/td><td>−2.0<\/td>/);
+assert.match(element('#board tbody').innerHTML, /<td>1<\/td><td class="left">Alpha<\/td><td>7.0<\/td><td>−2.0<\/td><td>9.0<\/td><td>11.0<\/td>/);
 assert.match(element('#board tbody').innerHTML, /<td>1<\/td><td class="left">Beta/);
 assert.match(element('#board tbody').innerHTML, /<td>—<\/td><td class="left">Gamma/);
 assert.match(element('#board tbody').innerHTML, /2\/6<\/td>/);
@@ -891,7 +892,7 @@ assert.match(element('rank-help').textContent, /tasks where everyone writes a lo
 assert.match(element('#board tbody').innerHTML, /title="1 of 4 published solved attempts measured in scope\. Missing measurements are not zero and can bias the comparison\."/);
 assert.match(element('graph-x').innerHTML, /value="same_cx">Decision points vs\. other models, same tasks/);
 assert.match(element('graph-x').innerHTML, /value="solved_cx">Decision points added, solved \(mean\)/);
-// Net syntax units vs. the human fix: with it the chart opens on that axis, but rank and table order don't change.
+// Net syntax units vs. the human fix: with it the chart opens on that axis, and ranks by that axis.
 assert.doesNotMatch(element('graph-x').innerHTML, /value="human_net"/);
 {
   const human = structuredClone(sameTask);
@@ -901,7 +902,7 @@ assert.doesNotMatch(element('graph-x').innerHTML, /value="human_net"/);
   assert.match(element('graph-x').innerHTML, /value="human_net">Net syntax units vs\. human fix, same tasks \(×\)/);
   assert.match(element('ratio-note').textContent, /net syntax units added vs\. the human fix on the same solved tasks/);
   assert.match(graph(), /1\.40×/);
-  assert.equal(element('header-same_net').attributes['aria-sort'], 'ascending');
+  assert.equal(element('header-human_net').attributes['aria-sort'], 'ascending');
   assert.deepEqual(names(), ['Beta', 'Alpha', 'Gamma']);
   load(sameTask, 'https://example.org/index.html');
 }
@@ -1144,3 +1145,19 @@ assert.equal(element('task-picker').hidden, false);
   assert.doesNotMatch(element('graph-tooltip').textContent, /Sets the rank\./);
 }
 console.log('Release date, legend visibility, table collapse and Pareto checks passed');
+
+// Exercise the real panel and controls after the synthetic chart fixtures.
+const published = JSON.parse(html.match(/type="application\/json">([\s\S]*?)<\/script>/)[1]);
+if (published.matched_panels) {
+  load(published);
+  assert.match(element('matched-result').textContent, /0.82× vs 0.96×.*−0.140×.*−0.166 to −0.116×.*78.2% of 403 matches.*96 tasks and 6 setups.*51.0% vs 55.3%/);
+  assert.equal((element('matched-breakdown').innerHTML.match(/<li>/g) || []).length, 6);
+  assert.doesNotMatch(graph(), /Ripple-65B Preview · ZCode/);
+  element('matched-right').value = 'Mistral Vibe';
+  element('matched-right').listeners.change();
+  assert.match(element('matched-result').textContent, /Choose two different/);
+  element('matched-right').value = 'ZCode';
+  element('matched-right').listeners.change();
+  assert.doesNotMatch(element('matched-breakdown').innerHTML, /Ripple|Inkling/);
+  assert.match(element('matched-result').textContent, /5 setups/);
+}

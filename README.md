@@ -1,6 +1,6 @@
 # Parsimony
 
-**Same models, 20 coding harnesses, different amounts of code.** On the DeepSWE tasks they solve, seven model setups in mini-SWE-agent write almost as much code as the human fix (0.98× on average); in Mistral Vibe, 16% less (0.84×). Parsimony measures how much code AI coding agents add, from the patches benchmarks already publish.
+**Same models, different harnesses.** On 403 matched DeepSWE repairs across six model and reasoning settings, Mistral Vibe added **0.82×** the net code of the human fix and mini-SWE-agent **0.96×**. Vibe added less in 315 matches, but solved fewer attempts overall on these settings (51.0% vs 55.3%). [Compare any two of 20 harnesses](https://parsimony.lasu.dev) on tasks both solved.
 
 **[See the harness comparison](https://parsimony.lasu.dev)** · [model leaderboards](https://parsimony.lasu.dev/models)
 
@@ -10,9 +10,9 @@ Solve rate and cost are measured everywhere; excess code isn't, though every ext
 
 ## How to read it
 
-Tasks vary in size, and models solve different tasks. The ranking compares each model's net units added on solved tasks with what other models added on those same tasks. A ratio of 0.8× means 20% less code; smaller ratios rank first, and only tasks solved by at least 3 other models count.
+Each setup is ranked by its net code growth relative to the human fixes on the tasks it solved. Boards without human comparisons use the mean of at least three eligible peers per task. A ratio of 0.8× means 20% less net growth. Smaller ratios rank first.
 
-The table also shows means for solved attempts and for all measured attempts, the benchmark's solve rate, and measurement coverage. The chart can show added complexity or a task's typical solved patch. **Change chart** filters open-weight or proprietary models without changing rank: the peer set remains the whole board. Language boards can compare two models on tasks both solved; that view does not use the three-peer gate or change rank.
+Language tables also show additions and churn on successful attempts, solve rate and measurement coverage. Rank ranges on human-reference boards resample tasks across setups together. The front-page comparison matches both harnesses on the same settings and tasks. Its results can differ from the chart averages.
 
 A coding unit is a syntax element such as a statement, call, comparison, name or literal. Comments, formatting, punctuation and name length do not count. Tests, docs and generated files are excluded. See the [counting and ranking methods](docs/method.md).
 

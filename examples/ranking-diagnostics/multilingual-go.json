@@ -1,0 +1,3046 @@
+{
+  "diagnostic_version": "same-task-net-diagnostics-v2",
+  "panel": "swe-bench-multilingual-go-17",
+  "min_rank_tasks": 15,
+  "ranking_metric": "human-task-net-ratio-v1",
+  "limitations": [
+    "Descriptive sensitivity, not confidence intervals or a replacement ranking.",
+    "Successful measured repairs only; missing footprints are not imputed.",
+    "Omissions keep the original board metric and minimum task count.",
+    "Human fixes are independent of competitors, so peer omission is inapplicable.",
+    "Pairwise comparisons use all shared solved measured base tasks, without the three-peer gate.",
+    "Repository omission tests influence; it is not a repository-cluster bootstrap.",
+    "Harness, retry policy and upstream outcome validity are not inferred from model labels.",
+    "Combined-language ranking is not evaluated; run this separately for each language board."
+  ],
+  "base_tasks": 33,
+  "repositories": 5,
+  "models": {
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku": {
+      "name": "Claude Haiku 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.3702290076335877,
+      "rank": 3,
+      "coverage": {
+        "resolved_records": 20,
+        "published_resolved_attempts": 20,
+        "eligible_solved_attempts": 20,
+        "eligible_solved_base_tasks": 20,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 20,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 262,
+      "largest_abs_comparison_task": "prometheus__prometheus-10720",
+      "largest_abs_comparison_share": 0.31679389312977096,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          2,
+          12
+        ],
+        "ratio_range": [
+          1.0742049469964665,
+          1.9226519337016574
+        ],
+        "max_abs_ratio_change": 0.5524229260680698,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-6115",
+            "ratio": 1.9226519337016574,
+            "rank": 12,
+            "comparison_tasks": 19,
+            "ratio_change": 0.5524229260680698,
+            "rank_change": 9
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 1.5555555555555556,
+            "rank": 6,
+            "comparison_tasks": 19,
+            "ratio_change": 0.1853265479219679,
+            "rank_change": 3
+          },
+          {
+            "removed": "prometheus__prometheus-10720",
+            "ratio": 1.541899441340782,
+            "rank": 5,
+            "comparison_tasks": 19,
+            "ratio_change": 0.17167043370719437,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 1,
+        "rank_range": [
+          2,
+          5
+        ],
+        "ratio_range": [
+          1.137546468401487,
+          1.7407407407407407
+        ],
+        "max_abs_ratio_change": 0.370511733107153,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.7407407407407407,
+            "rank": null,
+            "comparison_tasks": 13,
+            "ratio_change": 0.370511733107153,
+            "rank_change": null
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.3673469387755102,
+            "rank": 5,
+            "comparison_tasks": 15,
+            "ratio_change": -0.0028820688580775133,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.373076923076923,
+            "rank": 5,
+            "comparison_tasks": 19,
+            "ratio_change": 0.0028479154433354026,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus": {
+      "name": "Claude Opus 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.3938144329896907,
+      "rank": 4,
+      "coverage": {
+        "resolved_records": 24,
+        "published_resolved_attempts": 24,
+        "eligible_solved_attempts": 23,
+        "eligible_solved_base_tasks": 23,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 23,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 485,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.4020618556701031,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          6
+        ],
+        "ratio_range": [
+          1.1982182628062361,
+          1.6586206896551725
+        ],
+        "max_abs_ratio_change": 0.26480625666548185,
+        "top_influences": [
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 1.6586206896551725,
+            "rank": 6,
+            "comparison_tasks": 22,
+            "ratio_change": 0.26480625666548185,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver__caddy-6370",
+            "ratio": 1.3659003831417624,
+            "rank": 6,
+            "comparison_tasks": 22,
+            "ratio_change": -0.027914049847928224,
+            "rank_change": 2
+          },
+          {
+            "removed": "prometheus__prometheus-15142",
+            "ratio": 1.3938144329896907,
+            "rank": 6,
+            "comparison_tasks": 23,
+            "ratio_change": 0.0,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          4,
+          6
+        ],
+        "ratio_range": [
+          1.2619542619542619,
+          1.7670682730923695
+        ],
+        "max_abs_ratio_change": 0.3732538401026788,
+        "top_influences": [
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 1.7670682730923695,
+            "rank": 6,
+            "comparison_tasks": 18,
+            "ratio_change": 0.3732538401026788,
+            "rank_change": 2
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.4300791556728232,
+            "rank": 6,
+            "comparison_tasks": 19,
+            "ratio_change": 0.03626472268313252,
+            "rank_change": 2
+          },
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.2619542619542619,
+            "rank": 5,
+            "comparison_tasks": 18,
+            "ratio_change": -0.1318601710354288,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet": {
+      "name": "Claude Sonnet 4.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.084507042253521,
+      "rank": 14,
+      "coverage": {
+        "resolved_records": 23,
+        "published_resolved_attempts": 23,
+        "eligible_solved_attempts": 22,
+        "eligible_solved_base_tasks": 22,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 22,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 213,
+      "largest_abs_comparison_task": "prometheus__prometheus-15142",
+      "largest_abs_comparison_share": 0.6338028169014085,
+      "nonpositive_comparison_tasks": 7,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          4,
+          16
+        ],
+        "ratio_range": [
+          1.3620689655172413,
+          3.4482758620689653
+        ],
+        "max_abs_ratio_change": 1.3637688198154443,
+        "top_influences": [
+          {
+            "removed": "prometheus__prometheus-15142",
+            "ratio": 1.3620689655172413,
+            "rank": 4,
+            "comparison_tasks": 21,
+            "ratio_change": -0.7224380767362797,
+            "rank_change": -10
+          },
+          {
+            "removed": "caddyserver__caddy-5626",
+            "ratio": 1.6837606837606838,
+            "rank": 11,
+            "comparison_tasks": 21,
+            "ratio_change": -0.40074635849283724,
+            "rank_change": -3
+          },
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 2.084507042253521,
+            "rank": 11,
+            "comparison_tasks": 22,
+            "ratio_change": 0.0,
+            "rank_change": -3
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 1,
+        "rank_range": [
+          4,
+          14
+        ],
+        "ratio_range": [
+          1.3553719008264462,
+          41.75
+        ],
+        "max_abs_ratio_change": 39.66549295774648,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 41.75,
+            "rank": null,
+            "comparison_tasks": 14,
+            "ratio_change": 39.66549295774648,
+            "rank_change": null
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.3553719008264462,
+            "rank": 4,
+            "comparison_tasks": 17,
+            "ratio_change": -0.7291351414270748,
+            "rank_change": -10
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 2.1808510638297873,
+            "rank": 11,
+            "comparison_tasks": 19,
+            "ratio_change": 0.09634402157626631,
+            "rank_change": -3
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus": {
+      "name": "Claude Opus 4.6 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.456842105263158,
+      "rank": 6,
+      "coverage": {
+        "resolved_records": 23,
+        "published_resolved_attempts": 23,
+        "eligible_solved_attempts": 23,
+        "eligible_solved_base_tasks": 23,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 23,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 475,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.4105263157894737,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          8
+        ],
+        "ratio_range": [
+          1.0592255125284737,
+          1.775
+        ],
+        "max_abs_ratio_change": 0.3976165927346842,
+        "top_influences": [
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.0592255125284737,
+            "rank": 1,
+            "comparison_tasks": 22,
+            "ratio_change": -0.3976165927346842,
+            "rank_change": -5
+          },
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 1.775,
+            "rank": 8,
+            "comparison_tasks": 22,
+            "ratio_change": 0.318157894736842,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 1.5961070559610706,
+            "rank": 8,
+            "comparison_tasks": 22,
+            "ratio_change": 0.13926495069791267,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          8
+        ],
+        "ratio_range": [
+          1.0683962264150944,
+          1.9414225941422594
+        ],
+        "max_abs_ratio_change": 0.48458048887910143,
+        "top_influences": [
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.0683962264150944,
+            "rank": 1,
+            "comparison_tasks": 20,
+            "ratio_change": -0.3884458788480636,
+            "rank_change": -5
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 1.9414225941422594,
+            "rank": 8,
+            "comparison_tasks": 18,
+            "ratio_change": 0.48458048887910143,
+            "rank_change": 2
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.5013192612137203,
+            "rank": 8,
+            "comparison_tasks": 19,
+            "ratio_change": 0.04447715595056234,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2": {
+      "name": "DeepSeek V3.2 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.5136476426799006,
+      "rank": 15,
+      "coverage": {
+        "resolved_records": 21,
+        "published_resolved_attempts": 21,
+        "eligible_solved_attempts": 20,
+        "eligible_solved_base_tasks": 20,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 20,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 403,
+      "largest_abs_comparison_task": "caddyserver__caddy-4774",
+      "largest_abs_comparison_share": 0.24069478908188585,
+      "nonpositive_comparison_tasks": 5,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          8,
+          16
+        ],
+        "ratio_range": [
+          1.566326530612245,
+          3.127450980392157
+        ],
+        "max_abs_ratio_change": 0.9473211120676557,
+        "top_influences": [
+          {
+            "removed": "gohugoio__hugo-12343",
+            "ratio": 1.566326530612245,
+            "rank": 8,
+            "comparison_tasks": 19,
+            "ratio_change": -0.9473211120676557,
+            "rank_change": -7
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 2.3451327433628317,
+            "rank": 13,
+            "comparison_tasks": 19,
+            "ratio_change": -0.16851489931706887,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver__caddy-6115",
+            "ratio": 3.111801242236025,
+            "rank": 16,
+            "comparison_tasks": 19,
+            "ratio_change": 0.5981535995561242,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 1,
+        "rank_range": [
+          9,
+          16
+        ],
+        "ratio_range": [
+          1.4786967418546366,
+          4.312977099236641
+        ],
+        "max_abs_ratio_change": 1.7993294565567406,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 4.312977099236641,
+            "rank": null,
+            "comparison_tasks": 12,
+            "ratio_change": 1.7993294565567406,
+            "rank_change": null
+          },
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.4786967418546366,
+            "rank": 9,
+            "comparison_tasks": 15,
+            "ratio_change": -1.034950900825264,
+            "rank_change": -6
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 2.8164556962025316,
+            "rank": 16,
+            "comparison_tasks": 17,
+            "ratio_change": 0.30280805352263096,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash": {
+      "name": "Gemini 3 Flash \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.6370235934664248,
+      "rank": 9,
+      "coverage": {
+        "resolved_records": 26,
+        "published_resolved_attempts": 26,
+        "eligible_solved_attempts": 26,
+        "eligible_solved_base_tasks": 26,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 26,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 551,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.35390199637023595,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          11
+        ],
+        "ratio_range": [
+          1.3449691991786448,
+          1.9943820224719102
+        ],
+        "max_abs_ratio_change": 0.3573584290054854,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 1.3449691991786448,
+            "rank": 3,
+            "comparison_tasks": 25,
+            "ratio_change": -0.29205439428778,
+            "rank_change": -6
+          },
+          {
+            "removed": "caddyserver__caddy-4774",
+            "ratio": 1.6370235934664248,
+            "rank": 6,
+            "comparison_tasks": 26,
+            "ratio_change": 0.0,
+            "rank_change": -3
+          },
+          {
+            "removed": "caddyserver__caddy-6115",
+            "ratio": 1.6370235934664248,
+            "rank": 7,
+            "comparison_tasks": 26,
+            "ratio_change": 0.0,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          11
+        ],
+        "ratio_range": [
+          1.1389521640091116,
+          2.149206349206349
+        ],
+        "max_abs_ratio_change": 0.5121827557399243,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.1389521640091116,
+            "rank": 1,
+            "comparison_tasks": 19,
+            "ratio_change": -0.4980714294573132,
+            "rank_change": -8
+          },
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.7957198443579767,
+            "rank": 11,
+            "comparison_tasks": 20,
+            "ratio_change": 0.15869625089155193,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.54,
+            "rank": 11,
+            "comparison_tasks": 23,
+            "ratio_change": -0.09702359346642475,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro": {
+      "name": "Gemini 3 Pro \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.5047923322683705,
+      "rank": 7,
+      "coverage": {
+        "resolved_records": 22,
+        "published_resolved_attempts": 22,
+        "eligible_solved_attempts": 22,
+        "eligible_solved_base_tasks": 22,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 22,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 313,
+      "largest_abs_comparison_task": "caddyserver__caddy-4774",
+      "largest_abs_comparison_share": 0.30990415335463256,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          4,
+          9
+        ],
+        "ratio_range": [
+          1.3114285714285714,
+          1.8055555555555556
+        ],
+        "max_abs_ratio_change": 0.3007632232871851,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-6370",
+            "ratio": 1.3114285714285714,
+            "rank": 4,
+            "comparison_tasks": 21,
+            "ratio_change": -0.19336376083979911,
+            "rank_change": -3
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 1.5047923322683705,
+            "rank": 4,
+            "comparison_tasks": 22,
+            "ratio_change": 0.0,
+            "rank_change": -3
+          },
+          {
+            "removed": "caddyserver__caddy-4774",
+            "ratio": 1.8055555555555556,
+            "rank": 9,
+            "comparison_tasks": 21,
+            "ratio_change": 0.3007632232871851,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          5,
+          10
+        ],
+        "ratio_range": [
+          1.4045801526717556,
+          1.5852534562211982
+        ],
+        "max_abs_ratio_change": 0.10021217959661488,
+        "top_influences": [
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.5852534562211982,
+            "rank": 10,
+            "comparison_tasks": 18,
+            "ratio_change": 0.08046112395282767,
+            "rank_change": 3
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 1.5698529411764706,
+            "rank": 5,
+            "comparison_tasks": 18,
+            "ratio_change": 0.06506060890810006,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.53125,
+            "rank": 5,
+            "comparison_tasks": 16,
+            "ratio_change": 0.026457667731629497,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_glm-5": {
+      "name": "GLM-5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.4213973799126638,
+      "rank": 5,
+      "coverage": {
+        "resolved_records": 24,
+        "published_resolved_attempts": 24,
+        "eligible_solved_attempts": 23,
+        "eligible_solved_base_tasks": 23,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 23,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 458,
+      "largest_abs_comparison_task": "caddyserver__caddy-4774",
+      "largest_abs_comparison_share": 0.21179039301310043,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          8
+        ],
+        "ratio_range": [
+          1.173277661795407,
+          1.6814404432132963
+        ],
+        "max_abs_ratio_change": 0.26004306330063254,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-6115",
+            "ratio": 1.6392572944297081,
+            "rank": 8,
+            "comparison_tasks": 22,
+            "ratio_change": 0.21785991451704434,
+            "rank_change": 3
+          },
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.447867298578199,
+            "rank": 8,
+            "comparison_tasks": 22,
+            "ratio_change": 0.026469918665535275,
+            "rank_change": 3
+          },
+          {
+            "removed": "caddyserver__caddy-4774",
+            "ratio": 1.6814404432132963,
+            "rank": 7,
+            "comparison_tasks": 22,
+            "ratio_change": 0.26004306330063254,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          8
+        ],
+        "ratio_range": [
+          1.2048458149779735,
+          1.6782178217821782
+        ],
+        "max_abs_ratio_change": 0.25682044186951436,
+        "top_influences": [
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.4717444717444716,
+            "rank": 8,
+            "comparison_tasks": 20,
+            "ratio_change": 0.050347091831807855,
+            "rank_change": 3
+          },
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.6782178217821782,
+            "rank": 7,
+            "comparison_tasks": 16,
+            "ratio_change": 0.25682044186951436,
+            "rank_change": 2
+          },
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.2048458149779735,
+            "rank": 3,
+            "comparison_tasks": 18,
+            "ratio_change": -0.2165515649346903,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high": {
+      "name": "GPT-5.2 (high) \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.9211908931698773,
+      "rank": 12,
+      "coverage": {
+        "resolved_records": 22,
+        "published_resolved_attempts": 22,
+        "eligible_solved_attempts": 22,
+        "eligible_solved_base_tasks": 22,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 22,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 571,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.3415061295971979,
+      "nonpositive_comparison_tasks": 5,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          11,
+          14
+        ],
+        "ratio_range": [
+          1.7289719626168225,
+          2.367021276595745
+        ],
+        "max_abs_ratio_change": 0.44583038342586745,
+        "top_influences": [
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 2.367021276595745,
+            "rank": 14,
+            "comparison_tasks": 21,
+            "ratio_change": 0.44583038342586745,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver__caddy-6370",
+            "ratio": 1.78125,
+            "rank": 14,
+            "comparison_tasks": 21,
+            "ratio_change": -0.13994089316987735,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver__caddy-5626",
+            "ratio": 1.7989864864864864,
+            "rank": 14,
+            "comparison_tasks": 21,
+            "ratio_change": -0.12220440668339094,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          11,
+          15
+        ],
+        "ratio_range": [
+          1.5788461538461538,
+          2.4597014925373135
+        ],
+        "max_abs_ratio_change": 0.5385105993674362,
+        "top_influences": [
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.8783542039355994,
+            "rank": 15,
+            "comparison_tasks": 18,
+            "ratio_change": -0.04283668923427797,
+            "rank_change": 3
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 2.4597014925373135,
+            "rank": 14,
+            "comparison_tasks": 17,
+            "ratio_change": 0.5385105993674362,
+            "rank_change": 2
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 2.012396694214876,
+            "rank": 13,
+            "comparison_tasks": 19,
+            "ratio_change": 0.09120580104499876,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini": {
+      "name": "GPT-5 mini \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.1382636655948553,
+      "rank": null,
+      "coverage": {
+        "resolved_records": 14,
+        "published_resolved_attempts": 14,
+        "eligible_solved_attempts": 14,
+        "eligible_solved_base_tasks": 14,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 14,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 311,
+      "largest_abs_comparison_task": "prometheus__prometheus-10720",
+      "largest_abs_comparison_share": 0.26688102893890675,
+      "nonpositive_comparison_tasks": 2,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 33,
+        "rank_range": null,
+        "ratio_range": [
+          0.8338870431893688,
+          1.469387755102041
+        ],
+        "max_abs_ratio_change": 0.33112408950718564,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-6288",
+            "ratio": 1.469387755102041,
+            "rank": null,
+            "comparison_tasks": 13,
+            "ratio_change": 0.33112408950718564,
+            "rank_change": null
+          },
+          {
+            "removed": "caddyserver__caddy-5995",
+            "ratio": 0.8338870431893688,
+            "rank": null,
+            "comparison_tasks": 13,
+            "ratio_change": -0.30437662240548646,
+            "rank_change": null
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 1.2874493927125505,
+            "rank": null,
+            "comparison_tasks": 13,
+            "ratio_change": 0.1491857271176953,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 5,
+        "rank_range": null,
+        "ratio_range": [
+          1.091743119266055,
+          1.1907894736842106
+        ],
+        "max_abs_ratio_change": 0.052525808089355364,
+        "top_influences": [
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.1907894736842106,
+            "rank": null,
+            "comparison_tasks": 11,
+            "ratio_change": 0.052525808089355364,
+            "rank_change": null
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.091743119266055,
+            "rank": null,
+            "comparison_tasks": 11,
+            "ratio_change": -0.046520546328800316,
+            "rank_change": null
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 1.114814814814815,
+            "rank": null,
+            "comparison_tasks": 11,
+            "ratio_change": -0.02344885078004033,
+            "rank_change": null
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5": {
+      "name": "Kimi K2.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 2.0036764705882355,
+      "rank": 13,
+      "coverage": {
+        "resolved_records": 25,
+        "published_resolved_attempts": 25,
+        "eligible_solved_attempts": 23,
+        "eligible_solved_base_tasks": 23,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "missing_patch": 1,
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 23,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 272,
+      "largest_abs_comparison_task": "prometheus__prometheus-10720",
+      "largest_abs_comparison_share": 0.30514705882352944,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          10,
+          15
+        ],
+        "ratio_range": [
+          1.6310679611650485,
+          2.4471153846153846
+        ],
+        "max_abs_ratio_change": 0.4434389140271491,
+        "top_influences": [
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 2.0036764705882355,
+            "rank": 10,
+            "comparison_tasks": 23,
+            "ratio_change": 0.0,
+            "rank_change": -3
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 2.4471153846153846,
+            "rank": 15,
+            "comparison_tasks": 22,
+            "ratio_change": 0.4434389140271491,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver__caddy-6370",
+            "ratio": 1.6310679611650485,
+            "rank": 11,
+            "comparison_tasks": 22,
+            "ratio_change": -0.372608509423187,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          8,
+          14
+        ],
+        "ratio_range": [
+          1.6935483870967742,
+          2.3493975903614457
+        ],
+        "max_abs_ratio_change": 0.3457211197732102,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.6935483870967742,
+            "rank": 8,
+            "comparison_tasks": 15,
+            "ratio_change": -0.31012808349146126,
+            "rank_change": -5
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 2.1012145748987856,
+            "rank": 9,
+            "comparison_tasks": 20,
+            "ratio_change": 0.0975381043105501,
+            "rank_change": -4
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 2.3493975903614457,
+            "rank": 14,
+            "comparison_tasks": 19,
+            "ratio_change": 0.3457211197732102,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260216_mini-v2.0.0a0_minimax-2-5": {
+      "name": "MiniMax M2.5 \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.0926829268292684,
+      "rank": 1,
+      "coverage": {
+        "resolved_records": 25,
+        "published_resolved_attempts": 25,
+        "eligible_solved_attempts": 24,
+        "eligible_solved_base_tasks": 24,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 24,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 615,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.3170731707317073,
+      "nonpositive_comparison_tasks": 5,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          3
+        ],
+        "ratio_range": [
+          0.995398773006135,
+          1.2123552123552124
+        ],
+        "max_abs_ratio_change": 0.119672285525944,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-5626",
+            "ratio": 1.0926829268292684,
+            "rank": 3,
+            "comparison_tasks": 24,
+            "ratio_change": 0.0,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.0708117443868739,
+            "rank": 2,
+            "comparison_tasks": 23,
+            "ratio_change": -0.0218711824423945,
+            "rank_change": 1
+          },
+          {
+            "removed": "caddyserver__caddy-4774",
+            "ratio": 1.2123552123552124,
+            "rank": 1,
+            "comparison_tasks": 23,
+            "ratio_change": 0.119672285525944,
+            "rank_change": 0
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          3
+        ],
+        "ratio_range": [
+          1.0196399345335516,
+          1.18639798488665
+        ],
+        "max_abs_ratio_change": 0.09371505805738156,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.18639798488665,
+            "rank": 3,
+            "comparison_tasks": 17,
+            "ratio_change": 0.09371505805738156,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.0780141843971631,
+            "rank": 2,
+            "comparison_tasks": 21,
+            "ratio_change": -0.014668742432105253,
+            "rank_change": 1
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 1.1715039577836412,
+            "rank": 1,
+            "comparison_tasks": 19,
+            "ratio_change": 0.07882103095437287,
+            "rank_change": 0
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex": {
+      "name": "GPT-5.2 Codex \u00b7 mini-SWE-agent 2.0",
+      "ratio": 1.8698481561822127,
+      "rank": 11,
+      "coverage": {
+        "resolved_records": 20,
+        "published_resolved_attempts": 20,
+        "eligible_solved_attempts": 20,
+        "eligible_solved_base_tasks": 20,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 20,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 461,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.4229934924078091,
+      "nonpositive_comparison_tasks": 5,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          9,
+          13
+        ],
+        "ratio_range": [
+          1.5529411764705883,
+          2.2518796992481205
+        ],
+        "max_abs_ratio_change": 0.3820315430659078,
+        "top_influences": [
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 2.2518796992481205,
+            "rank": 13,
+            "comparison_tasks": 19,
+            "ratio_change": 0.3820315430659078,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.5529411764705883,
+            "rank": 9,
+            "comparison_tasks": 19,
+            "ratio_change": -0.3169069797116244,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver__caddy-6288",
+            "ratio": 2.131645569620253,
+            "rank": 13,
+            "comparison_tasks": 19,
+            "ratio_change": 0.2617974134380403,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 1,
+        "rank_range": [
+          9,
+          13
+        ],
+        "ratio_range": [
+          1.4829268292682927,
+          2.4355555555555557
+        ],
+        "max_abs_ratio_change": 0.565707399373343,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.8847184986595173,
+            "rank": null,
+            "comparison_tasks": 14,
+            "ratio_change": 0.014870342477304677,
+            "rank_change": null
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 2.4355555555555557,
+            "rank": 13,
+            "comparison_tasks": 15,
+            "ratio_change": 0.565707399373343,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.4829268292682927,
+            "rank": 9,
+            "comparison_tasks": 17,
+            "ratio_change": -0.38692132691392,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash": {
+      "name": "Gemini 3.5 Flash \u00b7 mini-SWE-agent 2.4.6",
+      "ratio": 2.541946308724832,
+      "rank": 16,
+      "coverage": {
+        "resolved_records": 26,
+        "published_resolved_attempts": 26,
+        "eligible_solved_attempts": 25,
+        "eligible_solved_base_tasks": 25,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {
+          "out_of_scope": 1
+        }
+      },
+      "comparison_tasks": 25,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 596,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.3271812080536913,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          14,
+          16
+        ],
+        "ratio_range": [
+          2.284965034965035,
+          3.1870324189526182
+        ],
+        "max_abs_ratio_change": 0.6450861102277861,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-4774",
+            "ratio": 2.7775551102204408,
+            "rank": 14,
+            "comparison_tasks": 24,
+            "ratio_change": 0.2356088014956086,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver__caddy-5870",
+            "ratio": 2.3590225563909772,
+            "rank": 14,
+            "comparison_tasks": 24,
+            "ratio_change": -0.18292375233385494,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver__caddy-6288",
+            "ratio": 2.8169811320754716,
+            "rank": 15,
+            "comparison_tasks": 24,
+            "ratio_change": 0.27503482335063945,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          9,
+          16
+        ],
+        "ratio_range": [
+          1.7105943152454781,
+          3.3055555555555554
+        ],
+        "max_abs_ratio_change": 0.8313519934793541,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.7105943152454781,
+            "rank": 9,
+            "comparison_tasks": 17,
+            "ratio_change": -0.8313519934793541,
+            "rank_change": -7
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 2.744,
+            "rank": 15,
+            "comparison_tasks": 21,
+            "ratio_change": 0.20205369127516803,
+            "rank_change": -1
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 2.4256880733944954,
+            "rank": 15,
+            "comparison_tasks": 22,
+            "ratio_change": -0.11625823533033675,
+            "rank_change": -1
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-deepseek": {
+      "name": "DeepSeek V4.1 Flash (max) \u00b7 Rusta 1.0.0",
+      "ratio": 1.6619433198380567,
+      "rank": 10,
+      "coverage": {
+        "resolved_records": 27,
+        "published_resolved_attempts": 27,
+        "eligible_solved_attempts": 27,
+        "eligible_solved_base_tasks": 27,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 27,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 494,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.39473684210526316,
+      "nonpositive_comparison_tasks": 7,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          12
+        ],
+        "ratio_range": [
+          1.2289348171701113,
+          2.1036789297658864
+        ],
+        "max_abs_ratio_change": 0.4417356099278298,
+        "top_influences": [
+          {
+            "removed": "prometheus__prometheus-15142",
+            "ratio": 1.2289348171701113,
+            "rank": 3,
+            "comparison_tasks": 26,
+            "ratio_change": -0.4330085026679453,
+            "rank_change": -7
+          },
+          {
+            "removed": "gin-gonic__gin-1957",
+            "ratio": 2.1036789297658864,
+            "rank": 12,
+            "comparison_tasks": 26,
+            "ratio_change": 0.4417356099278298,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp__terraform-34814",
+            "ratio": 1.5738045738045738,
+            "rank": 8,
+            "comparison_tasks": 26,
+            "ratio_change": -0.08813874603348282,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          12
+        ],
+        "ratio_range": [
+          1.275797373358349,
+          2.3488372093023258
+        ],
+        "max_abs_ratio_change": 0.6868938894642691,
+        "top_influences": [
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.275797373358349,
+            "rank": 3,
+            "comparison_tasks": 22,
+            "ratio_change": -0.3861459464797077,
+            "rank_change": -7
+          },
+          {
+            "removed": "gin-gonic/gin",
+            "ratio": 2.3488372093023258,
+            "rank": 12,
+            "comparison_tasks": 22,
+            "ratio_change": 0.6868938894642691,
+            "rank_change": 2
+          },
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.8701754385964913,
+            "rank": 12,
+            "comparison_tasks": 19,
+            "ratio_change": 0.20823211875843461,
+            "rank_change": 2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-glm": {
+      "name": "GLM-5.3 (max) \u00b7 Rusta 1.0.0",
+      "ratio": 1.5635179153094463,
+      "rank": 8,
+      "coverage": {
+        "resolved_records": 27,
+        "published_resolved_attempts": 27,
+        "eligible_solved_attempts": 27,
+        "eligible_solved_base_tasks": 27,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 26,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 614,
+      "largest_abs_comparison_task": "gin-gonic__gin-1957",
+      "largest_abs_comparison_share": 0.31758957654723124,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          3,
+          10
+        ],
+        "ratio_range": [
+          1.3046471600688467,
+          1.7717601547388782
+        ],
+        "max_abs_ratio_change": 0.25887075524059955,
+        "top_influences": [
+          {
+            "removed": "gohugoio__hugo-12448",
+            "ratio": 1.3046471600688467,
+            "rank": 3,
+            "comparison_tasks": 25,
+            "ratio_change": -0.25887075524059955,
+            "rank_change": -5
+          },
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.3875432525951557,
+            "rank": 6,
+            "comparison_tasks": 25,
+            "ratio_change": -0.17597466271429063,
+            "rank_change": -2
+          },
+          {
+            "removed": "caddyserver__caddy-6115",
+            "ratio": 1.5635179153094463,
+            "rank": 6,
+            "comparison_tasks": 26,
+            "ratio_change": 0.0,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          6,
+          10
+        ],
+        "ratio_range": [
+          1.2980935875216637,
+          1.897018970189702
+        ],
+        "max_abs_ratio_change": 0.3335010548802557,
+        "top_influences": [
+          {
+            "removed": "caddyserver/caddy",
+            "ratio": 1.832167832167832,
+            "rank": 10,
+            "comparison_tasks": 19,
+            "ratio_change": 0.2686499168583858,
+            "rank_change": 2
+          },
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.2980935875216637,
+            "rank": 6,
+            "comparison_tasks": 20,
+            "ratio_change": -0.2654243277877826,
+            "rank_change": -2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.403197158081705,
+            "rank": 6,
+            "comparison_tasks": 23,
+            "ratio_change": -0.1603207572277412,
+            "rank_change": -2
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    },
+    "multilingual_rusta-kimi": {
+      "name": "Kimi K2.8 Preview (max) \u00b7 Rusta 1.0.0",
+      "ratio": 1.1682464454976302,
+      "rank": 2,
+      "coverage": {
+        "resolved_records": 25,
+        "published_resolved_attempts": 25,
+        "eligible_solved_attempts": 25,
+        "eligible_solved_base_tasks": 25,
+        "published_successes_without_resolved_record": 0,
+        "excluded_success_reasons": {}
+      },
+      "comparison_tasks": 25,
+      "reported_harnesses": [],
+      "retry_policy": "Not inferred; consult the pinned source run report.",
+      "comparison_denominator": 422,
+      "largest_abs_comparison_task": "caddyserver__caddy-4774",
+      "largest_abs_comparison_share": 0.22985781990521326,
+      "nonpositive_comparison_tasks": 6,
+      "leave_one_task_out": {
+        "scenarios": 33,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          1,
+          3
+        ],
+        "ratio_range": [
+          0.9751693002257337,
+          1.401685393258427
+        ],
+        "max_abs_ratio_change": 0.23343894776079677,
+        "top_influences": [
+          {
+            "removed": "caddyserver__caddy-6288",
+            "ratio": 1.401685393258427,
+            "rank": 3,
+            "comparison_tasks": 24,
+            "ratio_change": 0.23343894776079677,
+            "rank_change": 1
+          },
+          {
+            "removed": "caddyserver__caddy-5626",
+            "ratio": 0.9751693002257337,
+            "rank": 1,
+            "comparison_tasks": 24,
+            "ratio_change": -0.19307714527189657,
+            "rank_change": -1
+          },
+          {
+            "removed": "hashicorp__terraform-35611",
+            "ratio": 1.1036269430051813,
+            "rank": 3,
+            "comparison_tasks": 24,
+            "ratio_change": -0.06461950249244897,
+            "rank_change": 1
+          }
+        ]
+      },
+      "leave_one_repository_out": {
+        "scenarios": 5,
+        "unavailable_scenarios": 0,
+        "unranked_scenarios": 0,
+        "rank_range": [
+          2,
+          4
+        ],
+        "ratio_range": [
+          1.107361963190184,
+          1.2545454545454546
+        ],
+        "max_abs_ratio_change": 0.0862990090478244,
+        "top_influences": [
+          {
+            "removed": "gohugoio/hugo",
+            "ratio": 1.2545454545454546,
+            "rank": 4,
+            "comparison_tasks": 19,
+            "ratio_change": 0.0862990090478244,
+            "rank_change": 2
+          },
+          {
+            "removed": "hashicorp/terraform",
+            "ratio": 1.1159029649595686,
+            "rank": 3,
+            "comparison_tasks": 22,
+            "ratio_change": -0.05234348053806159,
+            "rank_change": 1
+          },
+          {
+            "removed": "prometheus/prometheus",
+            "ratio": 1.107361963190184,
+            "rank": 2,
+            "comparison_tasks": 21,
+            "ratio_change": -0.06088448230744614,
+            "rank_change": 0
+          }
+        ]
+      },
+      "leave_one_peer_out": null
+    }
+  },
+  "pairwise": [
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 18.529411764705884,
+      "b_net_mean": 14.470588235294118,
+      "mean_difference_a_minus_b": 4.0588235294117645,
+      "ratio_a_over_b": 1.2804878048780488
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 18.833333333333332,
+      "b_net_mean": 21.22222222222222,
+      "mean_difference_a_minus_b": -2.388888888888889,
+      "ratio_a_over_b": 0.887434554973822
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 17.176470588235293,
+      "b_net_mean": 8.529411764705882,
+      "mean_difference_a_minus_b": 8.647058823529411,
+      "ratio_a_over_b": 2.013793103448276
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 15,
+      "a_net_mean": 19.2,
+      "b_net_mean": 33.666666666666664,
+      "mean_difference_a_minus_b": -14.466666666666667,
+      "ratio_a_over_b": 0.5702970297029702
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 18.31578947368421,
+      "b_net_mean": 28.31578947368421,
+      "mean_difference_a_minus_b": -10.0,
+      "ratio_a_over_b": 0.6468401486988847
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 16,
+      "a_net_mean": 15.0625,
+      "b_net_mean": 13.4375,
+      "mean_difference_a_minus_b": 1.625,
+      "ratio_a_over_b": 1.1209302325581396
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 18.352941176470587,
+      "b_net_mean": 23.88235294117647,
+      "mean_difference_a_minus_b": -5.529411764705882,
+      "ratio_a_over_b": 0.7684729064039408
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 15,
+      "a_net_mean": 16.933333333333334,
+      "b_net_mean": 27.2,
+      "mean_difference_a_minus_b": -10.266666666666667,
+      "ratio_a_over_b": 0.6225490196078431
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 10,
+      "a_net_mean": 19.8,
+      "b_net_mean": 29.0,
+      "mean_difference_a_minus_b": -9.2,
+      "ratio_a_over_b": 0.6827586206896552
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 18.833333333333332,
+      "b_net_mean": 20.38888888888889,
+      "mean_difference_a_minus_b": -1.5555555555555556,
+      "ratio_a_over_b": 0.9237057220708447
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 16,
+      "a_net_mean": 16.25,
+      "b_net_mean": 13.1875,
+      "mean_difference_a_minus_b": 3.0625,
+      "ratio_a_over_b": 1.2322274881516588
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 14,
+      "a_net_mean": 18.214285714285715,
+      "b_net_mean": 21.928571428571427,
+      "mean_difference_a_minus_b": -3.7142857142857144,
+      "ratio_a_over_b": 0.8306188925081434
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 17.555555555555557,
+      "b_net_mean": 51.333333333333336,
+      "mean_difference_a_minus_b": -33.77777777777778,
+      "ratio_a_over_b": 0.341991341991342
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 17.555555555555557,
+      "b_net_mean": 16.61111111111111,
+      "mean_difference_a_minus_b": 0.9444444444444444,
+      "ratio_a_over_b": 1.0568561872909699
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 17.176470588235293,
+      "b_net_mean": 17.529411764705884,
+      "mean_difference_a_minus_b": -0.35294117647058826,
+      "ratio_a_over_b": 0.9798657718120806
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-haiku",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 17.176470588235293,
+      "b_net_mean": 18.11764705882353,
+      "mean_difference_a_minus_b": -0.9411764705882353,
+      "ratio_a_over_b": 0.948051948051948
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 15.473684210526315,
+      "b_net_mean": 21.36842105263158,
+      "mean_difference_a_minus_b": -5.894736842105263,
+      "ratio_a_over_b": 0.7241379310344828
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 29.272727272727273,
+      "b_net_mean": 31.045454545454547,
+      "mean_difference_a_minus_b": -1.7727272727272727,
+      "ratio_a_over_b": 0.9428989751098097
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 17.0,
+      "b_net_mean": 54.8235294117647,
+      "mean_difference_a_minus_b": -37.8235294117647,
+      "ratio_a_over_b": 0.31008583690987124
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 29.391304347826086,
+      "b_net_mean": 36.04347826086956,
+      "mean_difference_a_minus_b": -6.6521739130434785,
+      "ratio_a_over_b": 0.8154402895054282
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 20.65,
+      "b_net_mean": 19.05,
+      "mean_difference_a_minus_b": 1.6,
+      "ratio_a_over_b": 1.083989501312336
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 22.428571428571427,
+      "b_net_mean": 27.333333333333332,
+      "mean_difference_a_minus_b": -4.904761904761905,
+      "ratio_a_over_b": 0.8205574912891986
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 28.238095238095237,
+      "b_net_mean": 45.23809523809524,
+      "mean_difference_a_minus_b": -17.0,
+      "ratio_a_over_b": 0.6242105263157894
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 12,
+      "a_net_mean": 22.75,
+      "b_net_mean": 23.916666666666668,
+      "mean_difference_a_minus_b": -1.1666666666666667,
+      "ratio_a_over_b": 0.9512195121951219
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 19.95,
+      "b_net_mean": 22.55,
+      "mean_difference_a_minus_b": -2.6,
+      "ratio_a_over_b": 0.88470066518847
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 29.181818181818183,
+      "b_net_mean": 28.0,
+      "mean_difference_a_minus_b": 1.1818181818181819,
+      "ratio_a_over_b": 1.0422077922077921
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 32.75,
+      "b_net_mean": 43.1,
+      "mean_difference_a_minus_b": -10.35,
+      "ratio_a_over_b": 0.759860788863109
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 29.272727272727273,
+      "b_net_mean": 52.31818181818182,
+      "mean_difference_a_minus_b": -23.045454545454547,
+      "ratio_a_over_b": 0.5595134665508253
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 29.272727272727273,
+      "b_net_mean": 27.40909090909091,
+      "mean_difference_a_minus_b": 1.8636363636363635,
+      "ratio_a_over_b": 1.0679933665008292
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 29.272727272727273,
+      "b_net_mean": 31.045454545454547,
+      "mean_difference_a_minus_b": -1.7727272727272727,
+      "ratio_a_over_b": 0.9428989751098097
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-opus",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 21.38095238095238,
+      "b_net_mean": 18.666666666666668,
+      "mean_difference_a_minus_b": 2.7142857142857144,
+      "ratio_a_over_b": 1.1454081632653061
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 20.77777777777778,
+      "b_net_mean": 11.777777777777779,
+      "mean_difference_a_minus_b": 9.0,
+      "ratio_a_over_b": 1.7641509433962264
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 23.235294117647058,
+      "b_net_mean": 34.64705882352941,
+      "mean_difference_a_minus_b": -11.411764705882353,
+      "ratio_a_over_b": 0.6706281833616299
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 21.5,
+      "b_net_mean": 29.95,
+      "mean_difference_a_minus_b": -8.45,
+      "ratio_a_over_b": 0.7178631051752922
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 21.22222222222222,
+      "b_net_mean": 19.38888888888889,
+      "mean_difference_a_minus_b": 1.8333333333333333,
+      "ratio_a_over_b": 1.0945558739255015
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 22.210526315789473,
+      "b_net_mean": 25.94736842105263,
+      "mean_difference_a_minus_b": -3.736842105263158,
+      "ratio_a_over_b": 0.8559837728194726
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 21.61111111111111,
+      "b_net_mean": 37.77777777777778,
+      "mean_difference_a_minus_b": -16.166666666666668,
+      "ratio_a_over_b": 0.5720588235294117
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 10,
+      "a_net_mean": 24.6,
+      "b_net_mean": 27.5,
+      "mean_difference_a_minus_b": -2.9,
+      "ratio_a_over_b": 0.8945454545454545
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 19.157894736842106,
+      "b_net_mean": 19.842105263157894,
+      "mean_difference_a_minus_b": -0.6842105263157895,
+      "ratio_a_over_b": 0.9655172413793104
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 21.05263157894737,
+      "b_net_mean": 17.42105263157895,
+      "mean_difference_a_minus_b": 3.6315789473684212,
+      "ratio_a_over_b": 1.2084592145015105
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 16,
+      "a_net_mean": 22.875,
+      "b_net_mean": 23.5625,
+      "mean_difference_a_minus_b": -0.6875,
+      "ratio_a_over_b": 0.9708222811671088
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 22.1,
+      "b_net_mean": 57.4,
+      "mean_difference_a_minus_b": -35.3,
+      "ratio_a_over_b": 0.38501742160278746
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 19.61904761904762,
+      "b_net_mean": 23.333333333333332,
+      "mean_difference_a_minus_b": -3.7142857142857144,
+      "ratio_a_over_b": 0.8408163265306122
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 22.0,
+      "b_net_mean": 17.05263157894737,
+      "mean_difference_a_minus_b": 4.947368421052632,
+      "ratio_a_over_b": 1.2901234567901234
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 22.0,
+      "b_net_mean": 19.894736842105264,
+      "mean_difference_a_minus_b": 2.1052631578947367,
+      "ratio_a_over_b": 1.1058201058201058
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 14.058823529411764,
+      "b_net_mean": 54.8235294117647,
+      "mean_difference_a_minus_b": -40.76470588235294,
+      "ratio_a_over_b": 0.25643776824034337
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 30.08695652173913,
+      "b_net_mean": 35.34782608695652,
+      "mean_difference_a_minus_b": -5.260869565217392,
+      "ratio_a_over_b": 0.8511685116851169
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 21.952380952380953,
+      "b_net_mean": 18.571428571428573,
+      "mean_difference_a_minus_b": 3.380952380952381,
+      "ratio_a_over_b": 1.182051282051282
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 23.7,
+      "b_net_mean": 27.1,
+      "mean_difference_a_minus_b": -3.4,
+      "ratio_a_over_b": 0.8745387453874539
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 31.19047619047619,
+      "b_net_mean": 45.23809523809524,
+      "mean_difference_a_minus_b": -14.047619047619047,
+      "ratio_a_over_b": 0.6894736842105263
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 22.307692307692307,
+      "b_net_mean": 22.76923076923077,
+      "mean_difference_a_minus_b": -0.46153846153846156,
+      "ratio_a_over_b": 0.9797297297297297
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 21.36842105263158,
+      "b_net_mean": 22.05263157894737,
+      "mean_difference_a_minus_b": -0.6842105263157895,
+      "ratio_a_over_b": 0.9689737470167065
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 33.523809523809526,
+      "b_net_mean": 27.80952380952381,
+      "mean_difference_a_minus_b": 5.714285714285714,
+      "ratio_a_over_b": 1.2054794520547945
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 35.1,
+      "b_net_mean": 43.1,
+      "mean_difference_a_minus_b": -8.0,
+      "ratio_a_over_b": 0.814385150812065
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 30.08695652173913,
+      "b_net_mean": 51.21739130434783,
+      "mean_difference_a_minus_b": -21.130434782608695,
+      "ratio_a_over_b": 0.5874363327674024
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 30.08695652173913,
+      "b_net_mean": 26.608695652173914,
+      "mean_difference_a_minus_b": 3.4782608695652173,
+      "ratio_a_over_b": 1.130718954248366
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 30.08695652173913,
+      "b_net_mean": 30.652173913043477,
+      "mean_difference_a_minus_b": -0.5652173913043478,
+      "ratio_a_over_b": 0.9815602836879432
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_claude-4-6-opus",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 22.59090909090909,
+      "b_net_mean": 18.227272727272727,
+      "mean_difference_a_minus_b": 4.363636363636363,
+      "ratio_a_over_b": 1.2394014962593516
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 54.8235294117647,
+      "b_net_mean": 29.58823529411765,
+      "mean_difference_a_minus_b": 25.235294117647058,
+      "ratio_a_over_b": 1.8528827037773359
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 45.294117647058826,
+      "b_net_mean": 20.823529411764707,
+      "mean_difference_a_minus_b": 24.470588235294116,
+      "ratio_a_over_b": 2.175141242937853
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 54.94444444444444,
+      "b_net_mean": 30.72222222222222,
+      "mean_difference_a_minus_b": 24.22222222222222,
+      "ratio_a_over_b": 1.7884267631103075
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 57.8235294117647,
+      "b_net_mean": 40.470588235294116,
+      "mean_difference_a_minus_b": 17.352941176470587,
+      "ratio_a_over_b": 1.4287790697674418
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 11,
+      "a_net_mean": 75.18181818181819,
+      "b_net_mean": 24.636363636363637,
+      "mean_difference_a_minus_b": 50.54545454545455,
+      "ratio_a_over_b": 3.0516605166051662
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 52.294117647058826,
+      "b_net_mean": 21.058823529411764,
+      "mean_difference_a_minus_b": 31.235294117647058,
+      "ratio_a_over_b": 2.483240223463687
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 53.0,
+      "b_net_mean": 20.61111111111111,
+      "mean_difference_a_minus_b": 32.388888888888886,
+      "ratio_a_over_b": 2.5714285714285716
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 15,
+      "a_net_mean": 60.6,
+      "b_net_mean": 25.0,
+      "mean_difference_a_minus_b": 35.6,
+      "ratio_a_over_b": 2.424
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 54.888888888888886,
+      "b_net_mean": 49.611111111111114,
+      "mean_difference_a_minus_b": 5.277777777777778,
+      "ratio_a_over_b": 1.1063829787234043
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 54.888888888888886,
+      "b_net_mean": 22.0,
+      "mean_difference_a_minus_b": 32.888888888888886,
+      "ratio_a_over_b": 2.494949494949495
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 54.888888888888886,
+      "b_net_mean": 18.27777777777778,
+      "mean_difference_a_minus_b": 36.611111111111114,
+      "ratio_a_over_b": 3.0030395136778116
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_deepseek-3-2",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 52.73684210526316,
+      "b_net_mean": 20.31578947368421,
+      "mean_difference_a_minus_b": 32.421052631578945,
+      "ratio_a_over_b": 2.5958549222797926
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 17.80952380952381,
+      "b_net_mean": 18.571428571428573,
+      "mean_difference_a_minus_b": -0.7619047619047619,
+      "ratio_a_over_b": 0.958974358974359
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 29.857142857142858,
+      "b_net_mean": 27.333333333333332,
+      "mean_difference_a_minus_b": 2.5238095238095237,
+      "ratio_a_over_b": 1.0923344947735192
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 38.23809523809524,
+      "b_net_mean": 45.23809523809524,
+      "mean_difference_a_minus_b": -7.0,
+      "ratio_a_over_b": 0.8452631578947368
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 35.07692307692308,
+      "b_net_mean": 22.76923076923077,
+      "mean_difference_a_minus_b": 12.307692307692308,
+      "ratio_a_over_b": 1.5405405405405406
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 32.095238095238095,
+      "b_net_mean": 22.61904761904762,
+      "mean_difference_a_minus_b": 9.476190476190476,
+      "ratio_a_over_b": 1.4189473684210527
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 37.68181818181818,
+      "b_net_mean": 28.0,
+      "mean_difference_a_minus_b": 9.681818181818182,
+      "ratio_a_over_b": 1.3457792207792207
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 40.35,
+      "b_net_mean": 43.1,
+      "mean_difference_a_minus_b": -2.75,
+      "ratio_a_over_b": 0.9361948955916474
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 24,
+      "a_net_mean": 37.208333333333336,
+      "b_net_mean": 57.75,
+      "mean_difference_a_minus_b": -20.541666666666668,
+      "ratio_a_over_b": 0.6443001443001443
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 25,
+      "a_net_mean": 34.8,
+      "b_net_mean": 27.16,
+      "mean_difference_a_minus_b": 7.64,
+      "ratio_a_over_b": 1.281296023564065
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 24,
+      "a_net_mean": 32.916666666666664,
+      "b_net_mean": 37.791666666666664,
+      "mean_difference_a_minus_b": -4.875,
+      "ratio_a_over_b": 0.8710033076074972
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-flash",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 26.0,
+      "b_net_mean": 17.652173913043477,
+      "mean_difference_a_minus_b": 8.347826086956522,
+      "ratio_a_over_b": 1.4729064039408868
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 22.4,
+      "b_net_mean": 27.5,
+      "mean_difference_a_minus_b": -5.1,
+      "ratio_a_over_b": 0.8145454545454546
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 22.05,
+      "b_net_mean": 37.55,
+      "mean_difference_a_minus_b": -15.5,
+      "ratio_a_over_b": 0.5872170439414115
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 12,
+      "a_net_mean": 18.083333333333332,
+      "b_net_mean": 21.666666666666668,
+      "mean_difference_a_minus_b": -3.5833333333333335,
+      "ratio_a_over_b": 0.8346153846153846
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 18.27777777777778,
+      "b_net_mean": 21.27777777777778,
+      "mean_difference_a_minus_b": -3.0,
+      "ratio_a_over_b": 0.8590078328981723
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 21.7,
+      "b_net_mean": 19.85,
+      "mean_difference_a_minus_b": 1.85,
+      "ratio_a_over_b": 1.093198992443325
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 22.22222222222222,
+      "b_net_mean": 29.055555555555557,
+      "mean_difference_a_minus_b": -6.833333333333333,
+      "ratio_a_over_b": 0.7648183556405354
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 21.40909090909091,
+      "b_net_mean": 36.81818181818182,
+      "mean_difference_a_minus_b": -15.409090909090908,
+      "ratio_a_over_b": 0.5814814814814815
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 21.40909090909091,
+      "b_net_mean": 21.045454545454547,
+      "mean_difference_a_minus_b": 0.36363636363636365,
+      "ratio_a_over_b": 1.0172786177105833
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 21.40909090909091,
+      "b_net_mean": 22.5,
+      "mean_difference_a_minus_b": -1.0909090909090908,
+      "ratio_a_over_b": 0.9515151515151515
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gemini-3-pro",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 21.40909090909091,
+      "b_net_mean": 18.727272727272727,
+      "mean_difference_a_minus_b": 2.6818181818181817,
+      "ratio_a_over_b": 1.1432038834951457
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 28.25,
+      "b_net_mean": 43.65,
+      "mean_difference_a_minus_b": -15.4,
+      "ratio_a_over_b": 0.6471935853379153
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 11,
+      "a_net_mean": 27.545454545454547,
+      "b_net_mean": 16.727272727272727,
+      "mean_difference_a_minus_b": 10.818181818181818,
+      "ratio_a_over_b": 1.6467391304347827
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 25.894736842105264,
+      "b_net_mean": 23.0,
+      "mean_difference_a_minus_b": 2.8947368421052633,
+      "ratio_a_over_b": 1.125858123569794
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 25.19047619047619,
+      "b_net_mean": 21.476190476190474,
+      "mean_difference_a_minus_b": 3.7142857142857144,
+      "ratio_a_over_b": 1.1729490022172948
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 29.11111111111111,
+      "b_net_mean": 32.333333333333336,
+      "mean_difference_a_minus_b": -3.2222222222222223,
+      "ratio_a_over_b": 0.9003436426116839
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 27.904761904761905,
+      "b_net_mean": 45.42857142857143,
+      "mean_difference_a_minus_b": -17.523809523809526,
+      "ratio_a_over_b": 0.6142557651991615
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 27.904761904761905,
+      "b_net_mean": 23.38095238095238,
+      "mean_difference_a_minus_b": 4.523809523809524,
+      "ratio_a_over_b": 1.1934826883910388
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 27.904761904761905,
+      "b_net_mean": 23.571428571428573,
+      "mean_difference_a_minus_b": 4.333333333333333,
+      "ratio_a_over_b": 1.183838383838384
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_glm-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 27.904761904761905,
+      "b_net_mean": 22.047619047619047,
+      "mean_difference_a_minus_b": 5.857142857142857,
+      "ratio_a_over_b": 1.2656587473002159
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "shared_solved_measured_tasks": 12,
+      "a_net_mean": 32.083333333333336,
+      "b_net_mean": 23.916666666666668,
+      "mean_difference_a_minus_b": 8.166666666666666,
+      "ratio_a_over_b": 1.3414634146341464
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 18,
+      "a_net_mean": 39.111111111111114,
+      "b_net_mean": 22.166666666666668,
+      "mean_difference_a_minus_b": 16.944444444444443,
+      "ratio_a_over_b": 1.7644110275689222
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 50.714285714285715,
+      "b_net_mean": 30.19047619047619,
+      "mean_difference_a_minus_b": 20.523809523809526,
+      "ratio_a_over_b": 1.6798107255520505
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 49.421052631578945,
+      "b_net_mean": 44.1578947368421,
+      "mean_difference_a_minus_b": 5.2631578947368425,
+      "ratio_a_over_b": 1.1191895113230035
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 49.86363636363637,
+      "b_net_mean": 57.27272727272727,
+      "mean_difference_a_minus_b": -7.409090909090909,
+      "ratio_a_over_b": 0.8706349206349207
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 49.86363636363637,
+      "b_net_mean": 30.772727272727273,
+      "mean_difference_a_minus_b": 19.09090909090909,
+      "ratio_a_over_b": 1.620384047267356
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 49.86363636363637,
+      "b_net_mean": 32.09090909090909,
+      "mean_difference_a_minus_b": 17.772727272727273,
+      "ratio_a_over_b": 1.5538243626062322
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-2-high",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 21,
+      "a_net_mean": 42.38095238095238,
+      "b_net_mean": 21.19047619047619,
+      "mean_difference_a_minus_b": 21.19047619047619,
+      "ratio_a_over_b": 2.0
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "shared_solved_measured_tasks": 11,
+      "a_net_mean": 30.454545454545453,
+      "b_net_mean": 24.181818181818183,
+      "mean_difference_a_minus_b": 6.2727272727272725,
+      "ratio_a_over_b": 1.2593984962406015
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 12,
+      "a_net_mean": 23.916666666666668,
+      "b_net_mean": 24.833333333333332,
+      "mean_difference_a_minus_b": -0.9166666666666666,
+      "ratio_a_over_b": 0.9630872483221476
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 11,
+      "a_net_mean": 26.09090909090909,
+      "b_net_mean": 25.09090909090909,
+      "mean_difference_a_minus_b": 1.0,
+      "ratio_a_over_b": 1.039855072463768
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 22.76923076923077,
+      "b_net_mean": 42.0,
+      "mean_difference_a_minus_b": -19.23076923076923,
+      "ratio_a_over_b": 0.5421245421245421
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 22.76923076923077,
+      "b_net_mean": 15.0,
+      "mean_difference_a_minus_b": 7.769230769230769,
+      "ratio_a_over_b": 1.5179487179487179
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 22.76923076923077,
+      "b_net_mean": 16.76923076923077,
+      "mean_difference_a_minus_b": 6.0,
+      "ratio_a_over_b": 1.3577981651376148
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_gpt-5-mini",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 13,
+      "a_net_mean": 22.76923076923077,
+      "b_net_mean": 16.76923076923077,
+      "mean_difference_a_minus_b": 6.0,
+      "ratio_a_over_b": 1.3577981651376148
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 20.85,
+      "b_net_mean": 17.55,
+      "mean_difference_a_minus_b": 3.3,
+      "ratio_a_over_b": 1.188034188034188
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 17,
+      "a_net_mean": 24.176470588235293,
+      "b_net_mean": 33.11764705882353,
+      "mean_difference_a_minus_b": -8.941176470588236,
+      "ratio_a_over_b": 0.7300177619893428
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 22.15,
+      "b_net_mean": 54.2,
+      "mean_difference_a_minus_b": -32.05,
+      "ratio_a_over_b": 0.4086715867158672
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 22.15,
+      "b_net_mean": 23.15,
+      "mean_difference_a_minus_b": -1.0,
+      "ratio_a_over_b": 0.9568034557235421
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 22.05263157894737,
+      "b_net_mean": 23.94736842105263,
+      "mean_difference_a_minus_b": -1.894736842105263,
+      "ratio_a_over_b": 0.9208791208791208
+    },
+    {
+      "a": "multilingual_20260213_mini-v2.0.0a0_kimi-k2-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 21.55,
+      "b_net_mean": 19.7,
+      "mean_difference_a_minus_b": 1.85,
+      "ratio_a_over_b": 1.0939086294416243
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 31.105263157894736,
+      "b_net_mean": 45.36842105263158,
+      "mean_difference_a_minus_b": -14.263157894736842,
+      "ratio_a_over_b": 0.685614849187935
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 28.545454545454547,
+      "b_net_mean": 54.31818181818182,
+      "mean_difference_a_minus_b": -25.772727272727273,
+      "ratio_a_over_b": 0.5255230125523013
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 28.545454545454547,
+      "b_net_mean": 29.227272727272727,
+      "mean_difference_a_minus_b": -0.6818181818181818,
+      "ratio_a_over_b": 0.9766718506998445
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 28.545454545454547,
+      "b_net_mean": 29.59090909090909,
+      "mean_difference_a_minus_b": -1.0454545454545454,
+      "ratio_a_over_b": 0.9646697388632872
+    },
+    {
+      "a": "multilingual_20260216_mini-v2.0.0a0_minimax-2-5",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 22,
+      "a_net_mean": 20.227272727272727,
+      "b_net_mean": 19.0,
+      "mean_difference_a_minus_b": 1.2272727272727273,
+      "ratio_a_over_b": 1.0645933014354068
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 43.1,
+      "b_net_mean": 58.1,
+      "mean_difference_a_minus_b": -15.0,
+      "ratio_a_over_b": 0.7418244406196214
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 43.1,
+      "b_net_mean": 31.1,
+      "mean_difference_a_minus_b": 12.0,
+      "ratio_a_over_b": 1.3858520900321543
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 20,
+      "a_net_mean": 43.1,
+      "b_net_mean": 35.1,
+      "mean_difference_a_minus_b": 8.0,
+      "ratio_a_over_b": 1.227920227920228
+    },
+    {
+      "a": "multilingual_20260220_mini-v2.0.0_gpt-5-2-codex",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 19,
+      "a_net_mean": 31.526315789473685,
+      "b_net_mean": 21.63157894736842,
+      "mean_difference_a_minus_b": 9.894736842105264,
+      "ratio_a_over_b": 1.4574209245742094
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-deepseek",
+      "shared_solved_measured_tasks": 25,
+      "a_net_mean": 60.6,
+      "b_net_mean": 30.72,
+      "mean_difference_a_minus_b": 29.88,
+      "ratio_a_over_b": 1.97265625
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 24,
+      "a_net_mean": 54.458333333333336,
+      "b_net_mean": 31.208333333333332,
+      "mean_difference_a_minus_b": 23.25,
+      "ratio_a_over_b": 1.7449933244325768
+    },
+    {
+      "a": "multilingual_20260902_mini-v2.4.6_gemini-3-5-flash",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 23,
+      "a_net_mean": 46.52173913043478,
+      "b_net_mean": 20.695652173913043,
+      "mean_difference_a_minus_b": 25.82608695652174,
+      "ratio_a_over_b": 2.2478991596638656
+    },
+    {
+      "a": "multilingual_rusta-deepseek",
+      "b": "multilingual_rusta-glm",
+      "shared_solved_measured_tasks": 25,
+      "a_net_mean": 28.44,
+      "b_net_mean": 38.04,
+      "mean_difference_a_minus_b": -9.6,
+      "ratio_a_over_b": 0.7476340694006309
+    },
+    {
+      "a": "multilingual_rusta-deepseek",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 24,
+      "a_net_mean": 21.625,
+      "b_net_mean": 20.041666666666668,
+      "mean_difference_a_minus_b": 1.5833333333333333,
+      "ratio_a_over_b": 1.079002079002079
+    },
+    {
+      "a": "multilingual_rusta-glm",
+      "b": "multilingual_rusta-kimi",
+      "shared_solved_measured_tasks": 24,
+      "a_net_mean": 30.541666666666668,
+      "b_net_mean": 20.041666666666668,
+      "mean_difference_a_minus_b": 10.5,
+      "ratio_a_over_b": 1.523908523908524
+    }
+  ],
+  "inputs": [
+    {
+      "file": "score-panel.json",
+      "sha256": "7075b0fb8b5c696c8b79a4080ea72b8a9d1a69758c459a9e28721dddd577bfc2"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-haiku.jsonl",
+      "sha256": "98405b335082745913855b98722c1e79e248eb6d89649e54ae00bb9cbb134df0"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-opus.jsonl",
+      "sha256": "7313646dc83cfb842c419454dc2ea3888861a764c8bff13fdea354fdedf10b2e"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-5-sonnet.jsonl",
+      "sha256": "1e78a2db822b8976bc1861099ae7d7eebef249f4ef60ee7e06a05b97e8a404ca"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_claude-4-6-opus.jsonl",
+      "sha256": "210350bc0c2f0bb1d4baca88899f16dee741d1f984b1194b70f62307db6181b5"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_deepseek-3-2.jsonl",
+      "sha256": "c427dc0e7d5063348f639f6e52c777bef3b6ccd3639b25ca1b48bc3290ae6fdb"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gemini-3-flash.jsonl",
+      "sha256": "2391e2582a7adfb32434a252a451549515791b54ef0a42b6f7a729e9d8a007b0"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gemini-3-pro.jsonl",
+      "sha256": "0d5fcfd70d1659174ba4055518c032b0bb60ed0cce601e0e1ff5fe7e85d4e34f"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_glm-5.jsonl",
+      "sha256": "9c42069849a9a74e6d5bd614fd4b97eb7c21b8290d7b361a56f785d938fe5f39"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gpt-5-2-high.jsonl",
+      "sha256": "ca52a7aba3aff83e1a45f4ab3e5276ef3b32afeb62912720abb237abd2abd157"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_gpt-5-mini.jsonl",
+      "sha256": "6244ed4cfc7959bae3691a97fda66d79e35b49c32583ae851b1ecb3bc8292762"
+    },
+    {
+      "file": "20260213_mini-v2.0.0a0_kimi-k2-5.jsonl",
+      "sha256": "ad51d3fa394c3b3ce3cdaff3fbd7698b83ab2b70e7c8b02be05dfdf34a20b895"
+    },
+    {
+      "file": "20260216_mini-v2.0.0a0_minimax-2-5.jsonl",
+      "sha256": "401b613bed032eab33b870f0b9a3f673751bf291e06f7681872937bbb3493123"
+    },
+    {
+      "file": "20260220_mini-v2.0.0_gpt-5-2-codex.jsonl",
+      "sha256": "9280a618841a448aec6e2385e166b39374c9f7ef3e6b10c18ff47a749935eee0"
+    },
+    {
+      "file": "20260902_mini-v2.4.6_gemini-3-5-flash.jsonl",
+      "sha256": "a48d7ce9933ce5db7bae5917c2498baceedba436f3d89bd49ad00641e0fac090"
+    },
+    {
+      "file": "rusta-deepseek.jsonl",
+      "sha256": "a800a123b43c152711226b5f3f4fdcba75fef26421df88d525ab6fcdad971a44"
+    },
+    {
+      "file": "rusta-glm.jsonl",
+      "sha256": "c32437d4683bdf283e635bd0984c91ce25ed50ac4ea35fb1985af225797a33d1"
+    },
+    {
+      "file": "rusta-kimi.jsonl",
+      "sha256": "3f527ab06242e21c404f6d1e3e0e1bdf247f92b8228e75a40b4aed59770cd3ad"
+    }
+  ]
+}

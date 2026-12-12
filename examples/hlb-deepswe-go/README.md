@@ -5,7 +5,9 @@ The Go tasks of the [harness comparison](../hlb-deepswe/README.md): GLM-5.3 Flas
 - Dataset (items with reference solutions) SHA256 `8f4416a8e8dfea22bfcf9258bb9bcb401f3f7a9bc3f14ca9ce5b79915cf74769`; analyzer `0.11.0-beta`, commit `635dfc1`, Python 3.14.8.
 - SHA256: [population.json](population.json) `aa4634db…`, [score-panel.json](score-panel.json.gz) `d755ee3e…`, [scores.json](scores.json.gz) `952d42cd…`, [coverage.json](coverage.json.gz) `aba83aee…`, [sensitivity.json](sensitivity.json.gz) `0e24b1eb…`.
 
-## Ranking (same tasks)
+## Archived peer ranking (same tasks)
+
+The table compares setups with peers. The current website ranks against the human fix.
 
 | Rank | Model | Vs. others, same tasks | 95% range | Tasks | Net units, solved (mean) | Net units, all measured (mean) | Solved | Measured |
 |---:|---|---:|---|---:|---:|---:|---:|---:|

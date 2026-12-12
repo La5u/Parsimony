@@ -13,9 +13,9 @@ import statistics
 from .benchmark import read_jsonl
 from .deepswe import cluster
 from .scoring import measured, out_of_scope, score_records
-from .site import label, min_rank_tasks, ranked_peers, same_task_pairs, solved_by_task
+from .site import human_by_task, label, min_rank_tasks, ranked_peers, same_task_pairs, solved_by_task
 
-VERSION = 'same-task-net-diagnostics-v1'
+VERSION = 'same-task-net-diagnostics-v2'
 
 
 def ratio(pairs):
@@ -23,12 +23,17 @@ def ratio(pairs):
     return sum(a for a, _ in pairs) / denominator if pairs and denominator > 0 else None
 
 
-def evaluate(per_model, minimum=0):
+def evaluate(per_model, minimum=0, human=None):
     """Use website eligibility and displayed (three-decimal) ratios for competition ranks."""
-    eligible, typical = ranked_peers(per_model, minimum)
-    pairs = {a: {t: p[0] for t, v in own.items()
-                 if (p := same_task_pairs({t: v}, typical, 0, leave_out=a in eligible))}
-             for a, own in per_model.items()}
+    if human is not None:
+        pairs = {a: {t: (v[0], human[t]) for t, v in own.items() if t in human}
+                 for a, own in per_model.items()}
+        eligible = {a for a, p in pairs.items() if len(p) >= minimum}
+    else:
+        eligible, typical = ranked_peers(per_model, minimum)
+        pairs = {a: {t: p[0] for t, v in own.items()
+                     if (p := same_task_pairs({t: v}, typical, 0, leave_out=a in eligible))}
+                 for a, own in per_model.items()}
     values = {a: ratio(list(p.values())) for a, p in pairs.items()}
     displayed = {a: round(v, 3) for a, v in values.items() if v is not None and a in eligible}
     ranks = {a: 1 + sum(x < displayed[a] for x in displayed.values()) if a in displayed else None
@@ -64,10 +69,10 @@ def coverage(records, own):
                 excluded_success_reasons=dict(sorted(reasons.items())))
 
 
-def perturbations(per_model, baseline, cases, *, drop_peer=False, minimum=0):
+def perturbations(per_model, baseline, cases, *, drop_peer=False, minimum=0, human=None):
     """Summarize rank/ratio changes; retain top three influences, not a second leaderboard."""
     results = {a: [] for a in per_model}
-    _, baseline_ranks, _ = evaluate(per_model, minimum)
+    _, baseline_ranks, _ = evaluate(per_model, minimum, human)
     for name, removed in cases:
         if drop_peer:
             subset = {a: ts for a, ts in per_model.items() if a != name}
@@ -81,7 +86,7 @@ def perturbations(per_model, baseline, cases, *, drop_peer=False, minimum=0):
             subset = {a: {t: v for t, v in ts.items() if t not in removed}
                       for a, ts in per_model.items()}
             reference_ranks = baseline_ranks
-        values, ranks, pairs = evaluate(subset, minimum)
+        values, ranks, pairs = evaluate(subset, minimum, human)
         for a in subset:
             before, after = baseline[a], values[a]
             results[a].append(dict(removed=name, ratio=after, rank=ranks[a],
@@ -94,9 +99,10 @@ def perturbations(per_model, baseline, cases, *, drop_peer=False, minimum=0):
         ranks = [r['rank'] for r in rows if r['rank'] is not None]
         values = [r['ratio'] for r in rows if r['ratio'] is not None]
         changes = [r['ratio_change'] for r in rows if r['ratio_change'] is not None]
-        influences = sorted(rows, key=lambda r: (r['ratio'] is None,
+        influences = sorted(rows, key=lambda r: (r['rank'] is None, r['ratio'] is None,
                             abs(r['rank_change'] or 0), abs(r['ratio_change'] or 0)), reverse=True)[:3]
         out[a] = dict(scenarios=len(rows), unavailable_scenarios=sum(r['ratio'] is None for r in rows),
+                      unranked_scenarios=len(rows) - len(ranks),
                       rank_range=[min(ranks), max(ranks)] if ranks else None,
                       ratio_range=[min(values), max(values)] if values else None,
                       max_abs_ratio_change=max(map(abs, changes), default=None), top_influences=influences)
@@ -120,14 +126,19 @@ def diagnose(panel, records):
     repos = {task: repo or '(unknown repository)' for task, repo in repos.items()}
     per_model = {a: solved_by_task(rs) for a, rs in sorted(groups.items())}
     minimum = min_rank_tasks(len({cluster(t) for t in panel['tasks']}))
-    values, ranks, pairs = evaluate(per_model, minimum)
+    # Select the board metric once. An omission can invalidate it, never change the comparator.
+    human = human_by_task(records)
+    if not any(sum(human[t] for t in own if t in human) > 0 for own in per_model.values()):
+        human = None
+    values, ranks, pairs = evaluate(per_model, minimum, human)
     tasks = sorted({t for ts in per_model.values() for t in ts})
     repositories = sorted({repos[t] for t in tasks})
-    task_drops = perturbations(per_model, values, [(t, {t}) for t in tasks], minimum=minimum)
+    task_drops = perturbations(per_model, values, [(t, {t}) for t in tasks], minimum=minimum, human=human)
     repo_drops = perturbations(per_model, values,
                                [(repo, {t for t in tasks if repos[t] == repo}) for repo in repositories],
-                               minimum=minimum)
-    peer_drops = perturbations(per_model, values, [(a, set()) for a in per_model], drop_peer=True, minimum=minimum)
+                               minimum=minimum, human=human)
+    peer_drops = None if human else perturbations(
+        per_model, values, [(a, set()) for a in per_model], drop_peer=True, minimum=minimum)
     models = {}
     for a, own in per_model.items():
         p = pairs[a]
@@ -144,7 +155,7 @@ def diagnose(panel, records):
                          if biggest is not None and denominator > 0 else None,
                          nonpositive_comparison_tasks=sum(y <= 0 for _, y in p.values()),
                          leave_one_task_out=task_drops[a], leave_one_repository_out=repo_drops[a],
-                         leave_one_peer_out=peer_drops[a])
+                         leave_one_peer_out=peer_drops[a] if peer_drops else None)
     matched = []
     for a, b in itertools.combinations(per_model, 2):
         common = sorted(per_model[a].keys() & per_model[b].keys())
@@ -156,12 +167,14 @@ def diagnose(panel, records):
                             mean_difference_a_minus_b=statistics.fmean(x - y for x, y in zip(av, bv))
                             if common else None,
                             ratio_a_over_b=sum(av) / sum(bv) if bv and sum(bv) > 0 else None))
-    return dict(diagnostic_version=VERSION, ranking_metric='same-task-net-ratio-v1', panel=panel['name'],
+    return dict(diagnostic_version=VERSION, panel=panel['name'], min_rank_tasks=minimum,
+                ranking_metric='human-task-net-ratio-v1' if human else 'same-task-net-ratio-v1',
                 limitations=[
                     'Descriptive sensitivity, not confidence intervals or a replacement ranking.',
                     'Successful measured repairs only; missing footprints are not imputed.',
-                    'Each task/repository deletion preserves peer eligibility rules; peer deletion recomputes them.',
-                    'Peer rank changes exclude the mechanical effect of removing a competing candidate.',
+                    'Omissions keep the original board metric and minimum task count.',
+                    'Human fixes are independent of competitors, so peer omission is inapplicable.' if human else
+                    'Peer eligibility is recomputed. Rank changes from peer omission exclude the removed competitor.',
                     'Pairwise comparisons use all shared solved measured base tasks, without the three-peer gate.',
                     'Repository omission tests influence; it is not a repository-cluster bootstrap.',
                     'Harness, retry policy and upstream outcome validity are not inferred from model labels.',
@@ -170,12 +183,14 @@ def diagnose(panel, records):
 
 
 def markdown(report):
+    comparator = 'human fix' if report['ranking_metric'] == 'human-task-net-ratio-v1' else 'peer mean'
     lines = ['# Same-task net ratio diagnostics', '',
              f"Panel: `{report['panel']}` · `{report['diagnostic_version']}`", '',
-             'These diagnostics do not change the website ranking. Lower footprint is not better coding quality.', '',
+             f"Ratios compare net units against the {comparator} on the same solved tasks. "
+             f"Ranking requires at least {report['min_rank_tasks']} comparison tasks and a positive denominator.", '',
              '## Coverage and influence', '',
-             '| Configuration | Ratio | Shared tasks | Measured / published successes | Largest task share | Task-drop rank range | Repo-drop rank range |',
-             '|---|---:|---:|---:|---:|---:|---:|']
+             '| Configuration | Rank | Ratio | Shared tasks | Measured / published successes | Largest task share | Task-drop rank range | Repo-drop rank range | Unranked repo drops |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     def fmt(v):
         return '—' if v is None else f'{v:.3f}'
     def span(v):
@@ -183,13 +198,15 @@ def markdown(report):
     for a, m in sorted(report['models'].items(), key=lambda item: (item[1]['rank'] is None, item[1]['rank'] or 0, item[0])):
         c = m['coverage']
         name = m['name'].replace('|', '\\|').replace('\n', ' ')
-        lines.append(f"| {name} | {fmt(m['ratio'])} | {m['comparison_tasks']} | "
+        repo = m['leave_one_repository_out']
+        lines.append(f"| {name} | {m['rank'] or '—'} | {fmt(m['ratio'])} | {m['comparison_tasks']} | "
                      f"{c['eligible_solved_attempts']}/{c['published_resolved_attempts']} | "
                      f"{fmt(m['largest_abs_comparison_share'])} | "
-                     f"{span(m['leave_one_task_out']['rank_range'])} | {span(m['leave_one_repository_out']['rank_range'])} |")
-    lines += ['', 'Largest task share is the largest absolute per-task peer footprint divided by the total peer footprint; cancellation can make it exceed 1. Unavailable perturbations are counted separately in JSON, not included in rank ranges.', '',
+                     f"{span(m['leave_one_task_out']['rank_range'])} | {span(repo['rank_range'])} | "
+                     f"{repo['unranked_scenarios']}/{repo['scenarios']} |")
+    lines += ['', 'Largest task share divides the largest absolute per-task comparison footprint by the total comparison footprint. Cancellation can make it exceed 1. Rank ranges exclude unranked scenarios.', '',
               '## Interpretation', ''] + ['- ' + text for text in report['limitations']]
-    lines += ['', 'JSON includes missing-success reasons, top task/repository/peer influences, unavailable scenarios, and pairwise matched-task means. Rank ranges are sensitivity extrema, not 95% intervals.', '']
+    lines += ['', 'JSON includes missing-success reasons, top influences, unavailable scenarios, and pairwise matched-task means. Rank ranges are sensitivity extrema, not 95% intervals.', '']
     return '\n'.join(lines)
 
 

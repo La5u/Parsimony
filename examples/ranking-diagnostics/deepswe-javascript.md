@@ -1,63 +1,63 @@
 # Same-task net ratio diagnostics
 
-Panel: `deepswe-v1.1-javascript-26-pooled-80-20-v0.7` · `same-task-net-diagnostics-v1`
+Panel: `deepswe-v1.1-javascript-26-pooled-80-20-v0.7` · `same-task-net-diagnostics-v2`
 
-These diagnostics do not change the website ranking. Lower footprint is not better coding quality.
+Ratios compare net units against the human fix on the same solved tasks. Ranking requires at least 3 comparison tasks and a positive denominator.
 
 ## Coverage and influence
 
-| Configuration | Ratio | Shared tasks | Measured / published successes | Largest task share | Task-drop rank range | Repo-drop rank range |
-|---|---:|---:|---:|---:|---:|---:|
-| Gemini 3.5 Flash (high) | 0.785 | 4 | 10/10 | 0.449 | 1–4 | 1–4 |
-| Claude Fable 5 (xhigh) | 0.791 | 4 | 14/14 | 0.308 | 1–4 | 1–3 |
-| Claude Opus 4.8 (max) | 0.815 | 3 | 8/8 | 0.420 | 2–4 | 4–4 |
-| Gemini 3.6 Flash (high) | 0.848 | 4 | 11/11 | 0.309 | 2–5 | 2–5 |
-| GPT-5.5 (xhigh) | 0.878 | 4 | 10/10 | 0.455 | 1–13 | 4–13 |
-| Kimi K3 (max) | 0.904 | 5 | 13/13 | 0.395 | 3–9 | 3–8 |
-| Qwen3.8 Max (xhigh) | 0.919 | 4 | 13/13 | 0.487 | 5–10 | 2–10 |
-| GPT-5.6 Terra (max) | 0.923 | 4 | 14/14 | 0.487 | 6–9 | 3–9 |
-| Claude Opus 4.7 (max) · DeepSWE 1.0 | 0.924 | 3 | 10/10 | 0.421 | 8–8 | 8–8 |
-| Claude Sonnet 5 (max) | 0.935 | 5 | 11/11 | 0.391 | 2–14 | 2–13 |
-| GLM-5.3 (max) | 0.951 | 5 | 18/18 | 0.397 | 7–12 | 1–12 |
-| DeepSeek V4 Flash (max) | 0.955 | 3 | 7/7 | 0.420 | 11–12 | 12–12 |
-| Claude Opus 4.6 (max) · DeepSWE 1.0 | 1.001 | 3 | 4/4 | 0.421 | 13–14 | 14–14 |
-| Gemini 3.7 Flash (medium) | 1.010 | 5 | 11/11 | 0.394 | 7–17 | 6–17 |
-| GPT-5.4 (xhigh) | 1.017 | 4 | 7/7 | 0.494 | 5–21 | 5–21 |
-| GPT-5.6 Luna (max) | 1.017 | 5 | 12/12 | 0.401 | 8–19 | 5–19 |
-| GPT-5.6 Sol (max) | 1.017 | 4 | 15/15 | 0.489 | 10–18 | 9–18 |
-| Grok 4.5 (high) | 1.039 | 3 | 8/8 | 0.567 | 12–18 | 12–12 |
-| GLM-5.3 Flash (max) | 1.050 | 4 | 12/12 | 0.306 | 9–21 | 9–17 |
-| DeepSeek V4 Pro (max) | 1.056 | 4 | 13/13 | 0.486 | 14–19 | 10–16 |
-| Claude Sonnet 4.6 (high) | 1.061 | 3 | 8/8 | 0.565 | 15–20 | 15–15 |
-| Grok 4.6 (medium) | 1.117 | 5 | 16/16 | 0.394 | 15–22 | 13–20 |
-| Claude Opus 5 (max) | 1.164 | 4 | 13/13 | 0.305 | 16–23 | 16–21 |
-| Muse Spark 1.2 (xhigh) | 1.289 | 5 | 11/11 | 0.406 | 18–24 | 11–23 |
-| Muse Spark 1.1 (xhigh) | 1.294 | 5 | 9/9 | 0.405 | 18–25 | 12–22 |
-| Claude Haiku 4.5 · DeepSWE 1.0 | — | 0 | 0/0 | — | — | — |
-| Gemini 3 Flash Preview · DeepSWE 1.0 | — | 0 | 0/0 | — | — | — |
-| GLM-5.1 · DeepSWE 1.0 | 0.783 | 2 | 3/3 | 0.589 | — | — |
-| GPT-5.4 mini (xhigh) · DeepSWE 1.0 | 0.872 | 2 | 5/5 | 0.589 | — | — |
-| Grok Build 0.1 · DeepSWE 1.0 | 0.706 | 2 | 4/4 | 0.589 | — | — |
-| Kimi K2.6 · DeepSWE 1.0 | 0.581 | 1 | 3/3 | 1.000 | — | — |
-| MiMo V2.5 Pro · DeepSWE 1.0 | 0.785 | 1 | 1/1 | 1.000 | — | — |
-| MiniMax M2.7 · DeepSWE 1.0 | — | 0 | 0/0 | — | — | — |
-| MiniMax M3 · DeepSWE 1.0 | 1.072 | 2 | 5/6 | 0.589 | — | — |
-| Qwen3.6 Plus · DeepSWE 1.0 | — | 0 | 0/0 | — | — | — |
-| Gemini 3.1 Pro Preview (high) | 0.543 | 2 | 2/2 | 0.589 | — | — |
-| GLM-5.2 (max) | 0.912 | 2 | 6/6 | 0.589 | — | — |
-| Kimi K2.7 Code | 0.827 | 2 | 5/5 | 0.589 | — | — |
+| Configuration | Rank | Ratio | Shared tasks | Measured / published successes | Largest task share | Task-drop rank range | Repo-drop rank range | Unranked repo drops |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Claude Opus 4.8 (max) | 1 | 0.699 | 3 | 8/8 | 0.403 | 1–2 | 2–2 | 3/4 |
+| Claude Fable 5 (xhigh) | 2 | 0.742 | 4 | 14/14 | 0.305 | 1–4 | 1–4 | 1/4 |
+| Claude Opus 4.7 (max) · DeepSWE 1.0 | 3 | 0.788 | 3 | 10/10 | 0.403 | 4–5 | 5–5 | 3/4 |
+| Gemini 3.6 Flash (high) | 4 | 0.793 | 4 | 11/11 | 0.305 | 2–8 | 2–8 | 1/4 |
+| DeepSeek V4 Flash (max) | 5 | 0.813 | 3 | 7/7 | 0.403 | 5–10 | 10–10 | 3/4 |
+| Claude Opus 4.6 (max) · DeepSWE 1.0 | 6 | 0.851 | 3 | 4/4 | 0.403 | 6–12 | 12–12 | 3/4 |
+| GLM-5.3 Flash (max) | 7 | 0.971 | 4 | 12/12 | 0.305 | 3–18 | 3–18 | 1/4 |
+| Gemini 3.5 Flash (high) | 8 | 1.024 | 4 | 10/10 | 0.291 | 1–10 | 1–10 | 1/4 |
+| Claude Opus 5 (max) | 9 | 1.071 | 4 | 13/13 | 0.305 | 4–20 | 4–20 | 1/4 |
+| Kimi K3 (max) | 10 | 1.088 | 5 | 13/13 | 0.237 | 5–13 | 4–8 | 0/4 |
+| Qwen3.8 Max (xhigh) | 11 | 1.111 | 4 | 13/13 | 0.292 | 6–11 | 2–11 | 0/4 |
+| GPT-5.6 Terra (max) | 12 | 1.115 | 4 | 14/14 | 0.292 | 6–12 | 3–10 | 0/4 |
+| Claude Sonnet 5 (max) | 13 | 1.123 | 5 | 11/11 | 0.237 | 3–16 | 3–13 | 0/4 |
+| GPT-5.5 (xhigh) | 14 | 1.139 | 4 | 10/10 | 0.291 | 5–16 | 5–16 | 1/4 |
+| GLM-5.3 (max) | 15 | 1.141 | 5 | 18/18 | 0.237 | 7–13 | 1–13 | 0/4 |
+| Gemini 3.7 Flash (medium) | 16 | 1.207 | 5 | 11/11 | 0.237 | 11–17 | 6–17 | 0/4 |
+| GPT-5.6 Luna (max) | 17 | 1.216 | 5 | 12/12 | 0.237 | 8–19 | 5–19 | 0/4 |
+| GPT-5.6 Sol (max) | 18 | 1.223 | 4 | 15/15 | 0.292 | 11–18 | 9–15 | 0/4 |
+| GPT-5.4 (xhigh) | 19 | 1.225 | 4 | 7/7 | 0.292 | 8–21 | 8–21 | 0/4 |
+| DeepSeek V4 Pro (max) | 20 | 1.268 | 4 | 13/13 | 0.292 | 14–20 | 10–18 | 0/4 |
+| Grok 4.6 (medium) | 21 | 1.329 | 5 | 16/16 | 0.237 | 14–23 | 13–21 | 0/4 |
+| Grok 4.5 (high) | 22 | 1.375 | 3 | 8/8 | 0.378 | 16–21 | 16–16 | 3/4 |
+| Claude Sonnet 4.6 (high) | 23 | 1.402 | 3 | 8/8 | 0.378 | 17–22 | 17–17 | 3/4 |
+| Muse Spark 1.2 (xhigh) | 24 | 1.518 | 5 | 11/11 | 0.237 | 18–24 | 11–23 | 0/4 |
+| Muse Spark 1.1 (xhigh) | 25 | 1.523 | 5 | 9/9 | 0.237 | 18–25 | 12–22 | 0/4 |
+| Claude Haiku 4.5 · DeepSWE 1.0 | — | — | 0 | 0/0 | — | — | — | 4/4 |
+| Gemini 3 Flash Preview · DeepSWE 1.0 | — | — | 0 | 0/0 | — | — | — | 4/4 |
+| GLM-5.1 · DeepSWE 1.0 | — | 0.690 | 2 | 3/3 | 0.586 | — | — | 4/4 |
+| GPT-5.4 mini (xhigh) · DeepSWE 1.0 | — | 0.769 | 2 | 5/5 | 0.586 | — | — | 4/4 |
+| Grok Build 0.1 · DeepSWE 1.0 | — | 0.622 | 2 | 4/4 | 0.586 | — | — | 4/4 |
+| Kimi K2.6 · DeepSWE 1.0 | — | 0.514 | 1 | 3/3 | 1.000 | — | — | 4/4 |
+| MiMo V2.5 Pro · DeepSWE 1.0 | — | 0.695 | 1 | 1/1 | 1.000 | — | — | 4/4 |
+| MiniMax M2.7 · DeepSWE 1.0 | — | — | 0 | 0/0 | — | — | — | 4/4 |
+| MiniMax M3 · DeepSWE 1.0 | — | 0.945 | 2 | 5/6 | 0.586 | — | — | 4/4 |
+| Qwen3.6 Plus · DeepSWE 1.0 | — | — | 0 | 0/0 | — | — | — | 4/4 |
+| Gemini 3.1 Pro Preview (high) | — | 0.478 | 2 | 2/2 | 0.586 | — | — | 4/4 |
+| GLM-5.2 (max) | — | 0.803 | 2 | 6/6 | 0.586 | — | — | 4/4 |
+| Kimi K2.7 Code | — | 0.729 | 2 | 5/5 | 0.586 | — | — | 4/4 |
 
-Largest task share is the largest absolute per-task peer footprint divided by the total peer footprint; cancellation can make it exceed 1. Unavailable perturbations are counted separately in JSON, not included in rank ranges.
+Largest task share divides the largest absolute per-task comparison footprint by the total comparison footprint. Cancellation can make it exceed 1. Rank ranges exclude unranked scenarios.
 
 ## Interpretation
 
 - Descriptive sensitivity, not confidence intervals or a replacement ranking.
 - Successful measured repairs only; missing footprints are not imputed.
-- Each task/repository deletion preserves peer eligibility rules; peer deletion recomputes them.
-- Peer rank changes exclude the mechanical effect of removing a competing candidate.
+- Omissions keep the original board metric and minimum task count.
+- Human fixes are independent of competitors, so peer omission is inapplicable.
 - Pairwise comparisons use all shared solved measured base tasks, without the three-peer gate.
 - Repository omission tests influence; it is not a repository-cluster bootstrap.
 - Harness, retry policy and upstream outcome validity are not inferred from model labels.
 - Combined-language ranking is not evaluated; run this separately for each language board.
 
-JSON includes missing-success reasons, top task/repository/peer influences, unavailable scenarios, and pairwise matched-task means. Rank ranges are sensitivity extrema, not 95% intervals.
+JSON includes missing-success reasons, top influences, unavailable scenarios, and pairwise matched-task means. Rank ranges are sensitivity extrema, not 95% intervals.

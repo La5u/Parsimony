@@ -5,7 +5,9 @@ The TypeScript tasks of the [harness comparison](../hlb-deepswe/README.md): GLM-
 - Dataset (items with reference solutions) SHA256 `2f1b3486539845cc3319dc4ed52353c1c7dab4413825293ab171c71a22ddc189`; analyzer `0.11.0-beta`, commit `635dfc1`, Python 3.14.8.
 - SHA256: [population.json](population.json) `d3962d64…`, [score-panel.json](score-panel.json.gz) `f5d603fe…`, [scores.json](scores.json.gz) `85949f76…`, [coverage.json](coverage.json.gz) `77a49778…`, [sensitivity.json](sensitivity.json.gz) `7ef75dff…`.
 
-## Ranking (same tasks)
+## Archived peer ranking (same tasks)
+
+The table compares setups with peers. The current website ranks against the human fix.
 
 | Rank | Model | Vs. others, same tasks | 95% range | Tasks | Net units, solved (mean) | Net units, all measured (mean) | Solved | Measured |
 |---:|---|---:|---|---:|---:|---:|---:|---:|

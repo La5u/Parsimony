@@ -205,6 +205,15 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   <nav id="nav" aria-label="Leaderboards" hidden></nav>
   <section aria-labelledby="complexity">
   <h2 id="complexity">Compare models</h2>
+  <div id="matched" hidden>
+    <label>Match <select id="matched-left"></select></label>
+    <label>against <select id="matched-right"></select></label>
+    <p id="matched-result" aria-live="polite"></p>
+    <details class="small"><summary>Matched setups and method</summary>
+      <ul id="matched-breakdown"></ul>
+      <p>Only ranked setups with the same model and reasoning effort count. Each comparison uses tasks both solved with measurable patches and a human fix. Language ratios are weighted by matched task count, then setups equally. The range resamples tasks within languages across all setups together. Solve rates include failures. The chart below averages ranked setups independently for each harness.</p>
+    </details>
+  </div>
   <details id="chart-controls"><summary>Change chart</summary>
   <p><label for="chart-type">Chart</label> <select id="chart-type" aria-label="Chart type">
        <option value="scatter">Scatter: compare two metrics</option><option value="bar">Bars: one metric</option></select>
@@ -239,6 +248,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   </details>
 
   <h2 id="leaderboard">Leaderboard</h2>
+  <p class="small muted" id="rank-uncertainty" hidden>Parentheses show the middle 95% of ranks when the same tasks are resampled across setups. Small rank gaps can be noise.</p>
   <p class="small muted" id="board-intro"></p>
   <p class="small muted" id="weight-note" hidden></p>
   <p class="small muted" id="benchmark-notice" hidden></p>
@@ -507,6 +517,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   // Never fail open to the plain solved mean on same-task boards when no peer ratios exist (e.g. Live Python).
   const rankValue = m => (unranked(m) || (hasSameTaskField && !humanFix && !Number.isFinite(m.same_task_net)))
     ? null : humanFix ? m.human_task_net : sameTask ? m.same_task_net : netMean(m);
+  $('rank-uncertainty').hidden = !data.models.some(m => m.human_rank_range);
   const rankOf = m => Number.isFinite(rankValue(m)) ? 1 + data.models.filter(other =>
     Number.isFinite(rankValue(other)) && rankValue(other) < rankValue(m)).length : null;
   // One sentence above the chart whenever an axis is a same-task ratio, so 0.8× reads without opening help.
@@ -522,7 +533,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     (older ? '<span><span class="company-swatch fade-swatch" style="opacity:0.7" aria-hidden="true"></span>Lighter: older generation</span>' : '')
     + (selfRun ? '<span><span class="company-swatch fade-swatch" style="opacity:0.35" aria-hidden="true"></span>Faintest: ' + runsLabel.toLowerCase() + ', not ranked</span>' : '');
   const percentKeys = ['resolve_rate', 'coverage', 'hlb_macro', 'hlb_all3'];
-  const ratioKeys = ['same_net', 'same_cx', 'human_net', ...langKeys], footprintKeys = ['net', 'solved_net', 'churn', 'solved_cx', 'cx', ...ratioKeys];
+  const ratioKeys = ['same_net', 'same_cx', 'human_net', ...langKeys], footprintKeys = ['net', 'solved_net', 'solved_added', 'solved_churn', 'churn', 'solved_cx', 'cx', ...ratioKeys];
+__MATCHED_JS__
+  if (data.matched_panels && merged) showMatched(data, $, fmt, esc);
   const primaryKey = humanFix ? 'human_net' : 'same_net', primaryName = humanFix ? 'Vs. human fix' : 'Vs. others';
   const defaultKey = humanFix || sameTask ? primaryKey : 'solved_net';
   if (sameTask) {
@@ -558,6 +571,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     if (!selected) {
       return {release_date: releaseValue(model), resolve_rate: model.resolve_rate == null ? null : model.resolve_rate * 100,
         coverage: denominator(model) > 0 ? measuredCount(model) / denominator(model) * 100 : null,
+        solved_churn: model.measured_solved_churn_mean,
+        solved_added: Number.isFinite(model.measured_solved_churn_mean) && Number.isFinite(model.measured_solved_net_mean)
+          ? (model.measured_solved_churn_mean + model.measured_solved_net_mean) / 2 : null,
         churn: model.measured_churn_mean, net: model.measured_net_mean, solved_net: model.measured_solved_net_mean,
         solved_cx: model.measured_solved_complexity_mean, same_net: model.same_task_net, same_cx: model.same_task_complexity,
         human_net: model.human_task_net,
@@ -577,7 +593,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     const headers = selected
       ? [['Model', null], ['Result', null], ['Net syntax units', 'net']]
       : merged ? [['#', null], ['Model', null], [primaryName, primaryKey], ...languages.map(l => [l.name, 'lang_' + l.key]), ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']]
-      : [['#', null], ['Model', null], ...(humanFix || sameTask ? [[primaryName + ', same tasks', primaryKey]] : []), ['Net syntax units, solved (mean)', 'solved_net'], ['Net syntax units, all measured (mean)', 'net'], ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']];
+      : [['#', null], ['Model', null], ...(humanFix || sameTask ? [[primaryName + ', same tasks', primaryKey]] : []), ['Net syntax units, solved (mean)', 'solved_net'], ['Net syntax units, all measured (mean)', 'net'], ['Added, solved', 'solved_added'], ['Churn, solved', 'solved_churn'], ['Solved', 'resolve_rate'], ...(external ? [['AA Intel.', 'aa_intelligence']] : []), ['Measured', 'coverage']];
     const modelHead = data.models.some(m => m.color_group) ? 'Harness · model' : 'Model';
     document.querySelector('#board thead').innerHTML = '<tr>' + headers.map(([name, key]) => name === 'Model' ? [modelHead, key] : [name, key]).map(([name, key]) => `<th${key ? ` aria-sort="${key === sortKey ? ascending ? 'ascending' : 'descending' : 'none'}"` : ''}${name === modelHead ? ' class="left"' : ''}>${key ? `<button type="button" data-sort="${key}">${name}</button>` : name}${key && metricInfo(key, true) ? `<button type="button" class="info" data-info="${key}" aria-label="What is ${esc(name)}?">i</button>` : ''}</th>`).join('') + '</tr>';
     const buttons = [...document.querySelectorAll('#board button[data-sort]')];
@@ -619,10 +635,13 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
         return `<tr><td class="left">${esc(m.name)}</td><td class="left ${esc(c[6] || c[0])}">${esc(result)}</td><td>${signed(metricValue(m, i, 'net'))}</td></tr>`;
       }
       const solved = metricValue(m, i, 'resolve_rate');
+      const rankCell = !m.self_run && m.human_rank_range && rankOf(m) != null
+        ? `<td title="95% rank range from shared task resampling">${rankOf(m)} <small>(${m.human_rank_range.join('–')})</small></td>`
+        : `<td>${m.self_run ? '—' : rankOf(m) ?? '—'}</td>`;
       const ratioCell = key => `<td title="${esc(rangeNote(m, key))}">${Number.isFinite(metricValue(m, i, key)) ? fmt(metricValue(m, i, key), 2) + '×' : '—'}</td>`;
       const rowAttrs = m.self_run ? ` class="self-run" title="${esc(selfRunNote(m))}"` : unranked(m) ? ` class="partial" style="opacity:${partialOpacity(m)}" title="${esc(unrankedNote(m))}"` : '';
-      if (merged) return `<tr${rowAttrs}><td>${m.self_run ? '—' : rankOf(m) ?? '—'}</td><td class="left">${hasIcons ? badge(groupOf(m)) : ''}${esc(barName(m))}</td>${ratioCell(primaryKey)}${langKeys.map(ratioCell).join('')}<td>${solved == null ? '—' : fmt(solved) + '%'}</td>${external ? `<td>${fmt(m.aa_intelligence)}</td>` : ''}<td title="${esc(coverageNote(m))}">${denominator(m) == null ? '—' : `${measuredCount(m) ?? 0}/${denominator(m)}`}</td></tr>`;
-      return `<tr${rowAttrs}><td>${m.self_run ? '—' : rankOf(m) ?? '—'}</td><td class="left">${hasIcons ? badge(groupOf(m)) : ''}${esc(barName(m))}</td>${humanFix || sameTask ? ratioCell(primaryKey) : ''}<td>${fmt(m.measured_solved_net_mean)}</td><td>${fmt(m.measured_net_mean)}</td><td>${solved == null ? '—' : fmt(solved) + '%'}</td>${external ? `<td>${fmt(m.aa_intelligence)}</td>` : ''}<td title="${esc(coverageNote(m))}">${denominator(m) == null ? '—' : `${measuredCount(m) ?? 0}/${denominator(m)}`}</td></tr>`;
+      if (merged) return `<tr${rowAttrs}>${rankCell}<td class="left">${hasIcons ? badge(groupOf(m)) : ''}${esc(barName(m))}</td>${ratioCell(primaryKey)}${langKeys.map(ratioCell).join('')}<td>${solved == null ? '—' : fmt(solved) + '%'}</td>${external ? `<td>${fmt(m.aa_intelligence)}</td>` : ''}<td title="${esc(coverageNote(m))}">${denominator(m) == null ? '—' : `${measuredCount(m) ?? 0}/${denominator(m)}`}</td></tr>`;
+      return `<tr${rowAttrs}>${rankCell}<td class="left">${hasIcons ? badge(groupOf(m)) : ''}${esc(barName(m))}</td>${humanFix || sameTask ? ratioCell(primaryKey) : ''}<td>${fmt(m.measured_solved_net_mean)}</td><td>${fmt(m.measured_net_mean)}</td><td>${fmt(metricValue(m, i, 'solved_added'))}</td><td>${fmt(m.measured_solved_churn_mean)}</td><td>${solved == null ? '—' : fmt(solved) + '%'}</td>${external ? `<td>${fmt(m.aa_intelligence)}</td>` : ''}<td title="${esc(coverageNote(m))}">${denominator(m) == null ? '—' : `${measuredCount(m) ?? 0}/${denominator(m)}`}</td></tr>`;
     })()).join('');
   }
   function showTask(id) {
@@ -731,6 +750,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     if (key.startsWith('lang_')) return `Net syntax units ${humanFix ? 'on the tasks this model solved, divided by what the human fix added on those tasks. 1× = the same, 0.8× = 20% less.' : vsOthers} ${units}`;
     return {
       net: `${net} ${selected ? 'For this attempt.' : 'Mean over every measured attempt, failed ones included.'} ${units}`,
+      solved_added: `Mean syntax units added before subtracting deletions, over measured solved attempts. ${units}`,
+      solved_churn: `Mean units added plus units removed over measured solved attempts. A rewrite can have high churn even when net growth is zero.`,
       solved_net: `${net} Mean over solved attempts. ${units}`,
       churn: `Churn: units added + units removed, i.e. how much code the patch touched in either direction. Rewriting 10 units in place is 0 net but 20 changed. ${units}`,
       cx: cx, solved_cx: `${cx} Mean over solved attempts.`,
@@ -1077,7 +1098,8 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     // Hidden older generations don't fit the axes; they are drawn invisibly and shown while their line is hovered.
     const onChart = newestShown(shown);
     const hiddenOlder = shown.filter(p => groupVisible(p.m) && !onChart(p.m));
-    const points = shown.filter(p => groupVisible(p.m) && onChart(p.m));
+    const points = shown.filter(p => groupVisible(p.m) && onChart(p.m) &&
+      (selected || !p.m.color_group || Number.isFinite(rankValue(p.m))));
     $('graph-legend').textContent = points.length
       ? (selected ? 'Status on hover.' : '')
       : 'No data for this view.';

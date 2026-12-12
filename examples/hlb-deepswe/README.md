@@ -1,19 +1,35 @@
-# DeepSWE, harness comparison: 5 models × 20 harnesses (140 setups) × 106 tasks × 3 attempts (analyzer 0.11.0)
+# DeepSWE, harness comparison: 5 models at 7 model/effort settings × 20 harnesses (140 setups) × 106 tasks × 3 attempts (analyzer 0.11.0)
 
-**Beta research preview, not an official ranking.** Joel Niklaus's [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) ([article](https://pasqualepillitteri.it/en/news/30849/harness-leaderboard-coding-agent-harness-ranking)) runs the same model in different coding-agent harnesses on the 111 [DeepSWE](https://deepswe.datacurve.ai) v1.1 tasks, at the commit the DeepSWE boards use, three attempts per task, and publishes every trial's final patch and verifier reward in a public [Hugging Face bucket](https://huggingface.co/buckets/joelniklaus/harness-leaderboard). This board measures those patches: **which harness writes less code for the same model.** It is its own board ([all languages](../../site/index.html), [Python](../../site/harnesses-python.html), [JavaScript](../../site/harnesses-javascript.html), [TypeScript](../../site/harnesses-typescript.html), [Go](../../site/harnesses-go.html)) and is never pooled with the DeepSWE boards, which run every model in mini-SWE-agent with four attempts.
+**Beta research preview, not an official ranking.** Joel Niklaus's [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) ([article](https://pasqualepillitteri.it/en/news/30849/harness-leaderboard-coding-agent-harness-ranking)) runs the same model in different coding-agent harnesses on the 111 [DeepSWE](https://deepswe.datacurve.ai) v1.1 tasks, at the commit the DeepSWE boards use, three attempts per task, and lists final patch paths and verifier rewards in a public [Hugging Face bucket](https://huggingface.co/buckets/joelniklaus/harness-leaderboard). This board measures those patches: **which harness writes less code for the same model.** It is its own board ([all languages](../../site/index.html), [Python](../../site/harnesses-python.html), [JavaScript](../../site/harnesses-javascript.html), [TypeScript](../../site/harnesses-typescript.html), [Go](../../site/harnesses-go.html)) and is never pooled with the DeepSWE boards, which run every model in mini-SWE-agent with four attempts.
 
 ## What is measured
 
 - **Setups:** GLM-5.3 Flash and DeepSeek V4.1 Flash at low and high reasoning effort, Ripple-65B Preview (default), Inkling 2 Mini (max) and Qwen4-35B-A3B (high), each in Antigravity 1.5.6, Claude Code 2.1.300, Codex 0.162.1, pi 1.2.0, oh-my-pi 18.18.3, OpenCode 2.2.6, Hermes v0.22.1, mini-SWE-agent 2.4.6, Kimi Code 2.2.0, Qwen Code 0.25.2, OpenClaw 2026.11.1, Grok Build 1.0.77, fx 0.0.16, DeepSeek Harness 0.2.2-rc.1, Mistral Vibe 3.1.2, Reasonix 2.60.0, ZCode 3.17.2, Cline 3.0.74, Copilot CLI 1.0.109 and OpenHands SDK 1.62.0: the 140 full-stage setups of the leaderboard's public board at version 0.1.16 (Space commit 420135ef, 2026-12-09). Flint is left out: it solves 1 to 36 of 333 attempts per harness.
 - **Trials and outcomes:** exactly the trials the public board scores, with its pass/fail, as the leaderboard publishes them in `results/trials.csv.gz` (sha256-listed in `results/index.json`): the earliest three scored attempts per task, after its exclusions (infrastructure failures, cancelled trials, other harness versions, providers outside the model's pool) and its answer-key rules (a trial whose model got access to the task's answer is a fail). [trials.json](trials.json.gz) freezes them with each patch's bucket path; [hlb-results-trials.py](../benchmark-discovery/hlb-results-trials.py) builds it. Our own oracle scan of trajectories was not run on these trials; the leaderboard's answer-key detection and trajectory scan apply instead.
-- **Languages:** 33 Python, 5 JavaScript, 35 TypeScript and 33 Go tasks are measured, each on its own board; the 5 Rust tasks are not (no Rust analyzer). 44,520 items, 44,188 measured: 14 patches failed to apply or parse and 318 attempts left no patch (318 of those from `inkling-2-mini_max_mistral-vibe`, which solved 0/333).
-- **Reference pool:** every passing patch of a task, from any setup and attempt, as on the DeepSWE boards; DeepSWE's own reference solution is the human comparison.
+- **Languages:** 33 Python, 5 JavaScript, 35 TypeScript and 33 Go tasks are measured, each on its own board; the frozen cohort excludes the 5 Rust tasks.
+- **Human comparison.** The current ranking compares in-scope successful patches with DeepSWE’s reference solution for the same task.
 
-## Ranking, all languages
+## Coverage across the four supported languages
 
-As on the website: a setup's net units added on the tasks it solved, divided by what the other setups added on those same tasks (0.8× = 20% less code), per language, then averaged over languages weighted by shared tasks. Only tasks solved by at least 3 other setups count; a setup needs 15 such tasks.
+[Regenerate these counts](../../scripts/hlb-readme-tables.py) with `python scripts/hlb-readme-tables.py --coverage-only`. A missing patch means the analyzer could not retrieve it. The frozen trials include a patch path even in those cases.
 
-This table is the peer ratio. The website now ranks by the ratio to the human fix (`docs/method.md`), so its order differs.
+<!-- coverage -->
+| Analysis result | All attempts | Successful attempts |
+|---|---:|---:|
+| Measured in scope | 42,995 | 21,746 |
+| All touched files excluded | 1,193 | 743 |
+| Missing patch | 318 | 134 |
+| Analysis error | 14 | 7 |
+| Total | 44,520 | 22,630 |
+
+Analysis succeeded for 44,188 attempts. The ranking tables count only in-scope successes in the numerator of **Measured** and all upstream successes in the denominator.
+
+Ripple-65B Preview with ZCode accounts for 315 missing patches, including 133 of the 134 missing successful patches. Only 1 of its 134 successes contributed a measurement. GLM-5.3 Flash (high) with OpenCode had 1 missing successful patch. Inkling 2 Mini with Mistral Vibe had 0 successes in 318 attempts and 0 missing patches.
+<!-- /coverage -->
+
+## Archived peer ranking, all languages
+
+The [current website](../../site/index.html) ranks against the [human fix](../../docs/method.md). This table and the language README tables compare each setup with peers on shared solved tasks. A ratio of 0.8× means 20% less code than peers. The combined ratio weights each language by its shared task count. A task needs at least three other eligible setups and a setup needs 15 shared tasks for a combined rank.
 
 | Rank | Model | Vs. others, same tasks | 95% range | Tasks | Net units, solved (mean) | Net units, all measured (mean) | Solved | Measured |
 |---:|---|---:|---|---:|---:|---:|---:|---:|
@@ -163,7 +179,7 @@ Averaged over its ranked setups, each harness's ratio: Mistral Vibe 0.94×, Qwen
 ## Caveats
 
 - **Five models, all small or open-weight.** The harness order may differ for frontier models.
-- **Solve rates differ a lot** (24% to 70%). Ratios compare only shared solved tasks, but a setup that solves few tasks is compared on the easier ones.
+- **Solve rates differ across setups.** Ratios compare only shared solved tasks, but a setup that solves few tasks is compared on the easier ones.
 - **Outcomes are the leaderboard's,** not rerun here. Its board can change: rebuild trials.json from a newer `results/` release to refresh.
 
 ## Reproduce
