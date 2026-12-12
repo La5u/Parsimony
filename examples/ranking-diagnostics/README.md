@@ -1,8 +1,26 @@
 # Same-task ranking diagnostics
 
-These reports check how sensitive the website's single-language rankings are to the tasks and repositories included. Each board uses the **human fix** when any setup has a defined human ratio. Otherwise it uses the **peer mean**. The choice applies to every row, even when a setup lacks a comparable human fix. Only successful, measured, full-file, in-scope repairs contribute to a setup's footprint.
+These reports check how rankings change with repository selection and footprint metric. Each board uses the **human fix** when any setup has a defined human ratio. Otherwise it uses the **peer mean**. The choice applies to every row, even when a setup lacks a comparable human fix. Only successful, measured, full-file, in-scope repairs contribute to a setup's footprint.
 
-## Reports
+## Combined boards
+
+| Board | Repository omissions changing first place | Rank correlation with net units across four alternatives |
+|---|---:|---:|
+| Harness setups | [0 of 85](merged-index.md) | [0.983–0.999](metric-index.md) |
+| DeepSWE models | [0 of 86](merged-models.md) | [0.970–0.998](metric-models.md) |
+| SWE-Milestone | [2 of 4](merged-swe-milestone.md) | [0.029–0.943](metric-swe-milestone.md) |
+
+The two DeepSWE leaders held first place in every omission. Other harness setups moved as many as 26 places. Each check removes a repository across all languages, recalculates the weights and records any loss or gain of eligibility.
+
+Correlations use Spearman ranks on each setup’s common tasks across net units, additions, churn, net tokens and complexity. The reports also compare each alternative with net units using just those two metrics. On SWE-Milestone only six setups rank. GPT-5.3 Codex loses eight Go tasks when requiring positive human complexity totals, moving it from fourth to first on net growth alone. Even with only net and churn required, their rank correlation is just 0.232.
+
+## Harness, model and reasoning effort
+
+[Matched comparisons and held-out repository results](harness-effects.md) show how much patch size differs when one factor changes. Across 84 tasks with both GLM-5.3 Flash and DeepSeek V4.1 Flash at low and high effort, net growth differed by **14.55% between models**, **12.53% between harnesses** and **12.33% between effort levels** on average. These are symmetric distances, not directional savings. The model gap exceeded the harness gap for every metric and after every single-repository omission in this sample.
+
+The full five-model analysis attributes 88.85% of within-language variation in signed log net growth to differences between tasks. On held-out repositories, all three factors together explained 11.42% of the remaining within-task variation. Successful attempts are a selected sample, and only the two models above varied their effort setting.
+
+## Single-language reports
 
 Each Markdown summary has a JSON companion with pairwise comparisons, coverage reasons, source file hashes and up to three influential omissions per check and configuration.
 
@@ -16,7 +34,7 @@ Each Markdown summary has a JSON companion with pairwise comparisons, coverage r
 | SWEeper | [PHP](sweeper-php.md) |
 | SWE-PolyBench Verified | [Python](polybench-python.md) |
 
-Combined-language boards and owner-run or contributed configurations are outside this analysis.
+Owner-run and contributed configurations are outside this analysis.
 
 Read the rank range alongside the number of unranked omissions. For example, on [DeepSWE JavaScript](deepswe-javascript.md), Claude Opus 4.8 leads on the full board. It drops below the minimum task count in three of four repository omissions and ranks second in the fourth. On [Verified](verified.md), Qwen2.5-Coder 32B stays eligible in all twelve omissions and ranges from first to fourth.
 
@@ -37,7 +55,7 @@ Python only; no optional parsers or model calls. The full command downloads the 
 
 ```sh
 scripts/diagnose-rankings.sh /tmp/ranking-diagnostics
-# All locally committed cohorts, skipping DeepSWE Go:
+# All locally committed cohorts, skipping DeepSWE Go and the combined DeepSWE model board:
 scripts/diagnose-rankings.sh /tmp/ranking-diagnostics --offline
 ```
 

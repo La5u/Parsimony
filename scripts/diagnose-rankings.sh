@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce ratio diagnostics from published scalars, not patches. No model calls.
 # Usage: scripts/diagnose-rankings.sh [OUT_DIR] [--offline]
-# Offline mode skips DeepSWE Go, whose scalars are a checksum-bound release asset.
+# Offline mode skips DeepSWE Go and its dependent combined model reports.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=examples/ranking-diagnostics OFFLINE=0 GO=
@@ -30,7 +30,7 @@ if [ "$OFFLINE" = 0 ]; then
   cp examples/deepswe-go-v2/release-1.0/*.jsonl* "$GO/"
   report deepswe-go "$GO/score-panel.json" "$GO/"*.jsonl*
 else
-  printf '%s\n' 'Offline diagnostics: skipping DeepSWE Go; existing report copies are left unchanged.' >&2
+  printf '%s\n' 'Offline diagnostics: skipping DeepSWE Go and its combined model reports; existing report copies are left unchanged.' >&2
 fi
 E=examples/mini-swe-agent-500
 report verified "$E/score-panel.json" "$E/"*.jsonl*
@@ -52,3 +52,11 @@ for lang in python javascript typescript go; do
   E=examples/hlb-deepswe-$lang
   report hlb-deepswe-$lang "$E/score-panel.json" "$E/"*_*.jsonl*
 done
+
+# Combined reports share the checked DeepSWE Go inputs above. The harness and
+# Milestone boards use local Go inputs even during offline rebuilds.
+merged_args=(--output "$OUT")
+if [ -n "$GO" ]; then merged_args+=(--go-dir "$GO"); fi
+python -m parsimony.merged_diagnostics "${merged_args[@]}"
+python -m parsimony.metric_robustness "${merged_args[@]}"
+python -m parsimony.harness_effects --output "$OUT"

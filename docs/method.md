@@ -62,11 +62,15 @@ Language boards offer **On tasks both solved**: two models' mean net units on th
 
 ### Offline ranking diagnostics
 
-[Published diagnostics](../examples/ranking-diagnostics/README.md) use the active reference on each single-language board. They report the impact of removing each task and repository, pairwise matched-task means, denominator concentration and missing-success coverage. Peer boards also drop each peer in turn. These are descriptive checks, not confidence intervals or a new ranking. They do not evaluate the combined-language aggregate.
+[Published diagnostics](../examples/ranking-diagnostics/README.md) use the active reference on each single-language board. They report the impact of removing each task and repository, pairwise matched-task means, denominator concentration and missing-success coverage. Peer boards also drop each peer in turn. Omission ranges describe sensitivity and carry no confidence level.
+
+[Combined-board reports](../examples/ranking-diagnostics/README.md#combined-boards) verify the original ratios, ranks and eligibility, then remove a repository from every language together. Each omission recomputes task counts, positive reference totals and language weights using the original minimum task count. The metric comparison reranks setups on net units, additions, churn, net tokens and complexity change. It reports both the intersection across all five metrics and each metric’s intersection with net units.
+
+[Harness effects](../examples/ranking-diagnostics/harness-effects.md) compares one change at a time on tasks with complete model and effort combinations. A separate additive fit checks which differences predict variation within tasks in held-out repositories. These analyses use successful measurements only and leave the site ranking unchanged.
 
 ```sh
 scripts/diagnose-rankings.sh /tmp/ranking-diagnostics --offline
-# Omit --offline to also download the checksum-bound DeepSWE Go scalars and diagnose that board.
+# Omit --offline to also download the checksum-bound DeepSWE Go scalars and diagnose the Go board and combined DeepSWE model board.
 ```
 
 JSON reports include exact input hashes, unavailable perturbations and top influences; Markdown summaries show coverage and rank-sensitivity ranges. No target code is fetched or run. Harness/retry differences remain source-reported limitations, not inferred corrections.
