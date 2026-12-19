@@ -153,8 +153,8 @@ assert.match(html, /#graph text \{ fill: #000;/);
 assert.doesNotMatch(html, /best-label|class="leader"|Smaller footprint, more solved|Better on both axes|const candidates|const boxes/);
 assert.match(html, /transform: translate\(10px,-50%\); line-height: 10px/);
 assert.match(html, /<summary>How to read this<\/summary>/);
-assert.match(html, /id="units-definition">It takes the patches that benchmarks already publish and counts <b>syntax units<\/b>/);
-assert.match(html, /lines.*: net syntax units = added − removed \(<a href="https:\/\/github.com\/La5u\/Parsimony\/blob\/main\/docs\/method.md">method<\/a>\)\./);
+assert.match(html, /id="units-definition">It counts <b>syntax units<\/b>/);
+assert.match(html, /Net syntax units = added − removed \(<a href="https:\/\/github.com\/La5u\/Parsimony\/blob\/main\/docs\/method.md">method<\/a>\)\./);
 // Chart controls start collapsed; phones get the board dropdown.
 assert.match(html, /<details id="chart-controls"><summary>Change chart<\/summary>/);
 assert.match(html, /<select id="nav-select" aria-label="Leaderboard">/);

@@ -116,7 +116,7 @@ BENCHMARKS = {
     'live': dict(name='SWE-bench Live Lite', url='https://swe-bench-live.github.io', reference='Reference solution',
                  task_url='https://github.com/{owner}/{repo}/pull/{number}', task_link="Maintainers' pull request",
                  results='public submitter evaluation reports', attempts=1,
-                 harness_note='Each model uses its own agent, so this compares model + agent setups, not models alone.',
+                 harness_note='Each model uses its own agent. The results reflect both the model and its agent.',
                  notice='Model names and pass/fail are reported by the submitters, not checked independently. '
                         "Runs that read their task's own upstream fix are left off: Claude Opus 5.5 · AiWork.Code "
                         '(withdrawn upstream) and DeepSeek V4.1 Flash · TianxiCode. In 2 of the 14 sample trajectories '
@@ -125,23 +125,23 @@ BENCHMARKS = {
     'live-multilang': dict(name='SWE-bench Live MultiLang', url='https://swe-bench-live.github.io', reference='Reference solution',
                            task_url='https://github.com/{owner}/{repo}/pull/{number}', task_link="Maintainers' pull request",
                            results='public submitter evaluation reports', attempts=1,
-                           harness_note='Each model uses its own agent, so this compares model + agent setups, not models alone.',
+                           harness_note='Each model uses its own agent. The results reflect both the model and its agent.',
                            notice='Model names and pass/fail are reported by the submitters, not checked independently. '
                                   "DeepSeek V4.1 Flash · TianxiCode is left off: it read its task's own upstream fix in "
                                   'many trajectories; SWE-bench-Live rejected its JavaScript/TypeScript submission for this.'),
     'sweeper': dict(name='SWEeper-Bench', url='https://sweeperbench.com', reference="Maintainers' fix",
                     task_url='https://github.com/{owner}/{repo}/pull/{number}', task_link="Maintainers' fix",
                     results="SWEeper's browser-agent verdicts (target + preservation)", attempts=1,
-                    harness_note='Each model uses its own agent, so this compares model + agent setups, not models alone.',
+                    harness_note='Each model uses its own agent. The results reflect both the model and its agent.',
                     notice="Outcomes are SWEeper's browser-agent verdicts (target + preservation), reported by the benchmark, not checked independently."),
     'milestone': dict(name='SWE-Milestone', url='https://swe-milestone.com', reference="Maintainers' commits",
                       task_url='{task}', task_link="Maintainers' commit", results="SWE-Milestone's own test verdicts", attempts=1,
-                      harness_note='Each model uses its own agent, so this compares model + agent setups, not models alone.',
+                      harness_note='Each model uses its own agent. The results reflect both the model and its agent.',
                       notice="Feature work, one milestone at a time. Pass/fail is SWE-Milestone's own test verdict, not checked independently."),
     'polybench': dict(name='SWE-PolyBench Verified', url='https://amazon-science.github.io/SWE-PolyBench/',
                       reference="Maintainers' fix", task_url='https://github.com/{owner}/{repo}/pull/{number}',
                       task_link="Maintainers' pull request", results='public submitter evaluation reports', attempts=1,
-                      harness_note='Each model uses its own agent, so this compares model + agent setups, not models alone.',
+                      harness_note='Each model uses its own agent. The results reflect both the model and its agent.',
                       notice='Results are reported by the submitters, not checked independently. Three runs come from '
                              'open, unmerged submission pull requests; Jitto Build reports 129 of its 294 resolved '
                              "patches are near-copies of the reference fix. DeepSeek V4 Flash · Mobile Coder is left off: "
@@ -162,9 +162,9 @@ BENCHMARKS = {
                 og_alt='DeepSWE scatterplot of solve rate against net code added relative to human fixes, averaged by harness.',
                 setups='140 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, Ripple-65B Preview, '
                        'Inkling 2 Mini (max) and Qwen4-35B-A3B (high), each in 20 harnesses)',
-                harness_note='Each row is one model in one harness, so the ratio compares harnesses as much as models.',
-                notice="From Joel Niklaus's Harness Leaderboard (its pass/fail and exclusions), not rechecked. "
-                       'Separate from the DeepSWE boards, which use mini-SWE-agent only.'),
+                harness_note='Each row shows one model running in one harness. Both can affect patch size.',
+                notice="Parsimony uses the outcomes and exclusions from Joel Niklaus's Harness Leaderboard without rerunning tests. "
+                       'The separate DeepSWE model boards use mini-SWE-agent only.'),
 }
 
 

@@ -554,7 +554,7 @@ class MainTests(unittest.TestCase):
         self.run_main('--benchmark', 'live')
         data = self.data
         self.assertEqual(data['benchmark']['name'], 'SWE-bench Live Lite')
-        self.assertIn('not models alone', data['benchmark']['harness_note'])
+        self.assertIn('model and its agent', data['benchmark']['harness_note'])
         self.assertIn('not checked independently', data['benchmark']['notice'])
         self.assertEqual(company('live-lite-gpt-5.6-sol-slingshot-3.4.0'), 'OpenAI')
         self.assertEqual(company('live-lite-deepseek-v4.1-flash-tianxicode-0.1.423'), 'DeepSeek')

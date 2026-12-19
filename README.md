@@ -6,15 +6,15 @@ Parsimony measures how much code AI agents add when they solve programming tasks
 
 [![DeepSWE scatterplot of solve rate against net code added relative to human fixes, averaged by harness.](site/og-harnesses.png)](https://parsimony.lasu.dev)
 
-Each dot is a coding harness averaged across its ranked model settings. Further left means less code added. Higher means more tasks solved. The [interactive chart](https://parsimony.lasu.dev) lets you compare two harnesses on tasks both solved with the same model settings.
+Each dot represents one harness, averaged across ranked model settings. Harnesses further left added less code relative to human fixes. Those higher up solved more tasks. The [interactive chart](https://parsimony.lasu.dev) lets you compare two harnesses on tasks both solved with the same model settings.
 
-## What counts as code?
+## Scoring
 
-Parsimony parses each patch and counts syntax units (calls, names, literals, etc.) added minus those removed. It ignores comments, formatting, tests, docs and generated files.
+Parsimony counts syntax units such as calls, names and literals. A patch that adds 30 units and removes 10 has a net increase of 20. The count excludes comments, formatting, tests, docs and generated files.
 
 A score of **0.9×** means the agent added 10% less net code than the human fixes on the same tasks. Where human fixes are missing, the comparison uses other models.
 
-Solve rates come from the benchmarks. Parsimony doesn't rerun patches. The chart uses [DeepSWE results](examples/hlb-deepswe/README.md) from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard).
+Parsimony uses published solve rates without rerunning tests. The chart uses [DeepSWE results](examples/hlb-deepswe/README.md) from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard).
 
 ## Run locally
 

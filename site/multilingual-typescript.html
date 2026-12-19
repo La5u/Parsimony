@@ -205,10 +205,10 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
 <main>
   <button id="theme-toggle" type="button" hidden></button>
   <h1>Parsimony</h1>
-  <p>Existing benchmarks measure solve rate and cost, but don't punish excess code, which makes a codebase harder to work with in the long term. Parsimony measures how much code AI models add.</p>
+  <p>Parsimony measures how much code AI agents add when they solve programming tasks.</p>
   <noscript><p class="small">The charts and leaderboard need JavaScript. The data is on <a href="https://github.com/La5u/Parsimony/tree/main/examples">GitHub</a>.</p></noscript>
 
-  <p class="small" id="units-definition">It takes the patches that benchmarks already publish and counts <b>syntax units</b> (calls, names, literals and so on) rather than lines: net syntax units = added − removed (<a href="https://github.com/La5u/Parsimony/blob/main/docs/method.md">method</a>).</p>
+  <p class="small" id="units-definition">It counts <b>syntax units</b> such as calls, names and literals in published patches. Net syntax units = added − removed (<a href="https://github.com/La5u/Parsimony/blob/main/docs/method.md">method</a>).</p>
   <nav id="nav" aria-label="Leaderboards" hidden></nav>
   <section aria-labelledby="complexity">
   <h2 id="complexity">Compare models</h2>
@@ -285,7 +285,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
     <button type="button" id="board-expand" aria-expanded="false" hidden></button>
   </div>
   <p class="small" id="task-footer" hidden><a id="task-link" href="#">Maintainers' pull request</a></p>
-  <p class="small muted" id="feedback">Missing a model? <a id="request-model" href="https://github.com/La5u/Parsimony/issues/new?template=model-request.yml">Request it</a>. A number looks wrong? <a id="report-number" href="https://github.com/La5u/Parsimony/issues/new?template=number-looks-wrong.yml">Report it</a>. Have spare API credits? <a href="https://github.com/La5u/Parsimony/blob/main/CONTRIBUTING.md#contributed-runs">Run a model on the tasks</a>.</p>
+  <p class="small muted" id="feedback"><a id="request-model" href="https://github.com/La5u/Parsimony/issues/new?template=model-request.yml">Request a model</a> · <a id="report-number" href="https://github.com/La5u/Parsimony/issues/new?template=number-looks-wrong.yml">Report an incorrect result</a> · <a href="https://github.com/La5u/Parsimony/blob/main/CONTRIBUTING.md#contributed-runs">Contribute a run</a></p>
 
   <section id="compare" aria-labelledby="compare-heading" hidden>
     <h2 id="compare-heading">On tasks both solved</h2>
@@ -318,7 +318,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
 
   <h2 id="limits">Limits</h2>
   <ul>
-    <li>Smaller isn't always better: units measure size, not readability or design.</li>
+    <li>The score measures patch size. A smaller patch can still be harder to read or maintain.</li>
     <li>A model whose fixes mostly delete code can rank first with a negative net, and failed attempts that change nothing pull the all-measured mean toward zero.</li>
     <li>Models that write more code also tend to solve more tasks (Spearman 0.33–0.60 on the boards with 26+ models).</li>
     <li id="harness-limit">Every model uses the same agent (mini-SWE-agent), but the agent still affects how much code gets written.</li>
@@ -326,7 +326,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
 
   <section aria-labelledby="custom-heading">
     <h2 id="custom-heading">Add your own benchmark</h2>
-    <p>Have code-size numbers from another benchmark? Download the example file, fill in your results and open it to get the same chart and table. The file stays in your browser. <a href="https://github.com/La5u/Parsimony/blob/main/docs/custom-benchmarks.md">Format and how to share it</a>.</p>
+    <p>Download the example file, replace the sample data with your results and open it here to plot them. The file stays in your browser. <a href="https://github.com/La5u/Parsimony/blob/main/docs/custom-benchmarks.md">Format and how to share it</a>.</p>
     <p><button type="button" id="custom-example">Download example JSON</button> <button type="button" id="custom-clear">Clear</button></p>
     <label for="custom-file">Open benchmark JSON</label><br>
     <input type="file" id="custom-file" accept=".json,application/json" aria-describedby="custom-status">
@@ -888,9 +888,9 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
   }
   // (i) buttons: what a metric counts. Net syntax units, churn and decision points are easy to mix up.
   function metricInfo(key, table) {
-    const units = 'Units are syntax elements (names, calls, literals, operators, statements), not lines; comments, formatting and tests are not counted.';
+    const units = 'Syntax units include names, calls, literals, operators and statements. The count excludes comments, formatting and tests.';
     const net = 'Net syntax units: units added − units removed, i.e. how much the code grew. Negative means it shrank.';
-    const cx = 'Decision points: new functions, branches, loops, exception handlers and extra and/or operands. They count paths through the code, not its size: 50 units of straight-line code add 0.';
+    const cx = 'Decision points: new functions, branches, loops, exception handlers and extra and/or operands. A sequence of 50 straight-line assignments adds zero decision points.';
     const vsOthers = 'on the tasks this model solved, divided by what the other models added on those same tasks (totals, so big tasks weigh more). 1× = the same, 0.8× = 20% less.';
     if (key.startsWith('lang_')) return `Net syntax units ${humanFix ? 'on the tasks this model solved, divided by what the human fix added on those tasks. 1× = the same, 0.8× = 20% less.' : vsOthers} ${units}`;
     return {
@@ -904,7 +904,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
       same_cx: `Decision points ${vsOthers} ${cx}`,
       human_net: merged ? `Each language's ratio of net syntax units to the human reference fix on the tasks this model solved, averaged and weighted by the model's shared tasks there. 1× = the same as the human. Sets the rank. ${units}` : `Net syntax units on the tasks this model solved, divided by what the human reference fix added on those same tasks. Totals are compared, so a human fix that adds almost nothing cannot blow it up. 1× = the same as the human. Sets the rank. ${units}`,
       resolve_rate: table ? '' : `Share of attempts the benchmark reports as solved. From ${bench.results}; tests aren't rerun.`,
-      coverage: 'Share of solved attempts whose patch could be measured (fetched, applied to the task\'s base commit and parsed). Data coverage, not quality.',
+      coverage: 'Share of solved attempts whose patch could be measured (fetched, applied to the task\'s base commit and parsed).',
       aa_intelligence: table ? '' : 'Outside capability score from Artificial Analysis, matched by model and reasoning effort. Does not affect rank.',
       aa_intelligence_latest: 'The newer version of the Artificial Analysis Intelligence Index, matched the same way. Its tests differ from the previous version, so the two scales are not comparable. Models it has not scored yet are left off. Does not affect rank.',
       hlb_macro: "The Harness Leaderboard's headline score: mean pass rate over DeepSWE and Terminal-Bench, from its published results. Does not affect rank.",
