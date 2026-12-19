@@ -158,9 +158,8 @@ BENCHMARKS = {
                 task_url='https://github.com/datacurve-ai/deep-swe/tree/main/tasks/{task}', task_link='Task on GitHub',
                 results="the Harness Leaderboard's published results", attempts=3,
                 task_name='DeepSWE', compare_heading='Compare harnesses', credit="Joel Niklaus's Harness Leaderboard",
-                og_image='og-harnesses.png?v=2026-12-19',
-                og_alt='On 403 matched DeepSWE repairs, Mistral Vibe added 0.82× the net code of the human fix '
-                       'and mini-SWE-agent added 0.96×. Overall solve rates were 51.0% and 55.3%.',
+                og_image='og-harnesses.png?v=2026-12-19b',
+                og_alt='DeepSWE scatterplot of solve rate against net code added relative to human fixes, averaged by harness.',
                 setups='140 setups (GLM-5.3 Flash and DeepSeek V4.1 Flash at low/high effort, Ripple-65B Preview, '
                        'Inkling 2 Mini (max) and Qwen4-35B-A3B (high), each in 20 harnesses)',
                 harness_note='Each row is one model in one harness, so the ratio compares harnesses as much as models.',

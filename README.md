@@ -1,33 +1,30 @@
 # Parsimony
 
-How much code do AI coding agents add when they fix a bug? Parsimony compares their patches with human fixes on the same tasks.
+Parsimony measures how much code AI agents add when they solve programming tasks.
 
-[Compare 20 coding harnesses](https://parsimony.lasu.dev) · [Compare models](https://parsimony.lasu.dev/models) · [Browse the data](examples/README.md)
+[Harnesses](https://parsimony.lasu.dev) · [Models](https://parsimony.lasu.dev/models) · [Data](examples/README.md) · [Method](docs/method.md)
 
-[![On 403 matched DeepSWE repairs, Mistral Vibe added 0.82× the net code of the human fix and mini-SWE-agent added 0.96×. Overall solve rates were 51.0% and 55.3%.](site/og-harnesses.png)](https://parsimony.lasu.dev)
+[![DeepSWE scatterplot of solve rate against net code added relative to human fixes, averaged by harness.](site/og-harnesses.png)](https://parsimony.lasu.dev)
 
-On tasks both solved with the same model and reasoning settings, Mistral Vibe added less code in **315 of 403 matches**. Across all attempts with those settings, mini-SWE-agent solved more.
+Each dot is a coding harness averaged across its ranked model settings. Further left means less code added. Higher means more tasks solved. The [interactive chart](https://parsimony.lasu.dev) lets you compare two harnesses on tasks both solved with the same model settings.
 
-## How to read the scores
+## What counts as code?
 
-**0.82× means 18% less net code than the human fix.** Parsimony counts syntax units such as calls, names and literals added minus those removed. It skips comments, formatting, tests, docs and generated files.
+Parsimony parses each patch and counts syntax units (calls, names, literals, etc.) added minus those removed. It ignores comments, formatting, tests, docs and generated files.
 
-Smaller patches can still be worse. Check the solve rate too. Rankings use only successful patches we can measure, and different agents solve different tasks. When human fixes are unavailable, the baseline comes from other models.
+A score of **0.9×** means the agent added 10% less net code than the human fixes on the same tasks. Where human fixes are missing, the comparison uses other models.
 
-Parsimony uses published benchmark results without rerunning patches. See [how scoring works](docs/method.md) and [the DeepSWE harness data](examples/hlb-deepswe/README.md) from [Joel Niklaus’s Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard).
+Solve rates come from the benchmarks. Parsimony doesn't rerun patches. The chart uses [DeepSWE results](examples/hlb-deepswe/README.md) from [Joel Niklaus's Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard).
 
 ## Run locally
 
-Use Python 3.12 or newer. The Python analyzer has no dependencies.
+Requires Python 3.12+.
 
 ```sh
 git clone --depth 1 https://github.com/La5u/Parsimony && cd Parsimony
 scripts/check.sh
-```
 
-To measure a published SWE-bench submission, run
-
-```sh
+# Measure five patches from a SWE-bench submission
 python -m parsimony dataset --output verified.jsonl
 python -m parsimony analyze 20250522_sweagent_claude-4-sonnet-20250514 --dataset verified.jsonl --limit 5 --output results.jsonl
 ```
